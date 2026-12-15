@@ -1,6 +1,7 @@
 """Compile the DSPy Text2SQL program on the dev set, then score zero-shot vs compiled on the held-out set.
 
 Run:  export GOOGLE_API_KEY=...          (or SCM_DSPY_MODEL=openai/gpt-4o-mini with OPENAI_API_KEY)
+      SCM_DSPY_MODEL=ollama_chat/qwen3.5:4b python scripts/dspy_text2sql.py   (local Ollama, no key)
       python scripts/dspy_text2sql.py
 Writes reports/dspy_text2sql.json and models/dspy_text2sql.json, and logs to MLflow.
 """
@@ -24,17 +25,34 @@ def load(name):
 
 
 def score(program, examples):
-    return sum(execution_match(ex, program(question=ex.question)) for ex in examples)
+    """Correct answers out of len(examples). A response the model formats badly counts as wrong."""
+    total = 0
+    for ex in examples:
+        try:
+            total += execution_match(ex, program(question=ex.question))
+        except Exception as exc:  # e.g. AdapterParseError from a small local model
+            print(f"  [scored 0] {ex.question}: {type(exc).__name__}")
+    return total
 
 
 def main(lm=None):
     model = os.environ.get("SCM_DSPY_MODEL", "gemini/gemini-2.5-flash")
-    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") if model.startswith("gemini/") else None
-    dspy.configure(lm=lm or dspy.LM(model, temperature=0, cache=True, **({"api_key": key} if key else {})))
+    extra = {}
+    if model.startswith("gemini/"):
+        key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        extra = {"api_key": key} if key else {}
+    elif model.startswith("ollama"):  # local model, no API key: e.g. ollama_chat/qwen3.5:4b
+        extra = {"api_base": os.environ.get("OLLAMA_API_BASE", "http://localhost:11434"), "max_tokens": 2000}
+    dspy.configure(lm=lm or dspy.LM(model, temperature=0, cache=True, **extra))
+    if lm is None:  # fail fast instead of recording a run where every call errored
+        try:
+            dspy.settings.lm("Reply with OK.")
+        except Exception as exc:
+            sys.exit(f"Cannot reach model {model}: {exc}. No results written.")
     dev, held = load("text2sql_dev"), load("text2sql_heldout")
 
     zero_shot = Text2SQL()
-    compiled = BootstrapFewShot(metric=execution_match, max_bootstrapped_demos=4, max_labeled_demos=4).compile(
+    compiled = BootstrapFewShot(metric=execution_match, max_bootstrapped_demos=4, max_labeled_demos=4, max_errors=100).compile(
         Text2SQL(), trainset=dev)
 
     result = {"model": model, "optimizer": "BootstrapFewShot(max_bootstrapped_demos=4, max_labeled_demos=4)",
