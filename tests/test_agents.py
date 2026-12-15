@@ -77,6 +77,8 @@ def test_llm_mode_runs_tool_calling_loop():
 
 def test_api():
     client = TestClient(app)
+    home = client.get("/")
+    assert home.status_code == 200 and "supply-chain agents" in home.text
     assert client.get("/health").json()["status"] == "ok"
     r = client.post("/ask", json={"question": "What is the status of PO-5012?"})
     assert r.status_code == 200 and "PO-5012" in r.json()["answer"]

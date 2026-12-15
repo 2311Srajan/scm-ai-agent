@@ -1,7 +1,9 @@
 """REST API for the supply-chain agents. Run: uvicorn api.main:app  (docs at /docs)"""
 import os
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from scm_agent.graph import ask, build_graph, gemini_llm
@@ -17,6 +19,11 @@ connection()
 
 class Question(BaseModel):
     question: str = Field(min_length=3, max_length=500)
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 
 @app.get("/health")

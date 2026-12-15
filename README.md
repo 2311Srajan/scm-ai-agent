@@ -1,6 +1,6 @@
 # SCM AI Agent
 
-**Live API:** https://scm-ai-agent.onrender.com/docs (Render free tier: the first request after it has been idle takes ~50 s to wake up)
+**Live demo:** https://scm-ai-agent.onrender.com · **API docs:** https://scm-ai-agent.onrender.com/docs (Render free tier: the first request after it has been idle takes ~50 s to wake up)
 
 A multi-agent assistant for supply-chain questions, built with **LangGraph**, **LangChain tools**, **Text2SQL** and a **FAISS vector store**, plus an **Apache Spark** supplier scorecard job.
 
