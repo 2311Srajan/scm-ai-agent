@@ -9,6 +9,7 @@ Every query goes through the same read-only guard before it runs.
 import csv
 import re
 import sqlite3
+import threading
 from datetime import date
 from functools import lru_cache
 
@@ -27,10 +28,12 @@ purchase_orders(po_id TEXT, sku TEXT, warehouse TEXT, supplier TEXT, quantity IN
 warehouses: Pune, Indore, Chennai"""
 
 ALLOWED_ACTIONS = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION}
+# One shared in-memory connection: build it once and run one query at a time (queries take < 1 ms).
+_LOCK = threading.RLock()
 
 
 @lru_cache(maxsize=1)
-def connection():
+def _connection():
     con = sqlite3.connect(":memory:", check_same_thread=False)
     con.execute("CREATE TABLE inventory(sku TEXT, product TEXT, category TEXT, warehouse TEXT, on_hand INT, "
                 "avg_daily_demand INT, lead_time_days INT, safety_stock INT, reorder_point INT)")
@@ -65,9 +68,18 @@ def guard(sql):
     return sql
 
 
+def connection():
+    with _LOCK:
+        return _connection()
+
+
 def run_sql(sql, max_rows=50):
     sql = guard(sql)
-    con = connection()
+    with _LOCK:
+        return _run(connection(), sql, max_rows)
+
+
+def _run(con, sql, max_rows):
 
     def authorizer(action, *_):
         return sqlite3.SQLITE_OK if action in ALLOWED_ACTIONS else sqlite3.SQLITE_DENY

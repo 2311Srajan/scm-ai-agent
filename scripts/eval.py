@@ -86,6 +86,8 @@ def check_passes(c, findings):
 def main():
     set2 = "--set" in sys.argv and sys.argv[sys.argv.index("--set") + 1] == "2"
     qfile, rfile = ("questions_set2.jsonl", "eval_results_set2.json") if set2 else ("questions.jsonl", "eval_results.json")
+    if ml_router.model_path():  # keep the fine-tuned router's results separate from the baseline
+        rfile = rfile.replace(".json", "_distilbert.json")
     rows = [json.loads(l) for l in open(ROOT / "eval" / qfile, encoding="utf-8")]
     graph = build_graph()
     ask("warm-up", graph=graph)

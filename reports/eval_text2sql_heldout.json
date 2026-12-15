@@ -5,7 +5,7 @@
   "execution_accuracy": "14/15 (93.3%)",
   "sql_errors": 0,
   "latency_ms_p50": 0.08,
-  "latency_ms_p95": 0.14
+  "latency_ms_p95": 0.13
  },
  "results": [
   {

@@ -118,3 +118,16 @@ def test_dspy_program_runs_and_metric_checks_execution():
     assert execution_match(ex, prog(question=ex.question)) == 1
     assert execution_match(ex, prog(question=ex.question)) == 0
     assert execution_match(ex, dspy.Prediction(sql="DROP TABLE inventory")) == 0
+
+
+def test_concurrent_cold_start_does_not_deadlock():
+    """Regression: the first parallel requests used to race to build SQLite and FAISS and deadlock."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from scm_agent import retriever, text2sql
+    retriever._build_store.cache_clear()
+    text2sql._connection.cache_clear()
+    qs = ["Which supplier has the most delayed orders?", "How do we escalate a delayed PO?"] * 10
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        outs = list(pool.map(lambda q: ask(q), qs, timeout=60))
+    assert all(o["answer"] for o in outs)

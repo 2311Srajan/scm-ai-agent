@@ -4,6 +4,7 @@ LSA (TF-IDF reduced with truncated SVD) runs fully offline and gives the same ve
 Any LangChain Embeddings class can be swapped in through build_store(embeddings=...).
 """
 import re
+import threading
 from functools import lru_cache
 
 import numpy as np
@@ -18,6 +19,7 @@ from .text import normalise
 from .tools import ROOT
 
 SOP_DIR = ROOT / "docs" / "sop"
+_LOCK = threading.RLock()  # build the index once, even when the first requests arrive together
 
 
 def load_chunks():
@@ -53,15 +55,22 @@ class LSAEmbeddings(Embeddings):
         return self._embed([text])[0]
 
 
-@lru_cache(maxsize=1)
 def build_store(embeddings=None):
+    with _LOCK:
+        return _build_store(embeddings)
+
+
+@lru_cache(maxsize=1)
+def _build_store(embeddings=None):
     chunks = load_chunks()
     embeddings = embeddings or LSAEmbeddings([c.page_content for c in chunks])
     return FAISS.from_documents(chunks, embeddings)
 
 
 def search(query, k=3):
-    hits = build_store().similarity_search_with_score(query, k=k)
+    store = build_store()
+    with _LOCK:  # the LSA query embedding uses BLAS; keep it single-threaded across requests
+        hits = store.similarity_search_with_score(query, k=k)
     return [{"doc": d.metadata["doc"], "section": d.metadata["section"], "text": d.page_content,
              "distance": round(float(s), 3)} for d, s in hits]
 

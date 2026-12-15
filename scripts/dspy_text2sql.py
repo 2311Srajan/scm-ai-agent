@@ -29,7 +29,8 @@ def score(program, examples):
 
 def main(lm=None):
     model = os.environ.get("SCM_DSPY_MODEL", "gemini/gemini-2.5-flash")
-    dspy.configure(lm=lm or dspy.LM(model, temperature=0, cache=True))
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") if model.startswith("gemini/") else None
+    dspy.configure(lm=lm or dspy.LM(model, temperature=0, cache=True, **({"api_key": key} if key else {})))
     dev, held = load("text2sql_dev"), load("text2sql_heldout")
 
     zero_shot = Text2SQL()

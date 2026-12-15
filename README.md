@@ -131,7 +131,8 @@ python scripts/dspy_text2sql.py
 
 ## Deployment
 
-`docs/deploy-aws.md`: Docker on AWS EC2, with health check and load-test steps.
+- `deploy/aws_ec2.sh`: launches an arm64 EC2 instance (t4g.small, ap-south-1 by default) whose user-data builds and runs the Docker image, waits for `/health`, then load-tests the live API with `scripts/load_test.py` and saves `reports/load_test_aws.json`. `deploy/aws_teardown.sh` terminates it. Manual steps: `docs/deploy-aws.md`.
+- **Concurrency fix found by load testing:** the first parallel requests raced to build the SQLite database and the FAISS index and deadlocked after 7 requests. Both are now built once under a lock at API startup, and the shared SQLite connection is serialised. Local load test after the fix: 600 requests at concurrency 20, **0% errors**, p95 99.6 ms (`tests/test_agents.py::test_concurrent_cold_start_does_not_deadlock` guards it).
 
 ## Retrieval (vector store)
 

@@ -5,10 +5,14 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from scm_agent.graph import ask, build_graph, gemini_llm
+from scm_agent.retriever import build_store
+from scm_agent.text2sql import connection
 
 app = FastAPI(title="SCM AI Agent", version="1.0")
 USE_LLM = os.environ.get("SCM_USE_LLM") == "1" and bool(os.environ.get("GOOGLE_API_KEY"))
 GRAPH = build_graph(gemini_llm() if USE_LLM else None)
+build_store()  # warm up the FAISS index and SQLite database before the first request
+connection()
 
 
 class Question(BaseModel):

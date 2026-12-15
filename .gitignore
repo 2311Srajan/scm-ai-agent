@@ -7,3 +7,4 @@ var/
 models/
 mlruns/
 mlflow.db
+deploy/instance.txt
