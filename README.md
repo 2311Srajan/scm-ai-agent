@@ -58,7 +58,7 @@ export GOOGLE_API_KEY=...            # optional, for LLM mode
 python -m scm_agent "Which suppliers are delaying Pune?" --llm
 ```
 
-The LLM path is covered by a test that uses a scripted fake chat model (`tests/test_agents.py`). **The evaluation below is for offline mode only**; LLM mode has not been benchmarked yet.
+The LLM path is covered by a test that uses a scripted fake chat model (`tests/test_agents.py`). Gemini results on the held-out sets are in the next section; **all other evaluations below are for offline mode**.
 
 ## LLM mode vs offline mode (Gemini, held-out sets)
 
