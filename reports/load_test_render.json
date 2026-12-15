@@ -1,0 +1,14 @@
+{
+ "target": "https://scm-ai-agent.onrender.com",
+ "host": "Render free web service (0.1 CPU, 512 MB RAM), Singapore region, Docker",
+ "client": "browser on a MacBook Air in India, 2026-12-15",
+ "requests": 300,
+ "concurrency": 10,
+ "seconds": 9.5,
+ "req_per_s": 31.4,
+ "p50_ms": 301,
+ "p95_ms": 473,
+ "p99_ms": 501,
+ "error_rate_pct": 0,
+ "note": "Latency includes the network round trip India -> Singapore. Free instances sleep after inactivity; the first request after that takes ~50 s."
+}
