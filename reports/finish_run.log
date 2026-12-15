@@ -6,10 +6,21 @@ scm_agent/retriever.py:11
     from langchain_community.vectorstores import FAISS
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-12 passed, 1 skipped, 1 warning in 6.55s
+12 passed, 1 skipped, 1 warning in 5.28s
 === Ollama ===
 Ollama is running
 === DSPy Text2SQL with ollama_chat/qwen3.5:4b (takes several minutes) ===
-Cannot reach model ollama_chat/qwen3.5:4b: [ollama_chat/qwen3.5:4b] 404 page not found. No results written.
-DSPY FAILED
+Ollama models: ['qwen3.5:4b']
+  0%|          | 0/25 [00:00<?, ?it/s]2026/12/15 10:32:25 WARNING dspy.clients.model_metadata: Model metadata refresh failed (URLError); using bundled snapshot.
+  4%|▍         | 1/25 [00:00<00:04,  5.96it/s] 16%|█▌        | 4/25 [00:00<00:01, 20.62it/s]
+Bootstrapped 4 full traces after 4 examples for up to 1 rounds, amounting to 4 attempts.
+  [scored 0] How many delayed orders are for Packaging products?: LMServerError
+{
+ "model": "ollama_chat/qwen3.5:4b",
+ "optimizer": "BootstrapFewShot(max_bootstrapped_demos=4, max_labeled_demos=4)",
+ "trainset": "text2sql_dev (25)",
+ "heldout_questions": 15,
+ "heldout_zero_shot": "11/15",
+ "heldout_compiled": "12/15"
+}
 === Commit and push ===

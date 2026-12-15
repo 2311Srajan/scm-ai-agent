@@ -41,9 +41,20 @@ def main(lm=None):
     if model.startswith("gemini/"):
         key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
         extra = {"api_key": key} if key else {}
-    elif model.startswith("ollama"):  # local model, no API key: e.g. ollama_chat/qwen3.5:4b
-        extra = {"api_base": os.environ.get("OLLAMA_API_BASE", "http://localhost:11434"), "max_tokens": 2000}
-    dspy.configure(lm=lm or dspy.LM(model, temperature=0, cache=True, **extra))
+    lm_name = model
+    if model.startswith("ollama"):  # local model, no API key: e.g. ollama_chat/qwen3.5:4b
+        base = os.environ.get("OLLAMA_API_BASE", "http://localhost:11434").rstrip("/")
+        name = model.split("/", 1)[1]
+        try:  # show what the local server has, so a wrong model name is obvious in the log
+            import urllib.request
+            tags = json.load(urllib.request.urlopen(f"{base}/api/tags", timeout=5))
+            print("Ollama models:", [m["name"] for m in tags.get("models", [])])
+        except Exception as exc:
+            print("Could not list Ollama models:", exc)
+        # Ollama's OpenAI-compatible endpoint; the key is required by the client but ignored by Ollama
+        lm_name = f"openai/{name}"
+        extra = {"api_base": f"{base}/v1", "api_key": "ollama", "max_tokens": 2000}
+    dspy.configure(lm=lm or dspy.LM(lm_name, temperature=0, cache=True, **extra))
     if lm is None:  # fail fast instead of recording a run where every call errored
         try:
             dspy.settings.lm("Reply with OK.")
