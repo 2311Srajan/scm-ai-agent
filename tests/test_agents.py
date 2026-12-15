@@ -102,3 +102,19 @@ def test_analytics_agent_in_graph():
     out = ask("Which supplier has the most delayed orders?")
     assert out["routes"] == ["analytics"]
     assert out["findings"][0]["tool"] == "text2sql" and len(out["findings"][0]["result"]["rows"]) == 1
+
+
+def test_dspy_program_runs_and_metric_checks_execution():
+    dspy = __import__("pytest").importorskip("dspy")
+    from dspy.utils import DummyLM
+
+    from scm_agent.dspy_text2sql import Text2SQL, execution_match
+    gold = "SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed'"
+    lm = DummyLM([{"plan": "count delayed rows", "sql": gold},
+                  {"plan": "wrong table", "sql": "SELECT COUNT(*) FROM inventory"}])
+    dspy.configure(lm=lm)
+    ex = dspy.Example(question="How many purchase orders are delayed?", gold_sql=gold).with_inputs("question")
+    prog = Text2SQL()
+    assert execution_match(ex, prog(question=ex.question)) == 1
+    assert execution_match(ex, prog(question=ex.question)) == 0
+    assert execution_match(ex, dspy.Prediction(sql="DROP TABLE inventory")) == 0

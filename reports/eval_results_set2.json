@@ -7,8 +7,8 @@
   "sop_retrieval_hit_at_3": "5/8",
   "sop_retrieval_hit_at_1": "4/8",
   "multi_agent_questions_correct": "3/3",
-  "latency_ms_p50": 1.65,
-  "latency_ms_p95": 3.03
+  "latency_ms_p50": 1.79,
+  "latency_ms_p95": 4.1
  },
  "results": [
   {

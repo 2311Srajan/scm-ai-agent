@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from scm_agent.text2sql import answer, run_sql  # noqa: E402
+from scm_agent.tracking import log_run  # noqa: E402
 
 
 def canon(rows):
@@ -40,6 +41,9 @@ def main():
     (ROOT / "reports" / f"eval_{name}.json").write_text(json.dumps({"summary": summary, "results": results}, indent=1))
     for k, v in summary.items():
         print(f"{k:20} {v}")
+    log_run("text2sql-eval", f"{name}-offline", {"question_set": name, "generator": "offline"},
+            {"execution_accuracy": correct / n, "sql_errors": summary["sql_errors"],
+             "latency_ms_p95": summary["latency_ms_p95"]}, [ROOT / "reports" / f"eval_{name}.json"])
     for r in results:
         if not r["ok"]:
             print(f"FAIL: {r['question']}\n  pred: {r['pred_sql']}\n  gold: {r['gold_sql']}" + (f"\n  error: {r['error']}" if r["error"] else ""))

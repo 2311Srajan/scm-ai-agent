@@ -1,0 +1,7 @@
+{
+  "_comment": "Quality gate: CI fails if a score drops below these. Set to the current baselines; raise them when a change improves a score.",
+  "reports/eval_results.json": {"fully_correct_answers": 40, "routing_exact_match": 38},
+  "reports/eval_results_set2.json": {"fully_correct_answers": 23, "routing_exact_match": 22},
+  "reports/eval_text2sql_dev.json": {"execution_accuracy": 25},
+  "reports/eval_text2sql_heldout.json": {"execution_accuracy": 14}
+}

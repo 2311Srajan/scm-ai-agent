@@ -16,6 +16,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from scm_agent.graph import ask, build_graph  # noqa: E402
+from scm_agent import ml_router  # noqa: E402
+from scm_agent.tracking import log_run, ratio  # noqa: E402
 
 INV = pd.read_csv(ROOT / "data" / "inventory.csv")
 PO = pd.read_csv(ROOT / "data" / "purchase_orders.csv").fillna("")
@@ -118,6 +120,12 @@ def main():
     (ROOT / "reports" / rfile).write_text(json.dumps({"summary": summary, "results": results}, indent=1))
     for k, v in summary.items():
         print(f"{k:32} {v}")
+    router = "distilbert" if ml_router.model_path() else "keyword"
+    log_run("agent-eval", f"{qfile.split('.')[0]}-{router}", {"question_set": qfile, "router": router},
+            {"routing_exact_match": ratio(summary["routing_exact_match"]),
+             "fully_correct": ratio(summary["fully_correct_answers"]),
+             "sop_hit_at_3": ratio(summary["sop_retrieval_hit_at_3"]), "latency_ms_p95": summary["latency_ms_p95"]},
+            [ROOT / "reports" / rfile])
     for r in results:
         if not (r["route_ok"] and r["answer_ok"]):
             print("FAIL:", r["question"], "| expected", r["expected_routes"], "got", r["routes"], "|", r["trace"])

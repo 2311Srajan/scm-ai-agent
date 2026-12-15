@@ -110,6 +110,25 @@ SCM_ROUTER_MODEL=models/router python scripts/eval.py --set 2
 
 **Status: not run yet.** The script was written in an environment that could not download the model, so there are no fine-tuning results in this repo. They go here, from `reports/router_finetune.json`, after the first run.
 
+## DSPy: optimised Text2SQL (needs an LLM key)
+
+`scm_agent/dspy_text2sql.py` is Text2SQL as a **DSPy** program (`ChainOfThought` over a typed signature). `scripts/dspy_text2sql.py` compiles it with **BootstrapFewShot** on the 25 dev questions, using execution match against the gold SQL as the metric, then scores zero-shot vs compiled on the 15 held-out questions. Unsafe SQL scores 0 because it goes through the same read-only guard.
+
+```bash
+pip install -r requirements-mlops.txt
+export GOOGLE_API_KEY=...              # or SCM_DSPY_MODEL=openai/gpt-4o-mini + OPENAI_API_KEY
+python scripts/dspy_text2sql.py
+```
+
+**Status: not run with a real model yet.** The pipeline is tested with DSPy's `DummyLM` (`tests/test_agents.py`); real results go here from `reports/dspy_text2sql.json`.
+
+## MLOps
+
+- **Experiment tracking (MLflow):** every evaluation, the DSPy run and the fine-tuning run log parameters, metrics and report files to a local MLflow database, tagged with the git commit. `mlflow ui --backend-store-uri sqlite:///mlflow.db` compares runs.
+- **Quality gate:** `scripts/quality_gate.py` fails CI if any score drops below `eval/thresholds.json` (set to the current baselines).
+- **CI:** tests, four evaluations and the quality gate on every push; a separate Spark job.
+- **Containerised serving:** Dockerfile + FastAPI with `/health`; deployment steps in `docs/deploy-aws.md`.
+
 ## Deployment
 
 `docs/deploy-aws.md`: Docker on AWS EC2, with health check and load-test steps.
@@ -144,9 +163,10 @@ Other known limits:
 ```bash
 pip install -r requirements.txt
 python scripts/make_data.py          # already committed; regenerates the same files
-pytest -q                            # 11 tests (Spark test skipped without PySpark/Java)
+pytest -q                            # 12 tests (Spark/DSPy tests skipped if not installed)
 python scripts/eval.py && python scripts/eval.py --set 2
 python scripts/eval_text2sql.py && python scripts/eval_text2sql.py --heldout
+python scripts/quality_gate.py
 uvicorn api.main:app                 # REST API, docs at http://localhost:8000/docs
 ```
 
@@ -169,6 +189,8 @@ CI (GitHub Actions) runs the tests and all four evaluations on every push, plus 
 | `scm_agent/retriever.py` | SOP chunking, LSA embeddings, FAISS vector store, `search_sop` tool |
 | `spark/` | PySpark supplier scorecard (Parquet, window functions) |
 | `finetune/` | DistilBERT router: training-data generator and fine-tuning script |
+| `scm_agent/dspy_text2sql.py`, `scripts/dspy_text2sql.py` | DSPy Text2SQL program and BootstrapFewShot optimisation |
+| `scm_agent/tracking.py`, `scripts/quality_gate.py` | MLflow tracking, CI quality gate |
 | `scm_agent/text.py` | Hinglish and typo normalisation |
 | `api/main.py` | FastAPI service: `POST /ask`, `GET /health` |
 | `data/`, `docs/sop/` | Synthetic inventory (20 SKUs x 3 warehouses), 120 POs, 8 SOPs |

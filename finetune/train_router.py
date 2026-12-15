@@ -21,6 +21,7 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from scm_agent.graph import extract_entities, keyword_route  # noqa: E402
+from scm_agent.tracking import log_run  # noqa: E402
 
 LABELS = ["inventory", "orders", "analytics", "policy"]
 BASE = "distilbert-base-uncased"
@@ -94,6 +95,14 @@ def main(epochs=6, lr=5e-5, batch_size=16):
     model.save_pretrained(OUT)
     tok.save_pretrained(OUT)
     (ROOT / "reports" / "router_finetune.json").write_text(json.dumps(report, indent=1))
+    metrics = {}
+    for name, r in report["routing_exact_match"].items():
+        for kind in ("fine_tuned", "keyword_router"):
+            a, b = r[kind].split("/")
+            metrics[f"{name}_{kind}"] = int(a) / int(b)
+    log_run("router-finetune", f"distilbert-{epochs}ep", {"base_model": BASE, "epochs": epochs, "lr": lr,
+            "batch_size": batch_size, "train_questions": len(train), "device": device}, metrics,
+            [ROOT / "reports" / "router_finetune.json"])
     print(json.dumps(report["routing_exact_match"], indent=1))
 
 
