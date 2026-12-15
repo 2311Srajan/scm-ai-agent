@@ -7,8 +7,8 @@
   "sop_retrieval_hit_at_3": "5/8",
   "sop_retrieval_hit_at_1": "4/8",
   "multi_agent_questions_correct": "3/3",
-  "latency_ms_p50": 1.43,
-  "latency_ms_p95": 2.76
+  "latency_ms_p50": 1.65,
+  "latency_ms_p95": 3.03
  },
  "results": [
   {
@@ -624,7 +624,7 @@
     "policy"
    ],
    "routes": [
-    "inventory"
+    "analytics"
    ],
    "route_ok": false,
    "answer_ok": false,
@@ -639,8 +639,8 @@
     }
    ],
    "trace": [
-    "supervisor -> inventory",
-    "inventory: list_low_stock({\"warehouse\": \"\", \"category\": \"\"})"
+    "supervisor -> analytics",
+    "analytics: text2sql -> SELECT warehouse, COUNT(*) AS value FROM purchase_orders GROUP BY warehouse"
    ]
   },
   {

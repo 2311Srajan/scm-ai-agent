@@ -1,14 +1,14 @@
 {
  "summary": {
   "questions": 40,
-  "routing_exact_match": "39/40",
+  "routing_exact_match": "38/40",
   "fully_correct_answers": "40/40",
   "data_tool_checks_correct": "33/33",
   "sop_retrieval_hit_at_3": "12/12",
   "sop_retrieval_hit_at_1": "11/12",
   "multi_agent_questions_correct": "5/5",
-  "latency_ms_p50": 1.64,
-  "latency_ms_p95": 3.32
+  "latency_ms_p50": 1.87,
+  "latency_ms_p95": 3.94
  },
  "results": [
   {
@@ -827,9 +827,10 @@
     "policy"
    ],
    "routes": [
+    "analytics",
     "policy"
    ],
-   "route_ok": true,
+   "route_ok": false,
    "answer_ok": true,
    "checks": [
     {
@@ -842,7 +843,8 @@
     }
    ],
    "trace": [
-    "supervisor -> policy",
+    "supervisor -> analytics, policy",
+    "analytics: text2sql -> SELECT COUNT(*) AS value FROM purchase_orders",
     "policy: search_sop({\"query\": \"cycle count variance rule\"})"
    ]
   },

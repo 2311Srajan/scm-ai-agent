@@ -1,0 +1,25 @@
+{"question": "How many purchase orders are delayed?", "gold_sql": "SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed'"}
+{"question": "Number of delayed orders per supplier", "gold_sql": "SELECT supplier, COUNT(*) FROM purchase_orders WHERE status='Delayed' GROUP BY supplier"}
+{"question": "Which supplier has the most delayed orders?", "gold_sql": "SELECT supplier, COUNT(*) FROM purchase_orders WHERE status='Delayed' GROUP BY supplier ORDER BY COUNT(*) DESC LIMIT 1"}
+{"question": "Average delay in days for delayed orders by supplier", "gold_sql": "SELECT supplier, AVG(delay_days) FROM purchase_orders WHERE status='Delayed' GROUP BY supplier"}
+{"question": "Total quantity ordered per warehouse", "gold_sql": "SELECT warehouse, SUM(quantity) FROM purchase_orders GROUP BY warehouse"}
+{"question": "How many SKUs are below reorder point in Chennai?", "gold_sql": "SELECT COUNT(DISTINCT sku) FROM inventory WHERE on_hand < reorder_point AND warehouse='Chennai'"}
+{"question": "count of low stock items per warehouse", "gold_sql": "SELECT warehouse, COUNT(*) FROM inventory WHERE on_hand < reorder_point GROUP BY warehouse"}
+{"question": "Total stock on hand in Pune", "gold_sql": "SELECT SUM(on_hand) FROM inventory WHERE warehouse='Pune'"}
+{"question": "Average lead time per category", "gold_sql": "SELECT category, AVG(lead_time_days) FROM inventory GROUP BY category"}
+{"question": "top 3 suppliers by total quantity ordered", "gold_sql": "SELECT supplier, SUM(quantity) FROM purchase_orders GROUP BY supplier ORDER BY SUM(quantity) DESC LIMIT 3"}
+{"question": "How many orders are in transit?", "gold_sql": "SELECT COUNT(*) FROM purchase_orders WHERE status='In transit'"}
+{"question": "delayed orders count by delay reason", "gold_sql": "SELECT delay_reason, COUNT(*) FROM purchase_orders WHERE status='Delayed' GROUP BY delay_reason"}
+{"question": "Indore ke delayed orders kitne hain", "gold_sql": "SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed' AND warehouse='Indore'"}
+{"question": "how many orders are delayed more than 10 days", "gold_sql": "SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed' AND delay_days > 10"}
+{"question": "Average daily demand in Chennai", "gold_sql": "SELECT AVG(avg_daily_demand) FROM inventory WHERE warehouse='Chennai'"}
+{"question": "Which warehouse has the most open orders?", "gold_sql": "SELECT warehouse, COUNT(*) FROM purchase_orders WHERE status != 'Delivered' GROUP BY warehouse ORDER BY COUNT(*) DESC LIMIT 1"}
+{"question": "total quantity of delayed orders from Om Components", "gold_sql": "SELECT SUM(quantity) FROM purchase_orders WHERE status='Delayed' AND supplier='Om Components'"}
+{"question": "Percentage of orders delayed per supplier", "gold_sql": "SELECT supplier, 100.0 * SUM(status='Delayed') / COUNT(*) FROM purchase_orders GROUP BY supplier"}
+{"question": "number of SKUs per category", "gold_sql": "SELECT category, COUNT(DISTINCT sku) FROM inventory GROUP BY category"}
+{"question": "Which category has the highest total shortfall?", "gold_sql": "SELECT category, SUM(reorder_point - on_hand) FROM inventory WHERE on_hand < reorder_point GROUP BY category ORDER BY SUM(reorder_point - on_hand) DESC LIMIT 1"}
+{"question": "delayed orders per category", "gold_sql": "SELECT i.category, COUNT(*) FROM purchase_orders p JOIN (SELECT DISTINCT sku, category FROM inventory) i ON p.sku = i.sku WHERE p.status='Delayed' GROUP BY i.category"}
+{"question": "average quantity per order", "gold_sql": "SELECT AVG(quantity) FROM purchase_orders"}
+{"question": "How many orders did Sagar Packaging get?", "gold_sql": "SELECT COUNT(*) FROM purchase_orders WHERE supplier='Sagar Packaging'"}
+{"question": "Which warehouse has the lowest total stock on hand?", "gold_sql": "SELECT warehouse, SUM(on_hand) FROM inventory GROUP BY warehouse ORDER BY SUM(on_hand) ASC LIMIT 1"}
+{"question": "delivered orders per warehouse", "gold_sql": "SELECT warehouse, COUNT(*) FROM purchase_orders WHERE status='Delivered' GROUP BY warehouse"}

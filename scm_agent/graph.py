@@ -1,8 +1,9 @@
 r"""Multi-agent workflow in LangGraph.
 
-    question -> supervisor --(Send, in parallel)--> inventory_agent ---\
-                          \--------------------> orders_agent -------+--> composer -> answer
-                           \-------------------> policy_agent (RAG) -/
+    question -> supervisor --(Send, in parallel)--> inventory_agent ------\
+                          \--------------------> orders_agent ----------+
+                           \-------------------> analytics_agent (SQL) -+--> composer -> answer
+                            \------------------> policy_agent (RAG) ----/
 
 Two modes:
   * offline (default): the supervisor routes by keywords and each agent picks its tool with a
@@ -23,13 +24,14 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 from pydantic import BaseModel, Field
 
+from . import ml_router, text2sql
 from .retriever import search_sop
 from .text import normalise
 from .tools import INVENTORY_TOOLS, ORDER_TOOLS, find_transfer_options, inventory, orders
 from .tools import check_stock, get_po_status, list_delayed_orders, list_low_stock, open_orders_for_sku
 
-AGENTS = ("inventory", "orders", "policy")
-TOOLSETS = {"inventory": INVENTORY_TOOLS, "orders": ORDER_TOOLS, "policy": [search_sop]}
+AGENTS = ("inventory", "orders", "analytics", "policy")
+TOOLSETS = {"inventory": INVENTORY_TOOLS, "orders": ORDER_TOOLS, "analytics": [], "policy": [search_sop]}
 MAX_TOOL_TURNS = 4
 
 
@@ -44,9 +46,10 @@ class State(TypedDict, total=False):
 
 class Route(BaseModel):
     """Which specialist agents should handle the question."""
-    routes: list[Literal["inventory", "orders", "policy"]] = Field(
-        description="inventory = stock levels, reorder point, transfers; orders = purchase orders, "
-                    "suppliers, delays, ETA; policy = what the SOP says we should do")
+    routes: list[Literal["inventory", "orders", "analytics", "policy"]] = Field(
+        description="inventory = stock of a specific SKU, low-stock lists, transfers; orders = specific purchase "
+                    "orders, supplier delays, ETA; analytics = counts, totals, averages, rankings across the data "
+                    "(answered with SQL); policy = what the SOP says we should do")
 
 
 # ---------------- entity extraction and keyword routing (offline mode) ----------------
@@ -94,9 +97,22 @@ POLICY_WORDS = {"policy", "procedure", "should", "escalate", "escalation", "appr
                 "penalty", "sla", "guideline", "guidelines", "steps", "expedite", "who", "what", "set"}
 
 
+ANALYTICS_WORDS = {"count", "number", "total", "sum", "average", "avg", "mean", "percentage", "percent", "share",
+                   "top", "most", "highest", "lowest", "least", "longest", "per", "each"}
+
+
+def wants_analytics(words, ent):
+    ws = set(words)
+    how_many = any(w == "how" and i + 1 < len(words) and words[i + 1] == "many" for i, w in enumerate(words))
+    return (how_many or bool(ws & ANALYTICS_WORDS)) and not ent.get("sku") and not ent.get("po_id")
+
+
 def keyword_route(question, ent):
     words = normalise(question).split()
     ws = set(words)
+    if wants_analytics(words, ent):
+        policy_too = bool(ws & POLICY_WORDS - {"what", "who", "set"})
+        return ["analytics", "policy"] if policy_too else ["analytics"]
     routes = []
     asks_how = any(w == "how" and (i + 1 >= len(words) or words[i + 1] not in {"much", "many"})
                    for i, w in enumerate(words))
@@ -132,6 +148,8 @@ def plan_calls(agent, question, ent):
         if ent.get("sku"):
             return [(open_orders_for_sku, {"sku": ent["sku"], "warehouse": wh})]
         return [(list_delayed_orders, {"supplier": ent.get("supplier", ""), "warehouse": wh})]
+    if agent == "analytics":
+        return []  # handled in make_agent: Text2SQL
     return [(search_sop, {"query": question})]
 
 
@@ -141,7 +159,9 @@ def build_graph(llm=None):
     def supervisor(state):
         q = state["question"]
         ent = extract_entities(q)
-        if llm is None:
+        if llm is None and ml_router.model_path():
+            routes = ml_router.route(q)
+        elif llm is None:
             routes = keyword_route(q, ent)
         else:
             routes = llm.with_structured_output(Route).invoke(
@@ -158,6 +178,10 @@ def build_graph(llm=None):
 
         def agent(state):
             findings, trace = [], []
+            if name == "analytics":
+                res = text2sql.answer(state["question"], llm=llm)
+                return {"findings": [{"agent": name, "tool": "text2sql", "args": {"question": state["question"]},
+                                      "result": res}], "trace": [f"analytics: text2sql -> {res['sql']}"]}
             if llm is None:
                 for t, args in plan_calls(name, state["question"], state["entities"]):
                     findings.append({"agent": name, "tool": t.name, "args": args, "result": t.invoke(args)})
@@ -228,6 +252,14 @@ def compose_offline(findings):
                              f"{r['status']}, ETA {r['eta'] or '-'}{delay}")
             if len(res) > 8:
                 lines.append(f"- ...and {len(res) - 8} more")
+        elif tool == "text2sql":
+            if "error" in res:
+                lines.append(f"SQL failed: {res['error']}")
+            else:
+                lines.append(f"SQL: {res['sql']}")
+                for row in res["rows"][:10]:
+                    lines.append("- " + ", ".join(f"{c}={round(v, 2) if isinstance(v, float) else v}"
+                                                  for c, v in zip(res["columns"], row)))
         elif tool == "search_sop":
             lines.append("From the SOPs:")
             for h in res[:2]:

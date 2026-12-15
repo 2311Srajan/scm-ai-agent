@@ -9,7 +9,7 @@ SYNONYMS = {
     "suplier": "supplier", "supplir": "supplier", "vendor": "supplier", "vendors": "suppliers",
     "kab": "when", "aayega": "arrive", "ayega": "arrive", "pahunchega": "arrive",
     "niyam": "policy", "process": "procedure", "sop": "procedure", "rule": "policy", "rules": "policy",
-    "godown": "warehouse", "wh": "warehouse",
+    "godown": "warehouse", "wh": "warehouse", "kitne": "how many",
 }
 
 

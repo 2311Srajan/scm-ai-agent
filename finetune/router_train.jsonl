@@ -1,0 +1,387 @@
+{"text": "Move welding rods to Indore from elsewhere?", "labels": ["inventory"]}
+{"text": "Show POs held up at Om Components?", "labels": ["orders"]}
+{"text": "Is Pune running short of pallets?", "labels": ["inventory"]}
+{"text": "when does PO-5012 arrive", "labels": ["orders"]}
+{"text": "which Hydraulics parts should we replenish", "labels": ["inventory"]}
+{"text": "late orders from Nova Fasteners and the penalty rule", "labels": ["orders", "policy"]}
+{"text": "Shakti Industrial ke orders late hain kya?", "labels": ["orders"]}
+{"text": "can Indore get SKU-105 from another warehouse", "labels": ["inventory"]}
+{"text": "PO-5010 is delayed, what does the SOP say", "labels": ["orders", "policy"]}
+{"text": "Late shipments from Nova Fasteners?", "labels": ["orders"]}
+{"text": "do we have enough LED panels at Indore", "labels": ["inventory"]}
+{"text": "PO-5032 is delayed, what does the SOP say", "labels": ["orders", "policy"]}
+{"text": "Do we have enough drive chains at Pune?", "labels": ["inventory"]}
+{"text": "on hand quantity for SKU-101", "labels": ["inventory"]}
+{"text": "Consumables stock is low, what is the reorder rule", "labels": ["inventory", "policy"]}
+{"text": "is Indore running short of LED panels", "labels": ["inventory"]}
+{"text": "How often do we count A-class items?", "labels": ["policy"]}
+{"text": "which items in Pune need restocking", "labels": ["inventory"]}
+{"text": "Late orders from Deccan Electricals and the penalty rule?", "labels": ["orders", "policy"]}
+{"text": "How many orders breached the SLA and what is the penalty?", "labels": ["analytics", "policy"]}
+{"text": "when does PO-5024 arrive", "labels": ["orders"]}
+{"text": "Late delivery penalty kya hai?", "labels": ["policy"]}
+{"text": "How is safety stock decided?", "labels": ["policy"]}
+{"text": "SKU-116 on hand plus open POs", "labels": ["inventory", "orders"]}
+{"text": "Hydraulics items low in Chennai", "labels": ["inventory"]}
+{"text": "can Pune get SKU-107 from another warehouse", "labels": ["inventory"]}
+{"text": "pending deliveries for Indore", "labels": ["orders"]}
+{"text": "Indore ka maal kam hai kya", "labels": ["inventory"]}
+{"text": "Move hex bolts to Indore from elsewhere?", "labels": ["inventory"]}
+{"text": "when do we expedite by air", "labels": ["policy"]}
+{"text": "sum of stock on hand per category", "labels": ["analytics"]}
+{"text": "Fasteners items low in Pune?", "labels": ["inventory"]}
+{"text": "count of orders by supplier", "labels": ["analytics"]}
+{"text": "Mechanical items low in Chennai?", "labels": ["inventory"]}
+{"text": "is PO-5065 stuck", "labels": ["orders"]}
+{"text": "incoming stretch film orders for Indore", "labels": ["orders"]}
+{"text": "PO-5098 is delayed, what does the SOP say?", "labels": ["orders", "policy"]}
+{"text": "which Consumables parts should we replenish", "labels": ["inventory"]}
+{"text": "PO-5005 is delayed, what does the SOP say", "labels": ["orders", "policy"]}
+{"text": "Fasteners stock is low, what is the reorder rule", "labels": ["inventory", "policy"]}
+{"text": "share of Chennai orders that are late", "labels": ["analytics"]}
+{"text": "Average delay for Deccan Electricals?", "labels": ["analytics"]}
+{"text": "Nova Fasteners ke orders late hain kya", "labels": ["orders"]}
+{"text": "what is the stock of SKU-113 in Indore", "labels": ["inventory"]}
+{"text": "Pune ka maal kam hai kya", "labels": ["inventory"]}
+{"text": "Sum of stock on hand per category?", "labels": ["analytics"]}
+{"text": "is SKU-103 short in Pune and is a PO on the way", "labels": ["inventory", "orders"]}
+{"text": "do we have enough copper wire at Chennai", "labels": ["inventory"]}
+{"text": "when does PO-5064 arrive", "labels": ["orders"]}
+{"text": "gloves kitna bacha hai Chennai mein", "labels": ["inventory"]}
+{"text": "Late orders from Bharat Hydraulics and the penalty rule?", "labels": ["orders", "policy"]}
+{"text": "Mean lead time in Indore?", "labels": ["analytics"]}
+{"text": "average delay for Bharat Hydraulics", "labels": ["analytics"]}
+{"text": "which POs to Pune are behind schedule", "labels": ["orders"]}
+{"text": "share of Pune orders that are late", "labels": ["analytics"]}
+{"text": "Total units ordered from Sagar Packaging?", "labels": ["analytics"]}
+{"text": "on hand quantity for SKU-118", "labels": ["inventory"]}
+{"text": "do we have enough hex bolts at Indore", "labels": ["inventory"]}
+{"text": "Nova Fasteners is late again, how do we escalate?", "labels": ["orders", "policy"]}
+{"text": "how is safety stock decided", "labels": ["policy"]}
+{"text": "has Deccan Electricals missed any delivery dates", "labels": ["orders"]}
+{"text": "Do we have enough hydraulic hoses at Pune?", "labels": ["inventory"]}
+{"text": "late shipments from Nova Fasteners", "labels": ["orders"]}
+{"text": "Indore ka maal kam hai kya?", "labels": ["inventory"]}
+{"text": "do we have enough bearings at Indore", "labels": ["inventory"]}
+{"text": "Incoming MCBs orders for Pune?", "labels": ["orders"]}
+{"text": "bearings kitna bacha hai Chennai mein", "labels": ["inventory"]}
+{"text": "items below safety level in Indore", "labels": ["inventory"]}
+{"text": "is SKU-116 short in Chennai and is a PO on the way", "labels": ["inventory", "orders"]}
+{"text": "is PO-5055 stuck", "labels": ["orders"]}
+{"text": "which POs to Indore are behind schedule", "labels": ["orders"]}
+{"text": "Pune is short on copper wire, should we transfer or reorder", "labels": ["inventory", "policy"]}
+{"text": "Top 3 warehouses by open orders?", "labels": ["analytics"]}
+{"text": "PO-5041 kab tak aayega", "labels": ["orders"]}
+{"text": "Which supplier is late most often?", "labels": ["analytics"]}
+{"text": "Consumables items low in Chennai?", "labels": ["inventory"]}
+{"text": "Is Indore running short of boxes?", "labels": ["inventory"]}
+{"text": "Indore low stock and late orders", "labels": ["inventory", "orders"]}
+{"text": "what does the SLA say about penalties", "labels": ["policy"]}
+{"text": "can Indore get SKU-108 from another warehouse", "labels": ["inventory"]}
+{"text": "status of PO-5077", "labels": ["orders"]}
+{"text": "sensors kitna bacha hai Indore mein", "labels": ["inventory"]}
+{"text": "when does PO-5087 arrive", "labels": ["orders"]}
+{"text": "What is the stock of SKU-119 in Pune?", "labels": ["inventory"]}
+{"text": "PO-5023 kab tak aayega", "labels": ["orders"]}
+{"text": "Show POs held up at Bharat Hydraulics?", "labels": ["orders"]}
+{"text": "average delay for Shakti Industrial", "labels": ["analytics"]}
+{"text": "Which Electrical parts should we replenish?", "labels": ["inventory"]}
+{"text": "mean lead time in Chennai", "labels": ["analytics"]}
+{"text": "LED panels stock in Pune and when the next delivery comes", "labels": ["inventory", "orders"]}
+{"text": "When does PO-5012 arrive?", "labels": ["orders"]}
+{"text": "Incoming gloves orders for Chennai?", "labels": ["orders"]}
+{"text": "Is PO-5029 stuck?", "labels": ["orders"]}
+{"text": "how many Hydraulics items are below reorder level", "labels": ["analytics"]}
+{"text": "Items below safety level in Pune?", "labels": ["inventory"]}
+{"text": "which supplier is late most often", "labels": ["analytics"]}
+{"text": "PO-5053 kab tak aayega", "labels": ["orders"]}
+{"text": "Deccan Electricals is late again, how do we escalate", "labels": ["orders", "policy"]}
+{"text": "on hand quantity for SKU-103", "labels": ["inventory"]}
+{"text": "Is PO-5091 stuck?", "labels": ["orders"]}
+{"text": "Chennai is short on LED panels, should we transfer or reorder", "labels": ["inventory", "policy"]}
+{"text": "Indore is short on welding rods, should we transfer or reorder", "labels": ["inventory", "policy"]}
+{"text": "status of PO-5047", "labels": ["orders"]}
+{"text": "late shipments from Deccan Electricals", "labels": ["orders"]}
+{"text": "SKU-116 on hand plus open POs?", "labels": ["inventory", "orders"]}
+{"text": "has Bharat Hydraulics missed any delivery dates", "labels": ["orders"]}
+{"text": "Pune is short on welding rods, should we transfer or reorder", "labels": ["inventory", "policy"]}
+{"text": "What does the SLA say about penalties?", "labels": ["policy"]}
+{"text": "who pays extra freight when supplier is at fault", "labels": ["policy"]}
+{"text": "late shipments from Bharat Hydraulics", "labels": ["orders"]}
+{"text": "how many Mechanical items are below reorder level", "labels": ["analytics"]}
+{"text": "gloves kitna bacha hai Indore mein", "labels": ["inventory"]}
+{"text": "is SKU-113 short in Pune and is a PO on the way", "labels": ["inventory", "orders"]}
+{"text": "rank suppliers by average delay", "labels": ["analytics"]}
+{"text": "copper wire kitna bacha hai Chennai mein", "labels": ["inventory"]}
+{"text": "Pending deliveries for Indore?", "labels": ["orders"]}
+{"text": "pending deliveries for Pune", "labels": ["orders"]}
+{"text": "late shipments from Om Components", "labels": ["orders"]}
+{"text": "average delay for Sagar Packaging", "labels": ["analytics"]}
+{"text": "Incoming copper wire orders for Pune?", "labels": ["orders"]}
+{"text": "Late shipments from Om Components?", "labels": ["orders"]}
+{"text": "orders per status", "labels": ["analytics"]}
+{"text": "on hand quantity for SKU-110", "labels": ["inventory"]}
+{"text": "SKU-113 on hand plus open POs", "labels": ["inventory", "orders"]}
+{"text": "Rules for raising a requisition?", "labels": ["policy"]}
+{"text": "Chennai is short on gear pumps, should we transfer or reorder?", "labels": ["inventory", "policy"]}
+{"text": "Do we have enough sensors at Indore?", "labels": ["inventory"]}
+{"text": "SKU-117 on hand plus open POs", "labels": ["inventory", "orders"]}
+{"text": "Sagar Packaging ke orders late hain kya", "labels": ["orders"]}
+{"text": "items below safety level in Pune", "labels": ["inventory"]}
+{"text": "How many Mechanical items are below reorder level?", "labels": ["analytics"]}
+{"text": "status of PO-5064", "labels": ["orders"]}
+{"text": "status of PO-5033", "labels": ["orders"]}
+{"text": "Late shipments from Deccan Electricals?", "labels": ["orders"]}
+{"text": "which items in Indore need restocking", "labels": ["inventory"]}
+{"text": "Move gloves to Pune from elsewhere?", "labels": ["inventory"]}
+{"text": "do we have enough boxes at Chennai", "labels": ["inventory"]}
+{"text": "Late orders from Shakti Industrial and the penalty rule?", "labels": ["orders", "policy"]}
+{"text": "is PO-5072 stuck", "labels": ["orders"]}
+{"text": "Which items in Indore need restocking?", "labels": ["inventory"]}
+{"text": "Mechanical items low in Chennai", "labels": ["inventory"]}
+{"text": "Can Pune get SKU-104 from another warehouse?", "labels": ["inventory"]}
+{"text": "is SKU-118 short in Indore and is a PO on the way", "labels": ["inventory", "orders"]}
+{"text": "what is the stock of SKU-119 in Pune", "labels": ["inventory"]}
+{"text": "how often do we count A-class items", "labels": ["policy"]}
+{"text": "Electrical items low in Pune", "labels": ["inventory"]}
+{"text": "status of PO-5068", "labels": ["orders"]}
+{"text": "top 3 warehouses by open orders", "labels": ["analytics"]}
+{"text": "PO-5046 kab tak aayega", "labels": ["orders"]}
+{"text": "Pune ka maal kam hai kya?", "labels": ["inventory"]}
+{"text": "ETA of the bearings shipment?", "labels": ["orders"]}
+{"text": "Pune is short on hydraulic hoses, should we transfer or reorder", "labels": ["inventory", "policy"]}
+{"text": "status of PO-5076", "labels": ["orders"]}
+{"text": "Bharat Hydraulics is late again, how do we escalate", "labels": ["orders", "policy"]}
+{"text": "Is SKU-108 short in Chennai and is a PO on the way?", "labels": ["inventory", "orders"]}
+{"text": "status of PO-5094", "labels": ["orders"]}
+{"text": "Cable ties stock in Indore and when the next delivery comes?", "labels": ["inventory", "orders"]}
+{"text": "what is the escalation process for late POs", "labels": ["policy"]}
+{"text": "Orders per status?", "labels": ["analytics"]}
+{"text": "Om Components ke orders late hain kya", "labels": ["orders"]}
+{"text": "Packaging items low in Chennai?", "labels": ["inventory"]}
+{"text": "lubricant kitna bacha hai Chennai mein", "labels": ["inventory"]}
+{"text": "late shipments from Sagar Packaging", "labels": ["orders"]}
+{"text": "anything close to stockout in Pune?", "labels": ["inventory"]}
+{"text": "Anything close to stockout in Pune?", "labels": ["inventory"]}
+{"text": "Indore low stock and late orders?", "labels": ["inventory", "orders"]}
+{"text": "how many Electrical items are below reorder level", "labels": ["analytics"]}
+{"text": "Consumables items low in Pune", "labels": ["inventory"]}
+{"text": "Pending deliveries for Pune?", "labels": ["orders"]}
+{"text": "how many Consumables items are below reorder level", "labels": ["analytics"]}
+{"text": "when does PO-5054 arrive", "labels": ["orders"]}
+{"text": "Electrical stock is low, what is the reorder rule", "labels": ["inventory", "policy"]}
+{"text": "Is Chennai running short of sensors?", "labels": ["inventory"]}
+{"text": "Chennai ka maal kam hai kya", "labels": ["inventory"]}
+{"text": "lubricant stock in Indore and when the next delivery comes", "labels": ["inventory", "orders"]}
+{"text": "Washers kitna bacha hai Chennai mein?", "labels": ["inventory"]}
+{"text": "Mechanical items low in Pune", "labels": ["inventory"]}
+{"text": "on hand quantity for SKU-109", "labels": ["inventory"]}
+{"text": "anything close to stockout in Chennai?", "labels": ["inventory"]}
+{"text": "is SKU-110 short in Indore and is a PO on the way", "labels": ["inventory", "orders"]}
+{"text": "Cable ties kitna bacha hai Indore mein?", "labels": ["inventory"]}
+{"text": "Pune is short on hydraulic hoses, should we transfer or reorder?", "labels": ["inventory", "policy"]}
+{"text": "Can Chennai get SKU-107 from another warehouse?", "labels": ["inventory"]}
+{"text": "status of PO-5052", "labels": ["orders"]}
+{"text": "SKU-119 on hand plus open POs", "labels": ["inventory", "orders"]}
+{"text": "What to do with rejected goods?", "labels": ["policy"]}
+{"text": "Which Fasteners parts should we replenish?", "labels": ["inventory"]}
+{"text": "is Pune running short of pallets", "labels": ["inventory"]}
+{"text": "Status of PO-5026?", "labels": ["orders"]}
+{"text": "Is PO-5053 stuck?", "labels": ["orders"]}
+{"text": "PO-5104 is delayed, what does the SOP say", "labels": ["orders", "policy"]}
+{"text": "do we have enough MCBs at Chennai", "labels": ["inventory"]}
+{"text": "how many POs are late for Indore", "labels": ["analytics"]}
+{"text": "incoming copper wire orders for Indore", "labels": ["orders"]}
+{"text": "is SKU-113 short in Indore and is a PO on the way", "labels": ["inventory", "orders"]}
+{"text": "What is the stock of SKU-114 in Indore?", "labels": ["inventory"]}
+{"text": "Packaging items low in Pune", "labels": ["inventory"]}
+{"text": "Sagar Packaging is late again, how do we escalate", "labels": ["orders", "policy"]}
+{"text": "Chennai low stock and late orders?", "labels": ["inventory", "orders"]}
+{"text": "SKU-113 on hand plus open POs?", "labels": ["inventory", "orders"]}
+{"text": "SKU-103 on hand plus open POs", "labels": ["inventory", "orders"]}
+{"text": "what is the stock of SKU-110 in Pune", "labels": ["inventory"]}
+{"text": "When do we expedite by air?", "labels": ["policy"]}
+{"text": "PO-5071 is delayed, what does the SOP say", "labels": ["orders", "policy"]}
+{"text": "Fasteners items low in Chennai", "labels": ["inventory"]}
+{"text": "procedure for stock transfer", "labels": ["policy"]}
+{"text": "average delay for Nova Fasteners", "labels": ["analytics"]}
+{"text": "Total units ordered from Shakti Industrial?", "labels": ["analytics"]}
+{"text": "Chennai is short on boxes, should we transfer or reorder?", "labels": ["inventory", "policy"]}
+{"text": "Hydraulics stock is low, what is the reorder rule", "labels": ["inventory", "policy"]}
+{"text": "Show POs held up at Nova Fasteners?", "labels": ["orders"]}
+{"text": "hex bolts stock in Indore and when the next delivery comes", "labels": ["inventory", "orders"]}
+{"text": "how many Fasteners items are below reorder level", "labels": ["analytics"]}
+{"text": "is Pune running short of hex bolts", "labels": ["inventory"]}
+{"text": "items below safety level in Chennai", "labels": ["inventory"]}
+{"text": "Average delay for Nova Fasteners?", "labels": ["analytics"]}
+{"text": "is SKU-104 short in Chennai and is a PO on the way", "labels": ["inventory", "orders"]}
+{"text": "ETA of the welding rods shipment", "labels": ["orders"]}
+{"text": "how many POs are late for Chennai", "labels": ["analytics"]}
+{"text": "PO-5021 is delayed, what does the SOP say", "labels": ["orders", "policy"]}
+{"text": "ETA of the rollers shipment?", "labels": ["orders"]}
+{"text": "move lubricant to Chennai from elsewhere?", "labels": ["inventory"]}
+{"text": "ETA of the gear pumps shipment", "labels": ["orders"]}
+{"text": "SKU-101 on hand plus open POs?", "labels": ["inventory", "orders"]}
+{"text": "which Packaging parts should we replenish", "labels": ["inventory"]}
+{"text": "what is the stock of SKU-108 in Chennai", "labels": ["inventory"]}
+{"text": "Number of low stock SKUs per warehouse?", "labels": ["analytics"]}
+{"text": "Bharat Hydraulics is late again, how do we escalate?", "labels": ["orders", "policy"]}
+{"text": "Lubricant stock in Pune and when the next delivery comes?", "labels": ["inventory", "orders"]}
+{"text": "PO-5085 kab tak aayega", "labels": ["orders"]}
+{"text": "Who signs off big purchase requests?", "labels": ["policy"]}
+{"text": "Do we have enough gloves at Indore?", "labels": ["inventory"]}
+{"text": "Which POs to Indore are behind schedule?", "labels": ["orders"]}
+{"text": "What is the stock of SKU-104 in Chennai?", "labels": ["inventory"]}
+{"text": "Can Pune get SKU-120 from another warehouse?", "labels": ["inventory"]}
+{"text": "anything close to stockout in Indore?", "labels": ["inventory"]}
+{"text": "move gloves to Indore from elsewhere?", "labels": ["inventory"]}
+{"text": "ETA of the boxes shipment", "labels": ["orders"]}
+{"text": "ETA of the hydraulic hoses shipment?", "labels": ["orders"]}
+{"text": "Average delay for Bharat Hydraulics?", "labels": ["analytics"]}
+{"text": "on hand quantity for SKU-119", "labels": ["inventory"]}
+{"text": "Items below safety level in Indore?", "labels": ["inventory"]}
+{"text": "rollers stock in Pune and when the next delivery comes", "labels": ["inventory", "orders"]}
+{"text": "Is Chennai running short of cable ties?", "labels": ["inventory"]}
+{"text": "what is the stock of SKU-119 in Indore", "labels": ["inventory"]}
+{"text": "Shakti Industrial ke orders late hain kya", "labels": ["orders"]}
+{"text": "Gear pumps stock in Indore and when the next delivery comes?", "labels": ["inventory", "orders"]}
+{"text": "v-belts kitna bacha hai Chennai mein", "labels": ["inventory"]}
+{"text": "ETA of the washers shipment", "labels": ["orders"]}
+{"text": "PO-5103 kab tak aayega?", "labels": ["orders"]}
+{"text": "on hand quantity for SKU-111", "labels": ["inventory"]}
+{"text": "Who pays extra freight when supplier is at fault?", "labels": ["policy"]}
+{"text": "can Chennai get SKU-118 from another warehouse", "labels": ["inventory"]}
+{"text": "Count of orders by supplier?", "labels": ["analytics"]}
+{"text": "paperwork for moving stock between sites", "labels": ["policy"]}
+{"text": "PO-5115 kab tak aayega", "labels": ["orders"]}
+{"text": "PO-5089 kab tak aayega", "labels": ["orders"]}
+{"text": "Is SKU-103 short in Pune and is a PO on the way?", "labels": ["inventory", "orders"]}
+{"text": "who signs off big purchase requests", "labels": ["policy"]}
+{"text": "Chennai low stock and late orders", "labels": ["inventory", "orders"]}
+{"text": "drive chains kitna bacha hai Indore mein", "labels": ["inventory"]}
+{"text": "is SKU-120 short in Chennai and is a PO on the way", "labels": ["inventory", "orders"]}
+{"text": "When does PO-5117 arrive?", "labels": ["orders"]}
+{"text": "gloves kitna bacha hai Pune mein", "labels": ["inventory"]}
+{"text": "is PO-5097 stuck", "labels": ["orders"]}
+{"text": "is PO-5064 stuck", "labels": ["orders"]}
+{"text": "pending deliveries for Chennai", "labels": ["orders"]}
+{"text": "Is Chennai running short of lubricant?", "labels": ["inventory"]}
+{"text": "drive chains stock in Chennai and when the next delivery comes", "labels": ["inventory", "orders"]}
+{"text": "show POs held up at Nova Fasteners", "labels": ["orders"]}
+{"text": "average delay for Deccan Electricals", "labels": ["analytics"]}
+{"text": "MCBs stock in Indore and when the next delivery comes", "labels": ["inventory", "orders"]}
+{"text": "Paperwork for moving stock between sites?", "labels": ["policy"]}
+{"text": "Consumables items low in Pune?", "labels": ["inventory"]}
+{"text": "rules for raising a requisition", "labels": ["policy"]}
+{"text": "PO-5067 is delayed, what does the SOP say", "labels": ["orders", "policy"]}
+{"text": "ETA of the copper wire shipment", "labels": ["orders"]}
+{"text": "Is SKU-108 short in Pune and is a PO on the way?", "labels": ["inventory", "orders"]}
+{"text": "PO-5034 kab tak aayega", "labels": ["orders"]}
+{"text": "Has Bharat Hydraulics missed any delivery dates?", "labels": ["orders"]}
+{"text": "PO-5059 is delayed, what does the SOP say", "labels": ["orders", "policy"]}
+{"text": "can Chennai get SKU-115 from another warehouse", "labels": ["inventory"]}
+{"text": "SKU-111 on hand plus open POs", "labels": ["inventory", "orders"]}
+{"text": "what is the stock of SKU-101 in Chennai", "labels": ["inventory"]}
+{"text": "Late orders from Sagar Packaging and the penalty rule?", "labels": ["orders", "policy"]}
+{"text": "Incoming boxes orders for Chennai?", "labels": ["orders"]}
+{"text": "late orders from Om Components and the penalty rule", "labels": ["orders", "policy"]}
+{"text": "move stretch film to Indore from elsewhere?", "labels": ["inventory"]}
+{"text": "Which POs to Chennai are behind schedule?", "labels": ["orders"]}
+{"text": "total units ordered from Shakti Industrial", "labels": ["analytics"]}
+{"text": "on hand quantity for SKU-117", "labels": ["inventory"]}
+{"text": "Anything close to stockout in Chennai?", "labels": ["inventory"]}
+{"text": "Which items in Chennai need restocking?", "labels": ["inventory"]}
+{"text": "can Chennai get SKU-103 from another warehouse", "labels": ["inventory"]}
+{"text": "move washers to Indore from elsewhere?", "labels": ["inventory"]}
+{"text": "incoming sensors orders for Indore", "labels": ["orders"]}
+{"text": "Has Shakti Industrial missed any delivery dates?", "labels": ["orders"]}
+{"text": "hex bolts kitna bacha hai Pune mein", "labels": ["inventory"]}
+{"text": "ETA of the washers shipment?", "labels": ["orders"]}
+{"text": "late orders from Shakti Industrial and the penalty rule", "labels": ["orders", "policy"]}
+{"text": "status of PO-5070", "labels": ["orders"]}
+{"text": "On hand quantity for SKU-117?", "labels": ["inventory"]}
+{"text": "can Chennai get SKU-105 from another warehouse", "labels": ["inventory"]}
+{"text": "Status of PO-5110?", "labels": ["orders"]}
+{"text": "Is PO-5098 stuck?", "labels": ["orders"]}
+{"text": "mean lead time in Indore", "labels": ["analytics"]}
+{"text": "move MCBs to Pune from elsewhere?", "labels": ["inventory"]}
+{"text": "share of Indore orders that are late", "labels": ["analytics"]}
+{"text": "When does PO-5014 arrive?", "labels": ["orders"]}
+{"text": "How many POs are late for Pune?", "labels": ["analytics"]}
+{"text": "Is PO-5015 stuck?", "labels": ["orders"]}
+{"text": "late orders from Deccan Electricals and the penalty rule", "labels": ["orders", "policy"]}
+{"text": "which items in Chennai need restocking", "labels": ["inventory"]}
+{"text": "show POs held up at Bharat Hydraulics", "labels": ["orders"]}
+{"text": "PO-5035 kab tak aayega", "labels": ["orders"]}
+{"text": "when does PO-5100 arrive", "labels": ["orders"]}
+{"text": "Hydraulics stock is low, what is the reorder rule?", "labels": ["inventory", "policy"]}
+{"text": "SKU-119 on hand plus open POs?", "labels": ["inventory", "orders"]}
+{"text": "late orders from Bharat Hydraulics and the penalty rule", "labels": ["orders", "policy"]}
+{"text": "what to do with rejected goods", "labels": ["policy"]}
+{"text": "total units ordered from Nova Fasteners", "labels": ["analytics"]}
+{"text": "Fasteners stock is low, what is the reorder rule?", "labels": ["inventory", "policy"]}
+{"text": "PO-5071 kab tak aayega", "labels": ["orders"]}
+{"text": "move pallets to Indore from elsewhere?", "labels": ["inventory"]}
+{"text": "Pending deliveries for Chennai?", "labels": ["orders"]}
+{"text": "show POs held up at Shakti Industrial", "labels": ["orders"]}
+{"text": "Bharat Hydraulics ke orders late hain kya", "labels": ["orders"]}
+{"text": "late delivery penalty kya hai", "labels": ["policy"]}
+{"text": "show POs held up at Om Components", "labels": ["orders"]}
+{"text": "how many POs are late for Pune", "labels": ["analytics"]}
+{"text": "what is the stock of SKU-106 in Indore", "labels": ["inventory"]}
+{"text": "Can Chennai get SKU-102 from another warehouse?", "labels": ["inventory"]}
+{"text": "Average delay for Om Components?", "labels": ["analytics"]}
+{"text": "how many orders breached the SLA and what is the penalty", "labels": ["analytics", "policy"]}
+{"text": "is PO-5081 stuck", "labels": ["orders"]}
+{"text": "Total units ordered from Om Components?", "labels": ["analytics"]}
+{"text": "What is the escalation process for late POs?", "labels": ["policy"]}
+{"text": "number of low stock SKUs per warehouse", "labels": ["analytics"]}
+{"text": "Which Mechanical parts should we replenish?", "labels": ["inventory"]}
+{"text": "Procedure for stock transfer?", "labels": ["policy"]}
+{"text": "is Indore running short of stretch film", "labels": ["inventory"]}
+{"text": "on hand quantity for SKU-115", "labels": ["inventory"]}
+{"text": "mean lead time in Pune", "labels": ["analytics"]}
+{"text": "Which items in Pune need restocking?", "labels": ["inventory"]}
+{"text": "Can Chennai get SKU-114 from another warehouse?", "labels": ["inventory"]}
+{"text": "Rank suppliers by average delay?", "labels": ["analytics"]}
+{"text": "which POs to Chennai are behind schedule", "labels": ["orders"]}
+{"text": "has Sagar Packaging missed any delivery dates", "labels": ["orders"]}
+{"text": "incoming drive chains orders for Chennai", "labels": ["orders"]}
+{"text": "on hand quantity for SKU-114", "labels": ["inventory"]}
+{"text": "Is Indore running short of MCBs?", "labels": ["inventory"]}
+{"text": "has Shakti Industrial missed any delivery dates", "labels": ["orders"]}
+{"text": "Move bearings to Chennai from elsewhere?", "labels": ["inventory"]}
+{"text": "incoming copper wire orders for Pune", "labels": ["orders"]}
+{"text": "Show POs held up at Deccan Electricals?", "labels": ["orders"]}
+{"text": "PO-5019 is delayed, what does the SOP say?", "labels": ["orders", "policy"]}
+{"text": "which Fasteners parts should we replenish", "labels": ["inventory"]}
+{"text": "do we have enough rollers at Indore", "labels": ["inventory"]}
+{"text": "Shakti Industrial is late again, how do we escalate", "labels": ["orders", "policy"]}
+{"text": "PO-5068 is delayed, what does the SOP say", "labels": ["orders", "policy"]}
+{"text": "copper wire stock in Indore and when the next delivery comes", "labels": ["inventory", "orders"]}
+{"text": "do we have enough stretch film at Indore", "labels": ["inventory"]}
+{"text": "Bharat Hydraulics ke orders late hain kya?", "labels": ["orders"]}
+{"text": "Mechanical stock is low, what is the reorder rule", "labels": ["inventory", "policy"]}
+{"text": "Total units ordered from Nova Fasteners?", "labels": ["analytics"]}
+{"text": "PO-5040 kab tak aayega", "labels": ["orders"]}
+{"text": "when does PO-5028 arrive", "labels": ["orders"]}
+{"text": "what is the stock of SKU-111 in Chennai", "labels": ["inventory"]}
+{"text": "average delay for Om Components", "labels": ["analytics"]}
+{"text": "Status of PO-5027?", "labels": ["orders"]}
+{"text": "move boxes to Pune from elsewhere?", "labels": ["inventory"]}
+{"text": "total units ordered from Om Components", "labels": ["analytics"]}
+{"text": "Indore is short on MCBs, should we transfer or reorder?", "labels": ["inventory", "policy"]}
+{"text": "Which POs to Pune are behind schedule?", "labels": ["orders"]}
+{"text": "incoming rollers orders for Pune", "labels": ["orders"]}
+{"text": "Nova Fasteners is late again, how do we escalate", "labels": ["orders", "policy"]}
+{"text": "sensors stock in Indore and when the next delivery comes", "labels": ["inventory", "orders"]}
+{"text": "Pune low stock and late orders", "labels": ["inventory", "orders"]}
+{"text": "Chennai ka maal kam hai kya?", "labels": ["inventory"]}
+{"text": "ETA of the welding rods shipment?", "labels": ["orders"]}
+{"text": "when does PO-5023 arrive", "labels": ["orders"]}
+{"text": "Indore is short on copper wire, should we transfer or reorder", "labels": ["inventory", "policy"]}
+{"text": "Which Packaging parts should we replenish?", "labels": ["inventory"]}
+{"text": "How many POs are late for Chennai?", "labels": ["analytics"]}
+{"text": "SKU-109 on hand plus open POs?", "labels": ["inventory", "orders"]}
+{"text": "Pune is short on v-belts, should we transfer or reorder", "labels": ["inventory", "policy"]}
+{"text": "when does PO-5050 arrive", "labels": ["orders"]}

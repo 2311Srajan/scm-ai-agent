@@ -1,0 +1,15 @@
+{"question": "What's the count of late POs for Pune?", "gold_sql": "SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed' AND warehouse='Pune'"}
+{"question": "Show the number of purchase orders for each status", "gold_sql": "SELECT status, COUNT(*) FROM purchase_orders GROUP BY status"}
+{"question": "Which supplier has the longest average delay?", "gold_sql": "SELECT supplier, AVG(delay_days) FROM purchase_orders WHERE status='Delayed' GROUP BY supplier ORDER BY AVG(delay_days) DESC LIMIT 1"}
+{"question": "Sum of on-hand units by category", "gold_sql": "SELECT category, SUM(on_hand) FROM inventory GROUP BY category"}
+{"question": "How many SKUs are under reorder point overall?", "gold_sql": "SELECT COUNT(DISTINCT sku) FROM inventory WHERE on_hand < reorder_point"}
+{"question": "mean lead time for Pune warehouse", "gold_sql": "SELECT AVG(lead_time_days) FROM inventory WHERE warehouse='Pune'"}
+{"question": "top 5 delay reasons", "gold_sql": "SELECT delay_reason, COUNT(*) FROM purchase_orders WHERE status='Delayed' GROUP BY delay_reason ORDER BY COUNT(*) DESC LIMIT 5"}
+{"question": "Bharat Hydraulics total ordered quantity", "gold_sql": "SELECT SUM(quantity) FROM purchase_orders WHERE supplier='Bharat Hydraulics'"}
+{"question": "Which warehouse has the highest number of below-reorder items?", "gold_sql": "SELECT warehouse, COUNT(*) FROM inventory WHERE on_hand < reorder_point GROUP BY warehouse ORDER BY COUNT(*) DESC LIMIT 1"}
+{"question": "How many orders are delayed by over a week?", "gold_sql": "SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed' AND delay_days > 7"}
+{"question": "Open orders per supplier", "gold_sql": "SELECT supplier, COUNT(*) FROM purchase_orders WHERE status != 'Delivered' GROUP BY supplier"}
+{"question": "What share of Chennai orders are delayed?", "gold_sql": "SELECT 100.0 * SUM(status='Delayed') / COUNT(*) FROM purchase_orders WHERE warehouse='Chennai'"}
+{"question": "How many electrical items are short in Indore?", "gold_sql": "SELECT COUNT(*) FROM inventory WHERE category='Electrical' AND warehouse='Indore' AND on_hand < reorder_point"}
+{"question": "average order quantity per supplier", "gold_sql": "SELECT supplier, AVG(quantity) FROM purchase_orders GROUP BY supplier"}
+{"question": "How many delayed orders are for Packaging products?", "gold_sql": "SELECT COUNT(*) FROM purchase_orders p JOIN (SELECT DISTINCT sku, category FROM inventory) i ON p.sku = i.sku WHERE p.status='Delayed' AND i.category='Packaging'"}

@@ -1,6 +1,6 @@
 # SCM AI Agent
 
-A multi-agent assistant for supply-chain questions, built with **LangGraph**, **LangChain tools** and a **FAISS vector store**.
+A multi-agent assistant for supply-chain questions, built with **LangGraph**, **LangChain tools**, **Text2SQL** and a **FAISS vector store**, plus an **Apache Spark** supplier scorecard job.
 
 > **All data is SYNTHETIC.** Inventory, purchase orders, suppliers and SOPs were generated for this project (`scripts/make_data.py`, `docs/sop/`). Nothing is connected to a real ERP or WMS.
 
@@ -26,7 +26,9 @@ A **supervisor** decides which specialist agents are needed. They run **in paral
     v
  supervisor ----(Send, parallel)----> inventory agent --- check_stock, list_low_stock, find_transfer_options --\
     |                                                                                                        |
-    +-------------------------------> orders agent ------ get_po_status, list_delayed_orders, open_orders ---+--> composer --> answer
+    +-------------------------------> orders agent ------ get_po_status, list_delayed_orders, open_orders ---+
+    |                                                                                                        |
+    +-------------------------------> analytics agent --- Text2SQL over SQLite (read-only guard) -------------+--> composer --> answer
     |                                                                                                        |
     +-------------------------------> policy agent ------ search_sop (FAISS retrieval over SOP sections) -----/
 ```
@@ -35,6 +37,7 @@ A **supervisor** decides which specialist agents are needed. They run **in paral
 |---|---|---|
 | Inventory | Stock on hand, reorder point, days of cover, transfer options | `check_stock`, `list_low_stock`, `find_transfer_options` |
 | Orders | PO status, ETA, delays and reasons, open orders per SKU | `get_po_status`, `list_delayed_orders`, `open_orders_for_sku` |
+| Analytics (Text2SQL) | Counts, totals, averages, rankings: "which supplier has the most delayed orders?" | SQL on SQLite |
 | Policy (RAG) | What the SOP says: reorder, escalation, SLA, expediting, transfers | `search_sop` |
 
 All tools are read-only. Nothing is ordered, transferred or sent.
@@ -55,6 +58,62 @@ python -m scm_agent "Which suppliers are delaying Pune?" --llm
 
 The LLM path is covered by a test that uses a scripted fake chat model (`tests/test_agents.py`). **The evaluation below is for offline mode only**; LLM mode has not been benchmarked yet.
 
+## Text2SQL (analytics agent)
+
+`scm_agent/text2sql.py` loads both tables into an in-memory SQLite database and turns aggregate questions into SQL:
+
+```
+"Percentage of orders delayed per supplier"
+-> SELECT supplier, 100.0 * SUM(status='Delayed') / COUNT(*) AS value FROM purchase_orders GROUP BY supplier
+```
+
+- **Offline:** a schema-aware generator picks the table, aggregate (COUNT, COUNT DISTINCT, SUM, AVG, percentage), measure, filters, `GROUP BY`, `ORDER BY ... LIMIT`, and a join to `inventory` when an order question needs the category.
+- **LLM mode:** Gemini gets the schema and two examples, writes the SQL, and gets one retry with the error message if it fails.
+- **Read-only guard on both:** one statement only, must start with `SELECT`/`WITH`, the connection is `query_only`, and an SQLite authorizer denies anything other than reads. Tests check that `DROP`, `UPDATE` and stacked statements are refused.
+
+**Execution accuracy** (`python scripts/eval_text2sql.py [--heldout]`): the generated SQL and a hand-written gold query are both run, and the results are compared.
+
+| Set | Execution accuracy | SQL errors | p95 |
+|---|---|---|---|
+| Dev (25 questions, used while building) | 25/25 | 0 | 0.15 ms |
+| Held out (15 questions, run once, no changes after) | **14/15** | 0 | 0.5 ms |
+
+The held-out miss: "delayed by **over a week**" lost the `delay_days > 7` filter, because the generator only understands "N days". The dev set first scored 21/25; the two bugs it found (a `category` column used without the join, and "Sagar **Packaging**" read as a category filter) were fixed before the held-out run. Both sets were written before the generator, by the same author.
+
+Adding the analytics route changed set 1 routing from 39/40 to 38/40: "cycle **count** variance rule" now also goes to analytics. The answer is still correct because the policy agent runs too.
+
+## Apache Spark: supplier scorecard
+
+`spark/supplier_scorecard.py` (PySpark, local mode; runs unchanged on Databricks):
+
+1. Generates synthetic PO lines at scale inside Spark, with a different late-delivery rate per supplier.
+2. Writes them as **Parquet partitioned by month**.
+3. Computes per supplier and month: orders, on-time %, average delay of late orders and **p90 delay** (`percentile_approx`).
+4. Flags **SLA breaches** with a window function (`lag`): below 90% on time for two consecutive months, the rule in `docs/sop/supplier-sla.md`.
+
+Measured on a 2-core cloud VM, 5,000,000 rows: generate + write Parquet **10.2 s**, read + scorecard **3.1 s**, 66 supplier-months, 22 breach months flagged. Output: `reports/spark_supplier_scorecard.csv`. `tests/test_spark.py` checks the Spark numbers against pandas on 20,000 rows.
+
+```bash
+pip install -r requirements-spark.txt      # needs Java 17+
+python spark/supplier_scorecard.py --rows 5000000
+```
+
+## Fine-tuned router (Hugging Face, run locally)
+
+The evaluation shows the keyword router is the weak point (22/30 on set 2). `finetune/` fine-tunes **DistilBERT** as a multi-label router on 387 template-generated questions (none taken from the eval sets) and scores it against the keyword router on all four eval sets. Set `SCM_ROUTER_MODEL=models/router` to use it in the graph.
+
+```bash
+pip install -r finetune/requirements.txt
+python finetune/make_router_data.py && python finetune/train_router.py
+SCM_ROUTER_MODEL=models/router python scripts/eval.py --set 2
+```
+
+**Status: not run yet.** The script was written in an environment that could not download the model, so there are no fine-tuning results in this repo. They go here, from `reports/router_finetune.json`, after the first run.
+
+## Deployment
+
+`docs/deploy-aws.md`: Docker on AWS EC2, with health check and load-test steps.
+
 ## Retrieval (vector store)
 
 SOPs are split into one chunk per `##` section, each prefixed with its document title. Chunks are embedded with **LSA** (TF-IDF, then truncated SVD to 21 dimensions (22 SOP sections), L2-normalised) and stored in a **FAISS** index through LangChain's `FAISS` vector store. LSA runs fully offline and gives the same vectors every run; any LangChain `Embeddings` class (for example a sentence-transformer) can be passed to `build_store()` instead.
@@ -66,18 +125,18 @@ SOPs are split into one chunk per `##` section, each prefixed with its document 
 | Measure | Set 1 (40 questions) | Set 2, held out (30 questions) |
 |---|---|---|
 | Fully correct answers | 40/40 | **23/30** |
-| Routing exact match | 39/40 | 22/30 |
+| Routing exact match | 38/40 | 22/30 |
 | Data tool checks correct | 33/33 | 21/25 |
 | SOP retrieval hit@3 | 12/12 | 5/8 |
 | SOP retrieval hit@1 | 11/12 | 4/8 |
 | Multi-agent questions correct | 5/5 | 3/3 |
-| Latency p50 / p95 | 1.6 / 3.3 ms | 1.4 / 2.8 ms |
+| Latency p50 / p95 (varies by run) | ~1.5 / ~3.5 ms | ~1.5 / ~3 ms |
 
 **How to read this.** Set 1 was written together with the keyword router, so it flatters it. Set 2 was written afterwards in different words and run once, with no changes after. The drop from 40/40 to 23/30 is the real finding: the keyword router fails when people describe a problem in new words ("are we about to run out", "replenishment", "who pays for air freight"). In those cases it either sends the question to the wrong agent or treats a policy question as a data question. That is the gap the LLM supervisor is meant to close, and the next step is to measure it on set 2.
 
 Other known limits:
 - The same author, working with an AI assistant, wrote the data, both question sets and the code.
-- Over-routing: "Indore is low on stock..." also triggers the orders agent. The answer is still correct, but it does extra work.
+- Over-routing: "Indore is low on stock..." also triggers the orders agent, and "cycle count" triggers analytics. The answer is still correct, but it does extra work.
 - Retrieval sometimes ranks a document's "definition" section above the section that holds the steps.
 
 ## Run it
@@ -85,8 +144,9 @@ Other known limits:
 ```bash
 pip install -r requirements.txt
 python scripts/make_data.py          # already committed; regenerates the same files
-pytest -q                            # 7 tests
+pytest -q                            # 11 tests (Spark test skipped without PySpark/Java)
 python scripts/eval.py && python scripts/eval.py --set 2
+python scripts/eval_text2sql.py && python scripts/eval_text2sql.py --heldout
 uvicorn api.main:app                 # REST API, docs at http://localhost:8000/docs
 ```
 
@@ -97,7 +157,7 @@ curl -X POST localhost:8000/ask -H "Content-Type: application/json" \
 
 Or with Docker: `docker build -t scm-ai-agent . && docker run -p 8000:8000 scm-ai-agent`
 
-CI (GitHub Actions) runs the tests and both evaluations on every push.
+CI (GitHub Actions) runs the tests and all four evaluations on every push, plus a separate Spark job (Java 21, 1M-row scorecard).
 
 ## Layout
 
@@ -105,7 +165,10 @@ CI (GitHub Actions) runs the tests and both evaluations on every push.
 |---|---|
 | `scm_agent/graph.py` | LangGraph supervisor, three agents, composer; offline planner and LLM tool-calling loop |
 | `scm_agent/tools.py` | Read-only inventory and purchase-order tools (LangChain `@tool`) |
+| `scm_agent/text2sql.py` | SQLite load, SQL generator, LLM SQL with retry, read-only guard |
 | `scm_agent/retriever.py` | SOP chunking, LSA embeddings, FAISS vector store, `search_sop` tool |
+| `spark/` | PySpark supplier scorecard (Parquet, window functions) |
+| `finetune/` | DistilBERT router: training-data generator and fine-tuning script |
 | `scm_agent/text.py` | Hinglish and typo normalisation |
 | `api/main.py` | FastAPI service: `POST /ask`, `GET /health` |
 | `data/`, `docs/sop/` | Synthetic inventory (20 SKUs x 3 warehouses), 120 POs, 8 SOPs |

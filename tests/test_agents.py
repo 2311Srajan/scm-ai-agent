@@ -81,3 +81,24 @@ def test_api():
     r = client.post("/ask", json={"question": "What is the status of PO-5012?"})
     assert r.status_code == 200 and "PO-5012" in r.json()["answer"]
     assert client.post("/ask", json={"question": ""}).status_code == 422
+
+
+def test_text2sql_answers_aggregate_question():
+    from scm_agent.text2sql import answer, run_sql
+    res = answer("How many purchase orders are delayed?")
+    assert res["rows"] == run_sql("SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed'")["rows"]
+
+
+def test_sql_guard_blocks_writes():
+    import pytest
+    from scm_agent.text2sql import UnsafeSQL, run_sql
+    for bad in ["DROP TABLE inventory", "SELECT 1; DELETE FROM inventory", "UPDATE inventory SET on_hand = 0"]:
+        with pytest.raises(UnsafeSQL):
+            run_sql(bad)
+    assert run_sql("SELECT COUNT(*) FROM inventory")["rows"] == [[60]]
+
+
+def test_analytics_agent_in_graph():
+    out = ask("Which supplier has the most delayed orders?")
+    assert out["routes"] == ["analytics"]
+    assert out["findings"][0]["tool"] == "text2sql" and len(out["findings"][0]["result"]["rows"]) == 1
