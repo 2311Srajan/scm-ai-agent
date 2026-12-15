@@ -129,7 +129,15 @@ export GOOGLE_API_KEY=...              # or SCM_DSPY_MODEL=openai/gpt-4o-mini + 
 python scripts/dspy_text2sql.py
 ```
 
-**Status: not run with a real model yet.** The pipeline is tested with DSPy's `DummyLM` (`tests/test_agents.py`); real results go here from `reports/dspy_text2sql.json`.
+**Results** with a local model, no API key (`SCM_DSPY_MODEL=ollama_chat/qwen3.5:4b`, Ollama on a MacBook Air; `reports/dspy_text2sql.json`):
+
+| Held-out Text2SQL (15 questions) | Execution accuracy |
+|---|---|
+| Qwen 3.5 4B, zero-shot `ChainOfThought` | 11/15 |
+| Qwen 3.5 4B, **DSPy BootstrapFewShot** (4 demos bootstrapped from the dev set) | **12/15** |
+| Offline schema-aware generator (default) | 14/15 |
+
+**How to read this.** DSPy's optimisation added one correct answer over the same model zero-shot. One held-out call failed with a server error from the local model and counts as wrong. The rule-based generator is still more accurate on this narrow schema and far faster (under 1 ms vs ~80 s per question on a laptop), so it stays the default; the LLM path matters for questions outside its patterns. A larger hosted model (e.g. Gemini via `GOOGLE_API_KEY`) is the next run.
 
 ## MLOps
 
