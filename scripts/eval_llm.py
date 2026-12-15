@@ -23,6 +23,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from eval import check_passes  # noqa: E402
 from eval_text2sql import canon  # noqa: E402
 from scm_agent.graph import ask, build_graph  # noqa: E402
+from scm_agent import prompts  # noqa: E402
 from scm_agent.text2sql import answer, run_sql  # noqa: E402
 from scm_agent.tracking import log_run  # noqa: E402
 
@@ -94,6 +95,7 @@ def sql_scorer(llm):
 def report(name, rows, offline, reports):
     n, correct = len(rows), sum(r["ok"] for r in rows)
     summary = {"mode": "llm", "model": MODEL, "questions": n, "correct": f"{correct}/{n}", "offline_mode": offline,
+               "prompts": prompts.versions_in_use(),
                "seconds_p50_including_rate_limit_waits": round(statistics.median(r["seconds"] for r in rows), 2)}
     if "route_ok" in rows[0] or any("route_ok" in r for r in rows):
         summary["routing_exact_match"] = f"{sum(r.get('route_ok', False) for r in rows)}/{n}"

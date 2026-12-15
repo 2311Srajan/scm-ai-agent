@@ -1,0 +1,1 @@
+(Your previous query `$previous` failed with: $error. Fix it.)

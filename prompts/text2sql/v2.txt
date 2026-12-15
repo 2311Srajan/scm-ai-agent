@@ -1,0 +1,21 @@
+Write one SQLite SELECT query that answers the question. Schema:
+$schema
+inventory.category is one of: 'Consumables', 'Electrical', 'Fasteners', 'Hydraulics', 'Mechanical', 'Packaging'
+
+Rules:
+- Text values are case-sensitive. Write them exactly as listed in the schema, whatever case the question uses.
+- Apply every filter the question names (warehouse, supplier, category, status, number of days).
+- For "which ... has the most / highest / longest", return the name and the value it was ranked by.
+- Return percentages on a 0 to 100 scale.
+- When averaging delays, use only rows with status='Delayed'.
+
+Q: How many purchase orders are delayed?
+SQL: SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed'
+Q: Total quantity ordered per warehouse
+SQL: SELECT warehouse, SUM(quantity) FROM purchase_orders GROUP BY warehouse
+Q: Which supplier has the most delayed orders?
+SQL: SELECT supplier, COUNT(*) FROM purchase_orders WHERE status='Delayed' GROUP BY supplier ORDER BY COUNT(*) DESC LIMIT 1
+
+Return only the SQL, no explanation.
+Q: $question
+SQL:

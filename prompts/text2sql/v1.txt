@@ -1,0 +1,11 @@
+Write one SQLite SELECT query that answers the question. Schema:
+$schema
+
+Q: How many purchase orders are delayed?
+SQL: SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed'
+Q: Total quantity ordered per warehouse
+SQL: SELECT warehouse, SUM(quantity) FROM purchase_orders GROUP BY warehouse
+
+Return only the SQL, no explanation.
+Q: $question
+SQL:

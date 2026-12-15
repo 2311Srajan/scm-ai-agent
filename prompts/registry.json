@@ -1,0 +1,117 @@
+{
+ "router": {
+  "purpose": "Supervisor: choose which specialist agents handle the question",
+  "used_in": "scm_agent/graph.py",
+  "variables": [],
+  "active": "v1",
+  "versions": {
+   "v1": {
+    "sha256": "9b2db50ebf43e47e750e9149519bc4f1867b36e49f7a31f48ed955c5b7874463",
+    "status": "active",
+    "change": "First version. The agent descriptions are in the Route schema in graph.py.",
+    "results": [
+     {
+      "measure": "routing exact match",
+      "score": "22/30",
+      "model": "gemini-3.5-flash-lite",
+      "question_set": "questions_set2 (held out)",
+      "report": "reports/eval_llm_set2.json"
+     }
+    ]
+   }
+  }
+ },
+ "specialist_agent": {
+  "purpose": "Inventory, orders and policy agents: fetch facts with tools",
+  "used_in": "scm_agent/graph.py",
+  "variables": [
+   "agent"
+  ],
+  "active": "v1",
+  "versions": {
+   "v1": {
+    "sha256": "4c38a094529ee733a10a902ebdbda67c7b3defc28814a624fd984fe85671fae1",
+    "status": "active",
+    "change": "First version.",
+    "results": [
+     {
+      "measure": "correct data fetched (whole workflow)",
+      "score": "26/30",
+      "model": "gemini-3.5-flash-lite",
+      "question_set": "questions_set2 (held out)",
+      "report": "reports/eval_llm_set2.json"
+     }
+    ]
+   }
+  }
+ },
+ "composer": {
+  "purpose": "Write the final answer from tool results only",
+  "used_in": "scm_agent/graph.py",
+  "variables": [],
+  "active": "v1",
+  "versions": {
+   "v1": {
+    "sha256": "bf7a1159718b521b0d1b41a30c88ff2f8734c71285d53a2b710eae8e1fcc5565",
+    "status": "active",
+    "change": "First version.",
+    "results": []
+   }
+  }
+ },
+ "text2sql": {
+  "purpose": "Turn an aggregate question into one SQLite SELECT",
+  "used_in": "scm_agent/text2sql.py",
+  "variables": [
+   "question",
+   "schema"
+  ],
+  "active": "v1",
+  "versions": {
+   "v1": {
+    "sha256": "7bd26beb614541047db59daceac4c6add68f875c2a5fb2ef3e9194c9dd9160d1",
+    "status": "active",
+    "change": "First version: schema and two examples.",
+    "results": [
+     {
+      "measure": "execution accuracy",
+      "score": "11/15",
+      "model": "gemini-3.5-flash-lite",
+      "question_set": "text2sql_heldout",
+      "report": "reports/eval_llm_text2sql.json"
+     },
+     {
+      "measure": "execution accuracy",
+      "score": "11/15",
+      "model": "gemini-3.6-flash",
+      "question_set": "text2sql_heldout",
+      "report": "reports/eval_llm_text2sql_gemini-3.6-flash.json"
+     }
+    ]
+   },
+   "v2": {
+    "sha256": "d8347016dffa0c738c682db1d83f8027b0c1348481de7f7a30f449d2e42d6357",
+    "status": "candidate",
+    "change": "Adds the category values, rules for the four kinds of miss v1 made on text2sql_heldout, and a third example.",
+    "results": []
+   }
+  }
+ },
+ "text2sql_retry": {
+  "purpose": "One more attempt after a query fails",
+  "used_in": "scm_agent/text2sql.py",
+  "variables": [
+   "error",
+   "previous"
+  ],
+  "active": "v1",
+  "versions": {
+   "v1": {
+    "sha256": "ea2a005bffe32709ab7c855945a8dc1fe47bcdb005e0b29aa04079b1b4fd340e",
+    "status": "active",
+    "change": "First version. No score of its own: it only runs after a SQL error.",
+    "results": []
+   }
+  }
+ }
+}

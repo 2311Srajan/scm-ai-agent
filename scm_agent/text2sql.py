@@ -13,6 +13,7 @@ import threading
 from datetime import date
 from functools import lru_cache
 
+from . import prompts
 from .text import normalise
 from .tools import DATA
 
@@ -216,12 +217,6 @@ def generate_sql(question):
 
 # ---------------- LLM generator ----------------
 
-FEW_SHOT = """Q: How many purchase orders are delayed?
-SQL: SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed'
-Q: Total quantity ordered per warehouse
-SQL: SELECT warehouse, SUM(quantity) FROM purchase_orders GROUP BY warehouse"""
-
-
 def message_text(content):
     """Text of a chat reply. Newer Gemini models return a list of parts instead of one string."""
     if isinstance(content, str):
@@ -230,10 +225,9 @@ def message_text(content):
 
 
 def llm_sql(llm, question, error=None, previous=None):
-    prompt = (f"Write one SQLite SELECT query that answers the question. Schema:\n{SCHEMA}\n\n{FEW_SHOT}\n\n"
-              f"Return only the SQL, no explanation.\nQ: {question}\nSQL:")
+    prompt = prompts.render("text2sql", schema=SCHEMA, question=question)
     if error:
-        prompt += f"\n(Your previous query `{previous}` failed with: {error}. Fix it.)"
+        prompt += "\n" + prompts.render("text2sql_retry", previous=previous, error=error)
     text = message_text(llm.invoke(prompt).content)
     m = re.search(r"```(?:sql)?\s*(.+?)```", text, re.S)
     return (m.group(1) if m else text).strip()

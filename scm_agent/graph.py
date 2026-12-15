@@ -24,7 +24,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 from pydantic import BaseModel, Field
 
-from . import ml_router, text2sql
+from . import ml_router, prompts, text2sql
 from .retriever import search_sop
 from .text import normalise
 from .tools import INVENTORY_TOOLS, ORDER_TOOLS, find_transfer_options, inventory, orders
@@ -165,7 +165,7 @@ def build_graph(llm=None):
             routes = keyword_route(q, ent)
         else:
             routes = llm.with_structured_output(Route).invoke(
-                [SystemMessage("Route this supply-chain question to one or more agents."), HumanMessage(q)]).routes
+                [SystemMessage(prompts.render("router")), HumanMessage(q)]).routes
             routes = [r for r in AGENTS if r in routes] or ["policy"]
         return {"routes": routes, "entities": ent, "trace": [f"supervisor -> {', '.join(routes)}"]}
 
@@ -188,8 +188,7 @@ def build_graph(llm=None):
                     trace.append(f"{name}: {t.name}({json.dumps(args)})")
                 return {"findings": findings, "trace": trace}
             bound = llm.bind_tools(tools)
-            msgs = [SystemMessage(f"You are the {name} agent in a supply-chain team. Use your tools to get "
-                                  f"facts. Never guess numbers. Stop when you have what the question needs."),
+            msgs = [SystemMessage(prompts.render("specialist_agent", agent=name)),
                     HumanMessage(state["question"])]
             for _ in range(MAX_TOOL_TURNS):
                 reply = bound.invoke(msgs)
@@ -209,8 +208,7 @@ def build_graph(llm=None):
         if llm is None:
             return {"answer": compose_offline(state["findings"])}
         facts = json.dumps(state["findings"], default=str)[:12000]
-        reply = llm.invoke([SystemMessage("Answer the supply-chain question using ONLY these tool results. "
-                                          "Quote SKUs, PO numbers and numbers exactly. Say if data is missing."),
+        reply = llm.invoke([SystemMessage(prompts.render("composer")),
                             HumanMessage(f"Question: {state['question']}\n\nTool results: {facts}")])
         return {"answer": text2sql.message_text(reply.content)}
 

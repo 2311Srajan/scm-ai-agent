@@ -1,0 +1,15 @@
+{"question": "Number of orders still in transit to Indore", "gold_sql": "SELECT COUNT(*) FROM purchase_orders WHERE status='In transit' AND warehouse='Indore'"}
+{"question": "Which delay reason comes up least often?", "gold_sql": "SELECT delay_reason, COUNT(*) FROM purchase_orders WHERE status='Delayed' GROUP BY delay_reason ORDER BY COUNT(*) ASC LIMIT 1"}
+{"question": "How many hydraulics rows are below reorder point in Pune?", "gold_sql": "SELECT COUNT(*) FROM inventory WHERE category='Hydraulics' AND warehouse='Pune' AND on_hand < reorder_point"}
+{"question": "What percentage of all purchase orders have been delivered?", "gold_sql": "SELECT 100.0 * SUM(status='Delivered') / COUNT(*) FROM purchase_orders"}
+{"question": "Average safety stock by warehouse", "gold_sql": "SELECT warehouse, AVG(safety_stock) FROM inventory GROUP BY warehouse"}
+{"question": "How many orders from Shakti Industrial are late by more than 5 days?", "gold_sql": "SELECT COUNT(*) FROM purchase_orders WHERE supplier='Shakti Industrial' AND status='Delayed' AND delay_days > 5"}
+{"question": "Which category has the highest average lead time?", "gold_sql": "SELECT category, AVG(lead_time_days) FROM inventory GROUP BY category ORDER BY AVG(lead_time_days) DESC LIMIT 1"}
+{"question": "Total units on order that have not been delivered yet, by warehouse", "gold_sql": "SELECT warehouse, SUM(quantity) FROM purchase_orders WHERE status != 'Delivered' GROUP BY warehouse"}
+{"question": "Average delay in days for late orders going to Pune", "gold_sql": "SELECT AVG(delay_days) FROM purchase_orders WHERE status='Delayed' AND warehouse='Pune'"}
+{"question": "How many different suppliers do we order from?", "gold_sql": "SELECT COUNT(DISTINCT supplier) FROM purchase_orders"}
+{"question": "Percent of fasteners inventory rows that are low on stock", "gold_sql": "SELECT 100.0 * SUM(on_hand < reorder_point) / COUNT(*) FROM inventory WHERE category='Fasteners'"}
+{"question": "Sagar Packaging se kitne order abhi tak nahi aaye?", "gold_sql": "SELECT COUNT(*) FROM purchase_orders WHERE supplier='Sagar Packaging' AND status != 'Delivered'"}
+{"question": "How many orders are for mechanical products?", "gold_sql": "SELECT COUNT(*) FROM purchase_orders p JOIN (SELECT DISTINCT sku, category FROM inventory) i ON p.sku = i.sku WHERE i.category='Mechanical'"}
+{"question": "Which supplier has the highest average order quantity?", "gold_sql": "SELECT supplier, AVG(quantity) FROM purchase_orders GROUP BY supplier ORDER BY AVG(quantity) DESC LIMIT 1"}
+{"question": "Number of SKU and warehouse rows with zero shortfall", "gold_sql": "SELECT COUNT(*) FROM inventory WHERE on_hand >= reorder_point"}

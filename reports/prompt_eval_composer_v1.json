@@ -1,0 +1,134 @@
+{
+ "summary": {
+  "prompt": "composer",
+  "version": "v1",
+  "model": "gemini-3.5-flash-lite",
+  "source": "answers saved in reports/eval_llm_set2.json",
+  "answers": 30,
+  "every_number_in_tool_results": "29/30"
+ },
+ "results": [
+  {
+   "question": "Are we about to run out of anything at the Pune site?",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "chennai godown mein kya kya khatam hone wala hai",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "Electrical items needing replenishment",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "Fasteners short in Indore?",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "which items need a purchase requisition right now",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "How many units of SKU-113 are on hand?",
+   "not_in_tool_results": [
+    "1803"
+   ]
+  },
+  {
+   "question": "welding rod quantity at Chennai",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "drive chain - are we ok in Pune?",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "conveyor roller on hand Indore",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "proximity sensor stock position",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "Chennai needs lubricant, can another site transfer some?",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "transfer SKU-108 into Chennai",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "Where is PO-5077?",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "PO-5001 ka status batao",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "has PO 5110 been delivered",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "Nova Fasteners late deliveries",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "Deccan Electricals - anything stuck?",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "Indore ke liye kaunse orders der se aa rahe hain",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "list every PO that missed its promised date",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "incoming orders for gear pumps",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "SKU-111 pending POs for Chennai",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "A supplier is 5 days late. Who do I escalate to?",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "How often are A-class items counted?",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "Who pays for air freight when the supplier caused the delay?",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "How many days does a road transfer between warehouses take?",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "how often is safety stock reviewed",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "what goes on a supplier scorecard",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "SKU-107 in Chennai: stock and incoming orders",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "Bharat Hydraulics is delaying again, what does the SLA say about penalties?",
+   "not_in_tool_results": []
+  },
+  {
+   "question": "Pune low stock list, and when should we transfer stock instead of buying?",
+   "not_in_tool_results": []
+  }
+ ]
+}

@@ -77,6 +77,10 @@ Reports: `reports/eval_llm_set2.json`, `reports/eval_llm_text2sql.json`, `report
 - For Text2SQL on this narrow schema the rule-based generator is still more accurate and runs in under 1 ms. Gemini's misses: a lowercase category value (`'electrical'` vs `'Electrical'`), a forgotten warehouse filter with a fraction instead of a percentage, and two queries that returned only the name without the value column (the strict row comparison counts those as wrong).
 - Practical design: keep the deterministic path for questions it covers and use the LLM where wording is new.
 
+## Prompt library
+
+All LLM prompts live in [prompts/](prompts/) as versioned text files, with a registry of purpose, variables, change notes and test results. Released versions are locked by SHA-256, evaluation reports record the versions used, and `SCM_PROMPT_TEXT2SQL=v2` switches a version without a code change. `python scripts/eval_prompts.py` compares versions. Scores are in [prompts/README.md](prompts/README.md). On the 30 saved held-out answers, 29 contained only figures returned by the tools; the other added a correct total of its own.
+
 ## Text2SQL (analytics agent)
 
 `scm_agent/text2sql.py` loads both tables into an in-memory SQLite database and turns aggregate questions into SQL:
@@ -202,7 +206,7 @@ Other known limits:
 ```bash
 pip install -r requirements.txt
 python scripts/make_data.py          # already committed; regenerates the same files
-pytest -q                            # 12 tests (Spark/DSPy tests skipped if not installed)
+pytest -q                            # 22 tests (Spark/DSPy tests skipped if not installed)
 python scripts/eval.py && python scripts/eval.py --set 2
 python scripts/eval_text2sql.py && python scripts/eval_text2sql.py --heldout
 python scripts/quality_gate.py
