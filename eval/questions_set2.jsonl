@@ -1,0 +1,30 @@
+{"question": "Are we about to run out of anything at the Pune site?", "routes": ["inventory"], "checks": [{"type": "low_stock", "warehouse": "Pune"}]}
+{"question": "chennai godown mein kya kya khatam hone wala hai", "routes": ["inventory"], "checks": [{"type": "low_stock", "warehouse": "Chennai"}]}
+{"question": "Electrical items needing replenishment", "routes": ["inventory"], "checks": [{"type": "low_stock", "category": "Electrical"}]}
+{"question": "Fasteners short in Indore?", "routes": ["inventory"], "checks": [{"type": "low_stock", "warehouse": "Indore", "category": "Fasteners"}]}
+{"question": "which items need a purchase requisition right now", "routes": ["inventory"], "checks": [{"type": "low_stock"}]}
+{"question": "How many units of SKU-113 are on hand?", "routes": ["inventory"], "checks": [{"type": "stock", "sku": "SKU-113"}]}
+{"question": "welding rod quantity at Chennai", "routes": ["inventory"], "checks": [{"type": "stock", "sku": "SKU-113", "warehouse": "Chennai"}]}
+{"question": "drive chain - are we ok in Pune?", "routes": ["inventory"], "checks": [{"type": "stock", "sku": "SKU-120", "warehouse": "Pune"}]}
+{"question": "conveyor roller on hand Indore", "routes": ["inventory"], "checks": [{"type": "stock", "sku": "SKU-116", "warehouse": "Indore"}]}
+{"question": "proximity sensor stock position", "routes": ["inventory"], "checks": [{"type": "stock", "sku": "SKU-115"}]}
+{"question": "Chennai needs lubricant, can another site transfer some?", "routes": ["inventory"], "checks": [{"type": "transfer", "sku": "SKU-111", "to": "Chennai"}]}
+{"question": "transfer SKU-108 into Chennai", "routes": ["inventory"], "checks": [{"type": "transfer", "sku": "SKU-108", "to": "Chennai"}]}
+{"question": "Where is PO-5077?", "routes": ["orders"], "checks": [{"type": "po", "po_id": "PO-5077"}]}
+{"question": "PO-5001 ka status batao", "routes": ["orders"], "checks": [{"type": "po", "po_id": "PO-5001"}]}
+{"question": "has PO 5110 been delivered", "routes": ["orders"], "checks": [{"type": "po", "po_id": "PO-5110"}]}
+{"question": "Nova Fasteners late deliveries", "routes": ["orders"], "checks": [{"type": "delayed", "supplier": "Nova Fasteners"}]}
+{"question": "Deccan Electricals - anything stuck?", "routes": ["orders"], "checks": [{"type": "delayed", "supplier": "Deccan Electricals"}]}
+{"question": "Indore ke liye kaunse orders der se aa rahe hain", "routes": ["orders"], "checks": [{"type": "delayed", "warehouse": "Indore"}]}
+{"question": "list every PO that missed its promised date", "routes": ["orders"], "checks": [{"type": "delayed"}]}
+{"question": "incoming orders for gear pumps", "routes": ["orders"], "checks": [{"type": "open", "sku": "SKU-114"}]}
+{"question": "SKU-111 pending POs for Chennai", "routes": ["orders"], "checks": [{"type": "open", "sku": "SKU-111", "warehouse": "Chennai"}]}
+{"question": "A supplier is 5 days late. Who do I escalate to?", "routes": ["policy"], "checks": [{"type": "sop", "doc": "delayed-po-escalation.md"}]}
+{"question": "How often are A-class items counted?", "routes": ["policy"], "checks": [{"type": "sop", "doc": "cycle-count.md"}]}
+{"question": "Who pays for air freight when the supplier caused the delay?", "routes": ["policy"], "checks": [{"type": "sop", "doc": "expedite-shipment.md"}]}
+{"question": "How many days does a road transfer between warehouses take?", "routes": ["policy"], "checks": [{"type": "sop", "doc": "stock-transfer.md"}]}
+{"question": "how often is safety stock reviewed", "routes": ["policy"], "checks": [{"type": "sop", "doc": "safety-stock.md"}]}
+{"question": "what goes on a supplier scorecard", "routes": ["policy"], "checks": [{"type": "sop", "doc": "supplier-sla.md"}]}
+{"question": "SKU-107 in Chennai: stock and incoming orders", "routes": ["inventory", "orders"], "checks": [{"type": "stock", "sku": "SKU-107", "warehouse": "Chennai"}, {"type": "open", "sku": "SKU-107", "warehouse": "Chennai"}]}
+{"question": "Bharat Hydraulics is delaying again, what does the SLA say about penalties?", "routes": ["orders", "policy"], "checks": [{"type": "delayed", "supplier": "Bharat Hydraulics"}, {"type": "sop", "doc": "supplier-sla.md"}]}
+{"question": "Pune low stock list, and when should we transfer stock instead of buying?", "routes": ["inventory", "policy"], "checks": [{"type": "low_stock", "warehouse": "Pune"}, {"type": "sop", "doc": "stock-transfer.md"}]}

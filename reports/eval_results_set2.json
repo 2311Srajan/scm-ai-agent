@@ -1,0 +1,809 @@
+{
+ "summary": {
+  "questions": 30,
+  "routing_exact_match": "22/30",
+  "fully_correct_answers": "23/30",
+  "data_tool_checks_correct": "21/25",
+  "sop_retrieval_hit_at_3": "5/8",
+  "sop_retrieval_hit_at_1": "4/8",
+  "multi_agent_questions_correct": "3/3",
+  "latency_ms_p50": 1.43,
+  "latency_ms_p95": 2.76
+ },
+ "results": [
+  {
+   "question": "Are we about to run out of anything at the Pune site?",
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "policy"
+   ],
+   "route_ok": false,
+   "answer_ok": false,
+   "checks": [
+    {
+     "check": {
+      "type": "low_stock",
+      "warehouse": "Pune"
+     },
+     "ok": false,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> policy",
+    "policy: search_sop({\"query\": \"Are we about to run out of anything at the Pune site?\"})"
+   ]
+  },
+  {
+   "question": "chennai godown mein kya kya khatam hone wala hai",
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "low_stock",
+      "warehouse": "Chennai"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: list_low_stock({\"warehouse\": \"Chennai\", \"category\": \"\"})"
+   ]
+  },
+  {
+   "question": "Electrical items needing replenishment",
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "policy"
+   ],
+   "route_ok": false,
+   "answer_ok": false,
+   "checks": [
+    {
+     "check": {
+      "type": "low_stock",
+      "category": "Electrical"
+     },
+     "ok": false,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> policy",
+    "policy: search_sop({\"query\": \"Electrical items needing replenishment\"})"
+   ]
+  },
+  {
+   "question": "Fasteners short in Indore?",
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "policy"
+   ],
+   "route_ok": false,
+   "answer_ok": false,
+   "checks": [
+    {
+     "check": {
+      "type": "low_stock",
+      "warehouse": "Indore",
+      "category": "Fasteners"
+     },
+     "ok": false,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> policy",
+    "policy: search_sop({\"query\": \"Fasteners short in Indore?\"})"
+   ]
+  },
+  {
+   "question": "which items need a purchase requisition right now",
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "policy"
+   ],
+   "route_ok": false,
+   "answer_ok": false,
+   "checks": [
+    {
+     "check": {
+      "type": "low_stock"
+     },
+     "ok": false,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> policy",
+    "policy: search_sop({\"query\": \"which items need a purchase requisition right now\"})"
+   ]
+  },
+  {
+   "question": "How many units of SKU-113 are on hand?",
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "stock",
+      "sku": "SKU-113"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: check_stock({\"sku\": \"SKU-113\", \"warehouse\": \"\"})"
+   ]
+  },
+  {
+   "question": "welding rod quantity at Chennai",
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "stock",
+      "sku": "SKU-113",
+      "warehouse": "Chennai"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: check_stock({\"sku\": \"SKU-113\", \"warehouse\": \"Chennai\"})"
+   ]
+  },
+  {
+   "question": "drive chain - are we ok in Pune?",
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "stock",
+      "sku": "SKU-120",
+      "warehouse": "Pune"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: check_stock({\"sku\": \"SKU-120\", \"warehouse\": \"Pune\"})"
+   ]
+  },
+  {
+   "question": "conveyor roller on hand Indore",
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "stock",
+      "sku": "SKU-116",
+      "warehouse": "Indore"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: check_stock({\"sku\": \"SKU-116\", \"warehouse\": \"Indore\"})"
+   ]
+  },
+  {
+   "question": "proximity sensor stock position",
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "stock",
+      "sku": "SKU-115"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: check_stock({\"sku\": \"SKU-115\", \"warehouse\": \"\"})"
+   ]
+  },
+  {
+   "question": "Chennai needs lubricant, can another site transfer some?",
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "transfer",
+      "sku": "SKU-111",
+      "to": "Chennai"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: check_stock({\"sku\": \"SKU-111\", \"warehouse\": \"Chennai\"})",
+    "inventory: find_transfer_options({\"sku\": \"SKU-111\", \"to_warehouse\": \"Chennai\"})"
+   ]
+  },
+  {
+   "question": "transfer SKU-108 into Chennai",
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "transfer",
+      "sku": "SKU-108",
+      "to": "Chennai"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: check_stock({\"sku\": \"SKU-108\", \"warehouse\": \"Chennai\"})",
+    "inventory: find_transfer_options({\"sku\": \"SKU-108\", \"to_warehouse\": \"Chennai\"})"
+   ]
+  },
+  {
+   "question": "Where is PO-5077?",
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "po",
+      "po_id": "PO-5077"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: get_po_status({\"po_id\": \"PO-5077\"})"
+   ]
+  },
+  {
+   "question": "PO-5001 ka status batao",
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "po",
+      "po_id": "PO-5001"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: get_po_status({\"po_id\": \"PO-5001\"})"
+   ]
+  },
+  {
+   "question": "has PO 5110 been delivered",
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "po",
+      "po_id": "PO-5110"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: get_po_status({\"po_id\": \"PO-5110\"})"
+   ]
+  },
+  {
+   "question": "Nova Fasteners late deliveries",
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "delayed",
+      "supplier": "Nova Fasteners"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: list_delayed_orders({\"supplier\": \"Nova Fasteners\", \"warehouse\": \"\"})"
+   ]
+  },
+  {
+   "question": "Deccan Electricals - anything stuck?",
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "delayed",
+      "supplier": "Deccan Electricals"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: list_delayed_orders({\"supplier\": \"Deccan Electricals\", \"warehouse\": \"\"})"
+   ]
+  },
+  {
+   "question": "Indore ke liye kaunse orders der se aa rahe hain",
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "delayed",
+      "warehouse": "Indore"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: list_delayed_orders({\"supplier\": \"\", \"warehouse\": \"Indore\"})"
+   ]
+  },
+  {
+   "question": "list every PO that missed its promised date",
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "delayed"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: list_delayed_orders({\"supplier\": \"\", \"warehouse\": \"\"})"
+   ]
+  },
+  {
+   "question": "incoming orders for gear pumps",
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "open",
+      "sku": "SKU-114"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: open_orders_for_sku({\"sku\": \"SKU-114\", \"warehouse\": \"\"})"
+   ]
+  },
+  {
+   "question": "SKU-111 pending POs for Chennai",
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "open",
+      "sku": "SKU-111",
+      "warehouse": "Chennai"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: open_orders_for_sku({\"sku\": \"SKU-111\", \"warehouse\": \"Chennai\"})"
+   ]
+  },
+  {
+   "question": "A supplier is 5 days late. Who do I escalate to?",
+   "expected_routes": [
+    "policy"
+   ],
+   "routes": [
+    "policy"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "sop",
+      "doc": "delayed-po-escalation.md"
+     },
+     "ok": true,
+     "sop_top1": true
+    }
+   ],
+   "trace": [
+    "supervisor -> policy",
+    "policy: search_sop({\"query\": \"A supplier is 5 days late. Who do I escalate to?\"})"
+   ]
+  },
+  {
+   "question": "How often are A-class items counted?",
+   "expected_routes": [
+    "policy"
+   ],
+   "routes": [
+    "policy"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "sop",
+      "doc": "cycle-count.md"
+     },
+     "ok": true,
+     "sop_top1": true
+    }
+   ],
+   "trace": [
+    "supervisor -> policy",
+    "policy: search_sop({\"query\": \"How often are A-class items counted?\"})"
+   ]
+  },
+  {
+   "question": "Who pays for air freight when the supplier caused the delay?",
+   "expected_routes": [
+    "policy"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "route_ok": false,
+   "answer_ok": false,
+   "checks": [
+    {
+     "check": {
+      "type": "sop",
+      "doc": "expedite-shipment.md"
+     },
+     "ok": false,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: list_delayed_orders({\"supplier\": \"\", \"warehouse\": \"\"})"
+   ]
+  },
+  {
+   "question": "How many days does a road transfer between warehouses take?",
+   "expected_routes": [
+    "policy"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "route_ok": false,
+   "answer_ok": false,
+   "checks": [
+    {
+     "check": {
+      "type": "sop",
+      "doc": "stock-transfer.md"
+     },
+     "ok": false,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: list_low_stock({\"warehouse\": \"\", \"category\": \"\"})"
+   ]
+  },
+  {
+   "question": "how often is safety stock reviewed",
+   "expected_routes": [
+    "policy"
+   ],
+   "routes": [
+    "policy"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "sop",
+      "doc": "safety-stock.md"
+     },
+     "ok": true,
+     "sop_top1": true
+    }
+   ],
+   "trace": [
+    "supervisor -> policy",
+    "policy: search_sop({\"query\": \"how often is safety stock reviewed\"})"
+   ]
+  },
+  {
+   "question": "what goes on a supplier scorecard",
+   "expected_routes": [
+    "policy"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "route_ok": false,
+   "answer_ok": false,
+   "checks": [
+    {
+     "check": {
+      "type": "sop",
+      "doc": "supplier-sla.md"
+     },
+     "ok": false,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: list_delayed_orders({\"supplier\": \"\", \"warehouse\": \"\"})"
+   ]
+  },
+  {
+   "question": "SKU-107 in Chennai: stock and incoming orders",
+   "expected_routes": [
+    "inventory",
+    "orders"
+   ],
+   "routes": [
+    "inventory",
+    "orders"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "stock",
+      "sku": "SKU-107",
+      "warehouse": "Chennai"
+     },
+     "ok": true,
+     "sop_top1": null
+    },
+    {
+     "check": {
+      "type": "open",
+      "sku": "SKU-107",
+      "warehouse": "Chennai"
+     },
+     "ok": true,
+     "sop_top1": null
+    }
+   ],
+   "trace": [
+    "supervisor -> inventory, orders",
+    "inventory: check_stock({\"sku\": \"SKU-107\", \"warehouse\": \"Chennai\"})",
+    "orders: open_orders_for_sku({\"sku\": \"SKU-107\", \"warehouse\": \"Chennai\"})"
+   ]
+  },
+  {
+   "question": "Bharat Hydraulics is delaying again, what does the SLA say about penalties?",
+   "expected_routes": [
+    "orders",
+    "policy"
+   ],
+   "routes": [
+    "orders",
+    "policy"
+   ],
+   "route_ok": true,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "delayed",
+      "supplier": "Bharat Hydraulics"
+     },
+     "ok": true,
+     "sop_top1": null
+    },
+    {
+     "check": {
+      "type": "sop",
+      "doc": "supplier-sla.md"
+     },
+     "ok": true,
+     "sop_top1": false
+    }
+   ],
+   "trace": [
+    "supervisor -> orders, policy",
+    "orders: list_delayed_orders({\"supplier\": \"Bharat Hydraulics\", \"warehouse\": \"\"})",
+    "policy: search_sop({\"query\": \"Bharat Hydraulics is delaying again, what does the SLA say about penalties?\"})"
+   ]
+  },
+  {
+   "question": "Pune low stock list, and when should we transfer stock instead of buying?",
+   "expected_routes": [
+    "inventory",
+    "policy"
+   ],
+   "routes": [
+    "inventory",
+    "orders",
+    "policy"
+   ],
+   "route_ok": false,
+   "answer_ok": true,
+   "checks": [
+    {
+     "check": {
+      "type": "low_stock",
+      "warehouse": "Pune"
+     },
+     "ok": true,
+     "sop_top1": null
+    },
+    {
+     "check": {
+      "type": "sop",
+      "doc": "stock-transfer.md"
+     },
+     "ok": true,
+     "sop_top1": true
+    }
+   ],
+   "trace": [
+    "supervisor -> inventory, orders, policy",
+    "inventory: list_low_stock({\"warehouse\": \"Pune\", \"category\": \"\"})",
+    "orders: list_delayed_orders({\"supplier\": \"\", \"warehouse\": \"Pune\"})",
+    "policy: search_sop({\"query\": \"Pune low stock list, and when should we transfer stock instead of buying?\"})"
+   ]
+  }
+ ]
+}

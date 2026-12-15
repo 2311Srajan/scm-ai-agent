@@ -1,0 +1,40 @@
+{"question": "Which SKUs in Chennai are below reorder point?", "routes": ["inventory"], "checks": [{"type": "low_stock", "warehouse": "Chennai"}]}
+{"question": "pune warehouse me kaunsa maal reorder point se neeche hai", "routes": ["inventory"], "checks": [{"type": "low_stock", "warehouse": "Pune"}]}
+{"question": "List low stock items at Indore", "routes": ["inventory"], "checks": [{"type": "low_stock", "warehouse": "Indore"}]}
+{"question": "Any hydraulics items running low on stock?", "routes": ["inventory"], "checks": [{"type": "low_stock", "category": "Hydraulics"}]}
+{"question": "show all stockout risks across warehouses", "routes": ["inventory"], "checks": [{"type": "low_stock"}]}
+{"question": "Packaging stock below reorder in Chennai", "routes": ["inventory"], "checks": [{"type": "low_stock", "warehouse": "Chennai", "category": "Packaging"}]}
+{"question": "How much stock of SKU-107 do we have in Chennai?", "routes": ["inventory"], "checks": [{"type": "stock", "sku": "SKU-107", "warehouse": "Chennai"}]}
+{"question": "SKU 114 kitna stok hai", "routes": ["inventory"], "checks": [{"type": "stock", "sku": "SKU-114"}]}
+{"question": "gear pump inventory in Pune", "routes": ["inventory"], "checks": [{"type": "stock", "sku": "SKU-114", "warehouse": "Pune"}]}
+{"question": "days of cover for lubricant at Indore", "routes": ["inventory"], "checks": [{"type": "stock", "sku": "SKU-111", "warehouse": "Indore"}]}
+{"question": "stock level of hex bolt", "routes": ["inventory"], "checks": [{"type": "stock", "sku": "SKU-117"}]}
+{"question": "Can we transfer SKU-101 to Chennai from another warehouse?", "routes": ["inventory"], "checks": [{"type": "transfer", "sku": "SKU-101", "to": "Chennai"}]}
+{"question": "transfer LED panels to Chennai - who has spare?", "routes": ["inventory"], "checks": [{"type": "transfer", "sku": "SKU-107", "to": "Chennai"}]}
+{"question": "stock transfer options for SKU-119 into Chennai", "routes": ["inventory"], "checks": [{"type": "transfer", "sku": "SKU-119", "to": "Chennai"}]}
+{"question": "What is the status of PO-5012?", "routes": ["orders"], "checks": [{"type": "po", "po_id": "PO-5012"}]}
+{"question": "PO 5040 kab aayega?", "routes": ["orders"], "checks": [{"type": "po", "po_id": "PO-5040"}]}
+{"question": "eta for po-5099", "routes": ["orders"], "checks": [{"type": "po", "po_id": "PO-5099"}]}
+{"question": "Is PO-5063 delayed?", "routes": ["orders"], "checks": [{"type": "po", "po_id": "PO-5063"}]}
+{"question": "Show all delayed purchase orders", "routes": ["orders"], "checks": [{"type": "delayed"}]}
+{"question": "Om Components ke delayed orders dikhao", "routes": ["orders"], "checks": [{"type": "delayed", "supplier": "Om Components"}]}
+{"question": "Which Bharat Hydraulics orders are late?", "routes": ["orders"], "checks": [{"type": "delayed", "supplier": "Bharat Hydraulics"}]}
+{"question": "delayd shipments to Pune", "routes": ["orders"], "checks": [{"type": "delayed", "warehouse": "Pune"}]}
+{"question": "Sagar Packaging deliveries delayed for Indore", "routes": ["orders"], "checks": [{"type": "delayed", "supplier": "Sagar Packaging", "warehouse": "Indore"}]}
+{"question": "open purchase orders for SKU-106", "routes": ["orders"], "checks": [{"type": "open", "sku": "SKU-106"}]}
+{"question": "when will the next bearing shipment arrive in Pune", "routes": ["orders"], "checks": [{"type": "open", "sku": "SKU-101", "warehouse": "Pune"}]}
+{"question": "What is the reorder policy?", "routes": ["policy"], "checks": [{"type": "sop", "doc": "reorder-policy.md"}]}
+{"question": "How do we escalate a delayed PO?", "routes": ["policy"], "checks": [{"type": "sop", "doc": "delayed-po-escalation.md"}]}
+{"question": "supplier ka on-time delivery SLA kya hai", "routes": ["policy"], "checks": [{"type": "sop", "doc": "supplier-sla.md"}]}
+{"question": "Who approves a requisition above 5 lakh?", "routes": ["policy"], "checks": [{"type": "sop", "doc": "reorder-policy.md"}]}
+{"question": "How is safety stock set for critical spares?", "routes": ["policy"], "checks": [{"type": "sop", "doc": "safety-stock.md"}]}
+{"question": "When should we expedite a shipment by air?", "routes": ["policy"], "checks": [{"type": "sop", "doc": "expedite-shipment.md"}]}
+{"question": "what paperwork is needed to move goods between warehouses", "routes": ["policy"], "checks": [{"type": "sop", "doc": "stock-transfer.md"}]}
+{"question": "cycle count variance rule", "routes": ["policy"], "checks": [{"type": "sop", "doc": "cycle-count.md"}]}
+{"question": "goods failed quality inspection, what is the procedure", "routes": ["policy"], "checks": [{"type": "sop", "doc": "returns-to-supplier.md"}]}
+{"question": "What is the penalty if a supplier misses delivery targets?", "routes": ["policy"], "checks": [{"type": "sop", "doc": "supplier-sla.md"}]}
+{"question": "bearing stock in Pune and its open orders", "routes": ["inventory", "orders"], "checks": [{"type": "stock", "sku": "SKU-101", "warehouse": "Pune"}, {"type": "open", "sku": "SKU-101", "warehouse": "Pune"}]}
+{"question": "Chennai low stock items and delayed orders for Chennai", "routes": ["inventory", "orders"], "checks": [{"type": "low_stock", "warehouse": "Chennai"}, {"type": "delayed", "warehouse": "Chennai"}]}
+{"question": "MCB 32A stock in Chennai, any pending orders?", "routes": ["inventory", "orders"], "checks": [{"type": "stock", "sku": "SKU-106", "warehouse": "Chennai"}, {"type": "open", "sku": "SKU-106", "warehouse": "Chennai"}]}
+{"question": "Om Components orders are late - how should we escalate?", "routes": ["orders", "policy"], "checks": [{"type": "delayed", "supplier": "Om Components"}, {"type": "sop", "doc": "delayed-po-escalation.md"}]}
+{"question": "Indore is low on stock, what does the reorder policy say about order quantity?", "routes": ["inventory", "policy"], "checks": [{"type": "low_stock", "warehouse": "Indore"}, {"type": "sop", "doc": "reorder-policy.md"}]}

@@ -1,0 +1,30 @@
+"""REST API for the supply-chain agents. Run: uvicorn api.main:app  (docs at /docs)"""
+import os
+
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+from scm_agent.graph import ask, build_graph, gemini_llm
+
+app = FastAPI(title="SCM AI Agent", version="1.0")
+USE_LLM = os.environ.get("SCM_USE_LLM") == "1" and bool(os.environ.get("GOOGLE_API_KEY"))
+GRAPH = build_graph(gemini_llm() if USE_LLM else None)
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "mode": "llm" if USE_LLM else "offline"}
+
+
+@app.post("/ask")
+def ask_endpoint(body: Question):
+    try:
+        out = ask(body.question, graph=GRAPH)
+    except Exception as exc:  # surface agent errors as 502, not a stack trace
+        raise HTTPException(status_code=502, detail=f"Agent error: {exc}") from exc
+    return {"routes": out["routes"], "trace": out["trace"], "answer": out["answer"],
+            "findings": out["findings"], "latency_ms": out["latency_ms"]}

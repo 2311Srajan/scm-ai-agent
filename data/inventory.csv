@@ -1,0 +1,61 @@
+sku,product,category,warehouse,on_hand,avg_daily_demand,lead_time_days,safety_stock,reorder_point
+SKU-101,Bearing 6204,Mechanical,Pune,272,45,6,93,363
+SKU-101,Bearing 6204,Mechanical,Indore,331,19,7,80,213
+SKU-101,Bearing 6204,Mechanical,Chennai,90,39,5,147,342
+SKU-102,V-Belt A42,Mechanical,Pune,164,10,9,27,117
+SKU-102,V-Belt A42,Mechanical,Indore,843,40,9,166,526
+SKU-102,V-Belt A42,Mechanical,Chennai,313,31,10,104,414
+SKU-103,Hydraulic Hose 1/2in,Hydraulics,Pune,227,60,3,257,437
+SKU-103,Hydraulic Hose 1/2in,Hydraulics,Indore,320,32,13,91,507
+SKU-103,Hydraulic Hose 1/2in,Hydraulics,Chennai,778,53,13,122,811
+SKU-104,Pressure Valve PV-20,Hydraulics,Pune,873,27,14,103,481
+SKU-104,Pressure Valve PV-20,Hydraulics,Indore,2256,51,17,184,1051
+SKU-104,Pressure Valve PV-20,Hydraulics,Chennai,467,29,5,106,251
+SKU-105,Copper Wire 2.5mm,Electrical,Pune,1255,44,14,164,780
+SKU-105,Copper Wire 2.5mm,Electrical,Indore,217,7,10,30,100
+SKU-105,Copper Wire 2.5mm,Electrical,Chennai,827,59,10,271,861
+SKU-106,MCB 32A,Electrical,Pune,511,34,14,85,561
+SKU-106,MCB 32A,Electrical,Indore,1113,47,11,193,710
+SKU-106,MCB 32A,Electrical,Chennai,72,9,8,32,104
+SKU-107,LED Panel 40W,Electrical,Pune,1243,34,15,96,606
+SKU-107,LED Panel 40W,Electrical,Indore,942,49,20,130,1110
+SKU-107,LED Panel 40W,Electrical,Chennai,95,54,4,145,361
+SKU-108,Corrugated Box L,Packaging,Pune,277,25,15,70,445
+SKU-108,Corrugated Box L,Packaging,Indore,768,41,13,108,641
+SKU-108,Corrugated Box L,Packaging,Chennai,428,46,17,112,894
+SKU-109,Stretch Film 500mm,Packaging,Pune,2080,52,20,188,1228
+SKU-109,Stretch Film 500mm,Packaging,Indore,494,32,21,102,774
+SKU-109,Stretch Film 500mm,Packaging,Chennai,500,13,19,45,292
+SKU-110,Pallet Wooden 1200,Packaging,Pune,264,60,6,148,508
+SKU-110,Pallet Wooden 1200,Packaging,Indore,921,48,16,182,950
+SKU-110,Pallet Wooden 1200,Packaging,Chennai,1896,43,17,154,885
+SKU-111,Lubricant ISO 68,Consumables,Pune,181,60,3,242,422
+SKU-111,Lubricant ISO 68,Consumables,Indore,526,39,11,168,597
+SKU-111,Lubricant ISO 68,Consumables,Chennai,88,23,16,57,425
+SKU-112,Safety Gloves L,Consumables,Pune,1400,51,11,251,812
+SKU-112,Safety Gloves L,Consumables,Indore,313,37,6,171,393
+SKU-112,Safety Gloves L,Consumables,Chennai,519,45,19,172,1027
+SKU-113,Welding Rod 3.15,Consumables,Pune,1082,53,8,192,616
+SKU-113,Welding Rod 3.15,Consumables,Indore,304,38,3,144,258
+SKU-113,Welding Rod 3.15,Consumables,Chennai,417,12,14,56,224
+SKU-114,Gear Pump GP-5,Hydraulics,Pune,571,24,10,52,292
+SKU-114,Gear Pump GP-5,Hydraulics,Indore,169,10,5,42,92
+SKU-114,Gear Pump GP-5,Hydraulics,Chennai,588,53,20,228,1288
+SKU-115,Proximity Sensor M18,Electrical,Pune,988,35,20,87,787
+SKU-115,Proximity Sensor M18,Electrical,Indore,1848,43,16,210,898
+SKU-115,Proximity Sensor M18,Electrical,Chennai,695,53,9,219,696
+SKU-116,Conveyor Roller 50mm,Mechanical,Pune,1005,47,14,156,814
+SKU-116,Conveyor Roller 50mm,Mechanical,Indore,133,12,10,32,152
+SKU-116,Conveyor Roller 50mm,Mechanical,Chennai,610,42,20,113,953
+SKU-117,Hex Bolt M12,Fasteners,Pune,121,9,4,24,60
+SKU-117,Hex Bolt M12,Fasteners,Indore,617,60,13,133,913
+SKU-117,Hex Bolt M12,Fasteners,Chennai,451,47,18,124,970
+SKU-118,Nylon Washer M10,Fasteners,Pune,1771,41,21,140,1001
+SKU-118,Nylon Washer M10,Fasteners,Indore,410,56,16,144,1040
+SKU-118,Nylon Washer M10,Fasteners,Chennai,627,32,14,105,553
+SKU-119,Cable Tie 300mm,Consumables,Pune,887,51,4,205,409
+SKU-119,Cable Tie 300mm,Consumables,Indore,69,11,4,35,79
+SKU-119,Cable Tie 300mm,Consumables,Chennai,305,60,6,165,525
+SKU-120,Drive Chain 08B,Mechanical,Pune,257,33,7,108,339
+SKU-120,Drive Chain 08B,Mechanical,Indore,321,20,5,67,167
+SKU-120,Drive Chain 08B,Mechanical,Chennai,717,40,6,86,326

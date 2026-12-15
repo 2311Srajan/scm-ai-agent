@@ -1,0 +1,121 @@
+po_id,sku,warehouse,supplier,quantity,order_date,promised_date,status,eta,delay_reason
+PO-5001,SKU-118,Chennai,Nova Fasteners,500,2026-12-08,2026-12-22,Delayed,2026-12-27,Supplier capacity shortfall
+PO-5002,SKU-111,Indore,Sagar Packaging,500,2026-11-30,2026-12-11,Delayed,2026-12-17,Supplier capacity shortfall
+PO-5003,SKU-101,Pune,Om Components,500,2026-11-27,2026-12-03,Delayed,2026-12-24,Quality hold at supplier
+PO-5004,SKU-115,Chennai,Om Components,200,2026-12-04,2026-12-13,Delivered,,
+PO-5005,SKU-102,Pune,Shakti Industrial,1000,2026-11-23,2026-12-02,Delivered,,
+PO-5006,SKU-111,Pune,Om Components,100,2026-12-10,2026-12-13,Delayed,2026-12-18,Supplier capacity shortfall
+PO-5007,SKU-113,Chennai,Om Components,1000,2026-11-28,2026-12-12,Delivered,,
+PO-5008,SKU-106,Pune,Deccan Electricals,250,2026-12-08,2026-12-22,In transit,2026-12-22,
+PO-5009,SKU-105,Indore,Om Components,200,2026-11-28,2026-12-08,Delivered,,
+PO-5010,SKU-115,Pune,Om Components,100,2026-11-14,2026-12-04,Delivered,,
+PO-5011,SKU-101,Pune,Om Components,200,2026-11-07,2026-11-13,Delayed,2026-12-18,Raw material shortage
+PO-5012,SKU-111,Chennai,Sagar Packaging,250,2026-12-05,2026-12-21,Delayed,2026-12-24,Supplier capacity shortfall
+PO-5013,SKU-107,Pune,Deccan Electricals,1000,2026-11-15,2026-11-30,Delayed,2026-12-21,Raw material shortage
+PO-5014,SKU-101,Pune,Om Components,100,2026-12-07,2026-12-13,Delayed,2026-12-19,Quality hold at supplier
+PO-5015,SKU-119,Chennai,Om Components,250,2026-11-08,2026-11-14,Delivered,,
+PO-5016,SKU-113,Chennai,Om Components,250,2026-11-22,2026-12-06,Delivered,,
+PO-5017,SKU-111,Chennai,Sagar Packaging,500,2026-11-27,2026-12-13,Delayed,2026-12-17,Transporter strike
+PO-5018,SKU-118,Chennai,Shakti Industrial,250,2026-12-11,2026-12-25,In transit,2026-12-25,
+PO-5019,SKU-104,Indore,Bharat Hydraulics,100,2026-11-08,2026-11-25,In transit,2026-12-15,
+PO-5020,SKU-119,Chennai,Om Components,250,2026-11-09,2026-11-15,Delivered,,
+PO-5021,SKU-113,Indore,Om Components,250,2026-11-16,2026-11-19,Delivered,,
+PO-5022,SKU-108,Chennai,Sagar Packaging,200,2026-11-21,2026-12-08,Delivered,,
+PO-5023,SKU-115,Pune,Deccan Electricals,200,2026-11-21,2026-12-11,Delayed,2026-12-23,Raw material shortage
+PO-5024,SKU-120,Chennai,Shakti Industrial,100,2026-12-03,2026-12-09,Delayed,2026-12-19,Port congestion
+PO-5025,SKU-104,Chennai,Bharat Hydraulics,200,2026-11-17,2026-11-22,Delayed,2026-12-20,Quality hold at supplier
+PO-5026,SKU-117,Chennai,Nova Fasteners,200,2026-11-19,2026-12-07,Delayed,2026-12-24,Supplier capacity shortfall
+PO-5027,SKU-118,Indore,Shakti Industrial,200,2026-11-21,2026-12-07,Delivered,,
+PO-5028,SKU-105,Chennai,Deccan Electricals,250,2026-12-01,2026-12-11,Delivered,,
+PO-5029,SKU-119,Indore,Om Components,1000,2026-11-26,2026-11-30,Delivered,,
+PO-5030,SKU-109,Indore,Sagar Packaging,200,2026-12-12,2027-01-02,In transit,2027-01-02,
+PO-5031,SKU-113,Indore,Sagar Packaging,500,2026-12-11,2026-12-14,Delivered,,
+PO-5032,SKU-108,Indore,Sagar Packaging,1000,2026-11-16,2026-11-29,In transit,2026-12-16,
+PO-5033,SKU-105,Pune,Om Components,1000,2026-12-11,2026-12-25,In transit,2026-12-25,
+PO-5034,SKU-120,Chennai,Shakti Industrial,250,2026-11-20,2026-11-26,Delivered,,
+PO-5035,SKU-114,Pune,Bharat Hydraulics,1000,2026-12-06,2026-12-16,In transit,2026-12-16,
+PO-5036,SKU-107,Indore,Om Components,250,2026-11-23,2026-12-13,Delivered,,
+PO-5037,SKU-112,Chennai,Om Components,200,2026-12-01,2026-12-20,In transit,2026-12-21,
+PO-5038,SKU-114,Pune,Bharat Hydraulics,250,2026-11-18,2026-11-28,In transit,2026-12-16,
+PO-5039,SKU-105,Indore,Om Components,500,2026-11-06,2026-11-16,In transit,2026-12-16,
+PO-5040,SKU-110,Indore,Sagar Packaging,100,2026-11-11,2026-11-27,In transit,2026-12-17,
+PO-5041,SKU-107,Pune,Om Components,250,2026-12-08,2026-12-23,Delayed,2026-12-28,Documentation mismatch (e-way bill)
+PO-5042,SKU-105,Chennai,Deccan Electricals,200,2026-12-04,2026-12-14,Delivered,,
+PO-5043,SKU-111,Pune,Om Components,1000,2026-11-14,2026-11-17,Delivered,,
+PO-5044,SKU-105,Pune,Om Components,200,2026-11-12,2026-11-26,Delivered,,
+PO-5045,SKU-114,Chennai,Bharat Hydraulics,1000,2026-12-07,2026-12-27,Delayed,2027-01-01,Supplier capacity shortfall
+PO-5046,SKU-110,Chennai,Sagar Packaging,100,2026-11-08,2026-11-25,Delivered,,
+PO-5047,SKU-110,Chennai,Sagar Packaging,1000,2026-11-14,2026-12-01,In transit,2026-12-16,
+PO-5048,SKU-118,Indore,Shakti Industrial,200,2026-11-08,2026-11-24,Delivered,,
+PO-5049,SKU-116,Chennai,Om Components,200,2026-11-15,2026-12-05,Delivered,,
+PO-5050,SKU-118,Chennai,Shakti Industrial,500,2026-11-10,2026-11-24,In transit,2026-12-16,
+PO-5051,SKU-102,Indore,Om Components,250,2026-11-28,2026-12-07,Delivered,,
+PO-5052,SKU-120,Pune,Shakti Industrial,500,2026-12-05,2026-12-12,Delivered,,
+PO-5053,SKU-115,Chennai,Deccan Electricals,500,2026-11-30,2026-12-09,Delivered,,
+PO-5054,SKU-108,Pune,Sagar Packaging,500,2026-11-17,2026-12-02,Delivered,,
+PO-5055,SKU-109,Pune,Sagar Packaging,100,2026-11-07,2026-11-27,Delivered,,
+PO-5056,SKU-108,Indore,Sagar Packaging,1000,2026-11-19,2026-12-02,Delayed,2026-12-23,Raw material shortage
+PO-5057,SKU-118,Pune,Nova Fasteners,500,2026-11-12,2026-12-03,Delivered,,
+PO-5058,SKU-111,Indore,Om Components,500,2026-11-19,2026-11-30,Delivered,,
+PO-5059,SKU-116,Indore,Shakti Industrial,100,2026-11-14,2026-11-24,Delayed,2026-12-26,Raw material shortage
+PO-5060,SKU-120,Indore,Om Components,500,2026-11-06,2026-11-11,In transit,2026-12-15,
+PO-5061,SKU-103,Chennai,Bharat Hydraulics,250,2026-12-02,2026-12-15,In transit,2026-12-16,
+PO-5062,SKU-105,Indore,Om Components,500,2026-11-23,2026-12-03,Delivered,,
+PO-5063,SKU-106,Chennai,Om Components,1000,2026-11-27,2026-12-05,Delayed,2026-12-24,Transporter strike
+PO-5064,SKU-102,Pune,Om Components,200,2026-11-29,2026-12-08,In transit,2026-12-15,
+PO-5065,SKU-105,Pune,Deccan Electricals,100,2026-12-04,2026-12-18,In transit,2026-12-19,
+PO-5066,SKU-113,Pune,Om Components,1000,2026-11-14,2026-11-22,In transit,2026-12-15,
+PO-5067,SKU-113,Chennai,Om Components,100,2026-12-03,2026-12-17,Delayed,2026-12-20,Raw material shortage
+PO-5068,SKU-120,Chennai,Om Components,200,2026-11-07,2026-11-13,In transit,2026-12-16,
+PO-5069,SKU-102,Indore,Shakti Industrial,1000,2026-12-07,2026-12-16,In transit,2026-12-16,
+PO-5070,SKU-118,Pune,Nova Fasteners,500,2026-11-07,2026-11-28,Delayed,2026-12-22,Raw material shortage
+PO-5071,SKU-115,Pune,Om Components,100,2026-12-09,2026-12-29,In transit,2026-12-29,
+PO-5072,SKU-119,Pune,Sagar Packaging,250,2026-11-12,2026-11-16,Delivered,,
+PO-5073,SKU-114,Indore,Bharat Hydraulics,1000,2026-12-04,2026-12-09,Delivered,,
+PO-5074,SKU-114,Chennai,Bharat Hydraulics,1000,2026-11-09,2026-11-29,Delayed,2026-12-24,Port congestion
+PO-5075,SKU-106,Chennai,Om Components,500,2026-11-28,2026-12-06,Delayed,2026-12-18,Quality hold at supplier
+PO-5076,SKU-106,Pune,Om Components,100,2026-11-07,2026-11-21,In transit,2026-12-16,
+PO-5077,SKU-111,Indore,Sagar Packaging,250,2026-12-02,2026-12-13,In transit,2026-12-16,
+PO-5078,SKU-106,Chennai,Om Components,200,2026-11-08,2026-11-16,Delivered,,
+PO-5079,SKU-102,Chennai,Shakti Industrial,500,2026-11-17,2026-11-27,In transit,2026-12-17,
+PO-5080,SKU-114,Chennai,Bharat Hydraulics,200,2026-11-15,2026-12-05,Delayed,2026-12-18,Quality hold at supplier
+PO-5081,SKU-109,Indore,Sagar Packaging,500,2026-11-24,2026-12-15,In transit,2026-12-15,
+PO-5082,SKU-112,Chennai,Sagar Packaging,250,2026-11-16,2026-12-05,Delayed,2026-12-25,Quality hold at supplier
+PO-5083,SKU-115,Chennai,Om Components,200,2026-11-26,2026-12-05,Delivered,,
+PO-5084,SKU-103,Indore,Bharat Hydraulics,1000,2026-11-23,2026-12-06,Delivered,,
+PO-5085,SKU-117,Pune,Nova Fasteners,500,2026-12-01,2026-12-05,Delivered,,
+PO-5086,SKU-106,Chennai,Om Components,250,2026-12-07,2026-12-15,Delayed,2026-12-21,Supplier capacity shortfall
+PO-5087,SKU-104,Chennai,Bharat Hydraulics,250,2026-12-13,2026-12-18,In transit,2026-12-18,
+PO-5088,SKU-101,Chennai,Shakti Industrial,200,2026-11-08,2026-11-13,Delivered,,
+PO-5089,SKU-114,Indore,Bharat Hydraulics,500,2026-12-07,2026-12-12,Delayed,2026-12-26,Quality hold at supplier
+PO-5090,SKU-111,Pune,Sagar Packaging,100,2026-11-22,2026-11-25,Delivered,,
+PO-5091,SKU-106,Indore,Om Components,100,2026-12-06,2026-12-17,Delayed,2026-12-25,Port congestion
+PO-5092,SKU-113,Pune,Om Components,1000,2026-12-04,2026-12-12,Delivered,,
+PO-5093,SKU-107,Indore,Deccan Electricals,1000,2026-11-28,2026-12-18,In transit,2026-12-19,
+PO-5094,SKU-113,Chennai,Om Components,500,2026-11-10,2026-11-24,Delivered,,
+PO-5095,SKU-107,Indore,Om Components,100,2026-11-24,2026-12-14,In transit,2026-12-17,
+PO-5096,SKU-117,Pune,Nova Fasteners,100,2026-11-30,2026-12-04,Delivered,,
+PO-5097,SKU-104,Indore,Bharat Hydraulics,100,2026-12-02,2026-12-19,In transit,2026-12-19,
+PO-5098,SKU-109,Chennai,Sagar Packaging,250,2026-11-05,2026-11-24,In transit,2026-12-15,
+PO-5099,SKU-116,Pune,Om Components,200,2026-11-14,2026-11-28,Delivered,,
+PO-5100,SKU-120,Chennai,Om Components,100,2026-11-06,2026-11-12,In transit,2026-12-16,
+PO-5101,SKU-112,Indore,Om Components,100,2026-12-04,2026-12-10,Delayed,2026-12-19,Transporter strike
+PO-5102,SKU-104,Indore,Bharat Hydraulics,100,2026-11-05,2026-11-22,In transit,2026-12-16,
+PO-5103,SKU-110,Chennai,Sagar Packaging,500,2026-11-18,2026-12-05,Delayed,2026-12-25,Raw material shortage
+PO-5104,SKU-110,Indore,Sagar Packaging,500,2026-11-05,2026-11-21,Delivered,,
+PO-5105,SKU-116,Chennai,Om Components,100,2026-11-05,2026-11-25,Delivered,,
+PO-5106,SKU-105,Chennai,Deccan Electricals,1000,2026-11-26,2026-12-06,In transit,2026-12-16,
+PO-5107,SKU-114,Chennai,Bharat Hydraulics,500,2026-11-26,2026-12-16,In transit,2026-12-17,
+PO-5108,SKU-102,Chennai,Om Components,250,2026-11-21,2026-12-01,Delivered,,
+PO-5109,SKU-115,Pune,Deccan Electricals,250,2026-12-03,2026-12-23,In transit,2026-12-24,
+PO-5110,SKU-115,Pune,Om Components,100,2026-11-08,2026-11-28,Delivered,,
+PO-5111,SKU-107,Chennai,Om Components,500,2026-11-23,2026-11-27,Delivered,,
+PO-5112,SKU-119,Indore,Om Components,1000,2026-11-09,2026-11-13,In transit,2026-12-15,
+PO-5113,SKU-108,Chennai,Sagar Packaging,1000,2026-11-15,2026-12-02,Delayed,2026-12-20,Quality hold at supplier
+PO-5114,SKU-103,Chennai,Bharat Hydraulics,100,2026-11-15,2026-11-28,Delayed,2026-12-24,Transporter strike
+PO-5115,SKU-114,Indore,Bharat Hydraulics,100,2026-12-03,2026-12-08,Delivered,,
+PO-5116,SKU-112,Chennai,Sagar Packaging,500,2026-12-08,2026-12-27,In transit,2026-12-27,
+PO-5117,SKU-103,Indore,Bharat Hydraulics,250,2026-11-12,2026-11-25,Delayed,2026-12-21,Raw material shortage
+PO-5118,SKU-109,Chennai,Sagar Packaging,1000,2026-11-13,2026-12-02,Delivered,,
+PO-5119,SKU-104,Pune,Bharat Hydraulics,200,2026-12-01,2026-12-15,Delayed,2026-12-25,Documentation mismatch (e-way bill)
+PO-5120,SKU-119,Indore,Om Components,1000,2026-11-26,2026-11-30,Delayed,2026-12-23,Quality hold at supplier
