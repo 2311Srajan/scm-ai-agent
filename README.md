@@ -1,5 +1,7 @@
 # SCM AI Agent
 
+**Live API:** https://scm-ai-agent.onrender.com/docs (Render free tier: the first request after it has been idle takes ~50 s to wake up)
+
 A multi-agent assistant for supply-chain questions, built with **LangGraph**, **LangChain tools**, **Text2SQL** and a **FAISS vector store**, plus an **Apache Spark** supplier scorecard job.
 
 > **All data is SYNTHETIC.** Inventory, purchase orders, suppliers and SOPs were generated for this project (`scripts/make_data.py`, `docs/sop/`). Nothing is connected to a real ERP or WMS.
@@ -147,6 +149,8 @@ python scripts/dspy_text2sql.py
 - **Containerised serving:** Dockerfile + FastAPI with `/health`; deployment steps in `docs/deploy-aws.md`.
 
 ## Deployment
+
+**Live on Render** (Docker, free instance, Singapore): https://scm-ai-agent.onrender.com, Swagger UI at `/docs`. Load test against the live URL from a browser in India (`reports/load_test_render.json`): 300 requests at concurrency 10, **0% errors**, p50 301 ms, p95 473 ms, p99 501 ms, 31 req/s, network round trip included, on a 0.1-CPU instance.
 
 - `deploy/aws_ec2.sh`: launches an arm64 EC2 instance (t4g.small, ap-south-1 by default) whose user-data builds and runs the Docker image, waits for `/health`, then load-tests the live API with `scripts/load_test.py` and saves `reports/load_test_aws.json`. `deploy/aws_teardown.sh` terminates it. Manual steps: `docs/deploy-aws.md`.
 - **Concurrency fix found by load testing:** the first parallel requests raced to build the SQLite database and the FAISS index and deadlocked after 7 requests. Both are now built once under a lock at API startup, and the shared SQLite connection is serialised. Local load test after the fix: 600 requests at concurrency 20, **0% errors**, p95 99.6 ms (`tests/test_agents.py::test_concurrent_cold_start_does_not_deadlock` guards it).
