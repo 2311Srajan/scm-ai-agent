@@ -1,8 +1,4 @@
 {
- "model": "ollama_chat/qwen3.5:4b",
- "optimizer": "BootstrapFewShot(max_bootstrapped_demos=4, max_labeled_demos=4)",
- "trainset": "text2sql_dev (25)",
- "heldout_questions": 15,
- "heldout_zero_shot": "0/15",
- "heldout_compiled": "0/15"
+ "status": "no valid result yet",
+ "note": "The run on 2026-12-15 could not reach the model (Ollama was not running), so every call failed and its 0/15 scores were discarded. scripts/dspy_text2sql.py now stops before writing results if the model is unreachable."
 }

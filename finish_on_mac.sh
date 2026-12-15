@@ -19,7 +19,11 @@ fi
 curl -s -m 3 http://localhost:11434/api/tags >/dev/null && echo "Ollama is running" || echo "OLLAMA NOT RUNNING"
 
 echo "=== DSPy Text2SQL with $MODEL (takes several minutes) ==="
-SCM_DSPY_MODEL="$MODEL" python scripts/dspy_text2sql.py || echo "DSPY FAILED"
+if [[ "$MODEL" == ollama* ]] && ! curl -s -m 3 http://localhost:11434/api/tags >/dev/null; then
+  echo "SKIPPED: Ollama is not running. Install it (brew install ollama, or the app from ollama.com), start it, run again."
+else
+  SCM_DSPY_MODEL="$MODEL" python scripts/dspy_text2sql.py || echo "DSPY FAILED"
+fi
 
 echo "=== Commit and push ==="
 git add -A
