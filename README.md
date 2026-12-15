@@ -108,7 +108,16 @@ python finetune/make_router_data.py && python finetune/train_router.py
 SCM_ROUTER_MODEL=models/router python scripts/eval.py --set 2
 ```
 
-**Status: not run yet.** The script was written in an environment that could not download the model, so there are no fine-tuning results in this repo. They go here, from `reports/router_finetune.json`, after the first run.
+**Results** (Apple M-series GPU via MPS, 6 epochs, 53 s; `reports/router_finetune.json`, logged in MLflow):
+
+| Question set | Routing, fine-tuned DistilBERT | Routing, keyword router | Fully correct answers, fine-tuned | Fully correct answers, keyword |
+|---|---|---|---|---|
+| Set 1 (40) | 33/40 | **38/40** | 35/40 | **40/40** |
+| Set 2, held out (30) | **23/30** | 22/30 | **25/30** | 23/30 |
+| Text2SQL dev (25) -> analytics | 23/25 | **25/25** | - | - |
+| Text2SQL held out (15) -> analytics | 14/15 | **15/15** | - | - |
+
+**How to read this.** The fine-tuned router does better on the held-out wording of set 2 (25/30 vs 23/30 fully correct), which is the gap it was built for. It does worse on set 1 and on the analytics questions, because 387 template questions do not cover that phrasing, and it is about 10x slower (p95 ~27 ms vs ~3 ms on a laptop). Overall routing is 93/110 vs 100/110 for the keyword router, so **the keyword router stays the default**, and the fine-tuned one is opt-in with `SCM_ROUTER_MODEL`. Next step: more varied training questions (including real user phrasing), then re-run both sets.
 
 ## DSPy: optimised Text2SQL (needs an LLM key)
 

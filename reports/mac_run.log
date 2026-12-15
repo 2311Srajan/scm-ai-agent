@@ -121,3 +121,13 @@ PASS  reports/eval_text2sql_dev.json  execution_accuracy: 25 (minimum 25)
 PASS  reports/eval_text2sql_heldout.json  execution_accuracy: 14 (minimum 14)
 
 === Commit results ===
+committed
+
+=== Push to GitHub ===
+remote: Repository not found.
+fatal: repository 'https://github.com/2311Srajan/scm-ai-agent.git/' not found
+Push failed. Create an EMPTY public repo named scm-ai-agent at https://github.com/new
+(no README, no .gitignore), then run:  git push -u origin main
+
+=== Done ===
+Results: reports/router_finetune.json, reports/dspy_text2sql.json, reports/mac_run.log
