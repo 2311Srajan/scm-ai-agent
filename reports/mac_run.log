@@ -1,0 +1,123 @@
+
+=== Python ===
+Python 3.13.1
+
+=== Install (first run takes a few minutes) ===
+
+=== Tests ===
+............                                                             [100%]
+=============================== warnings summary ===============================
+scm_agent/retriever.py:11
+  /Users/srajanmishra/Claude/scm-ai-agent/scm_agent/retriever.py:11: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.vectorstores import FAISS
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 1 skipped, 1 warning in 21.01s
+
+=== Fine-tune DistilBERT router (Hugging Face) ===
+387 training questions -> /Users/srajanmishra/Claude/scm-ai-agent/finetune/router_train.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 9247.11it/s]
+[transformers] [1mDistilBertForSequenceClassification LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     | 
+------------------------+------------+-
+vocab_projector.bias    | UNEXPECTED | 
+vocab_layer_norm.weight | UNEXPECTED | 
+vocab_layer_norm.bias   | UNEXPECTED | 
+vocab_transform.bias    | UNEXPECTED | 
+vocab_transform.weight  | UNEXPECTED | 
+classifier.bias         | MISSING    | 
+classifier.weight       | MISSING    | 
+pre_classifier.bias     | MISSING    | 
+pre_classifier.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1: loss 0.5361
+epoch 2: loss 0.2429
+epoch 3: loss 0.0995
+epoch 4: loss 0.0493
+epoch 5: loss 0.0302
+epoch 6: loss 0.0213
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.33it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.32it/s]
+2026/12/15 09:48:30 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/15 09:48:30 INFO mlflow.store.db.utils: Updating database tables
+2026/12/15 09:48:31 INFO mlflow.tracking.fluent: Experiment with name 'router-finetune' does not exist. Creating a new experiment.
+{
+ "questions": {
+  "fine_tuned": "33/40",
+  "keyword_router": "38/40"
+ },
+ "questions_set2": {
+  "fine_tuned": "23/30",
+  "keyword_router": "22/30"
+ },
+ "text2sql_dev": {
+  "fine_tuned": "23/25",
+  "keyword_router": "25/25"
+ },
+ "text2sql_heldout": {
+  "fine_tuned": "14/15",
+  "keyword_router": "15/15"
+ }
+}
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 7097.54it/s]
+2026/12/15 09:48:43 INFO mlflow.tracking.fluent: Experiment with name 'agent-eval' does not exist. Creating a new experiment.
+questions                        40
+routing_exact_match              33/40
+fully_correct_answers            35/40
+data_tool_checks_correct         30/33
+sop_retrieval_hit_at_3           10/12
+sop_retrieval_hit_at_1           9/12
+multi_agent_questions_correct    5/5
+latency_ms_p50                   21.2
+latency_ms_p95                   26.75
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 9594.36it/s]
+questions                        30
+routing_exact_match              23/30
+fully_correct_answers            25/30
+data_tool_checks_correct         23/25
+sop_retrieval_hit_at_3           5/8
+sop_retrieval_hit_at_1           4/8
+multi_agent_questions_correct    2/3
+latency_ms_p50                   21.81
+latency_ms_p95                   28.56
+
+=== DSPy Text2SQL optimisation ===
+Skipped: no GOOGLE_API_KEY. Get a free key at aistudio.google.com, export GOOGLE_API_KEY=..., run again.
+
+=== Baseline evaluations + quality gate ===
+questions                        40
+routing_exact_match              38/40
+fully_correct_answers            40/40
+data_tool_checks_correct         33/33
+sop_retrieval_hit_at_3           12/12
+sop_retrieval_hit_at_1           11/12
+multi_agent_questions_correct    5/5
+latency_ms_p50                   1.47
+latency_ms_p95                   2.86
+questions                        30
+routing_exact_match              22/30
+fully_correct_answers            23/30
+data_tool_checks_correct         21/25
+sop_retrieval_hit_at_3           5/8
+sop_retrieval_hit_at_1           4/8
+multi_agent_questions_correct    3/3
+latency_ms_p50                   1.45
+latency_ms_p95                   2.77
+2026/12/15 09:49:06 INFO mlflow.tracking.fluent: Experiment with name 'text2sql-eval' does not exist. Creating a new experiment.
+set                  text2sql_dev
+questions            25
+execution_accuracy   25/25 (100.0%)
+set                  text2sql_heldout
+questions            15
+execution_accuracy   14/15 (93.3%)
+PASS  reports/eval_results.json  fully_correct_answers: 40 (minimum 40)
+PASS  reports/eval_results.json  routing_exact_match: 38 (minimum 38)
+PASS  reports/eval_results_set2.json  fully_correct_answers: 23 (minimum 23)
+PASS  reports/eval_results_set2.json  routing_exact_match: 22 (minimum 22)
+PASS  reports/eval_text2sql_dev.json  execution_accuracy: 25 (minimum 25)
+PASS  reports/eval_text2sql_heldout.json  execution_accuracy: 14 (minimum 14)
+
+=== Commit results ===

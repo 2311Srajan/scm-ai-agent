@@ -4,8 +4,8 @@
   "questions": 25,
   "execution_accuracy": "25/25 (100.0%)",
   "sql_errors": 0,
-  "latency_ms_p50": 0.08,
-  "latency_ms_p95": 0.13
+  "latency_ms_p50": 0.11,
+  "latency_ms_p95": 0.18
  },
  "results": [
   {

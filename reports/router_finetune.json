@@ -1,0 +1,25 @@
+{
+ "base_model": "distilbert-base-uncased",
+ "train_questions": 387,
+ "epochs": 6,
+ "device": "mps",
+ "train_seconds": 52.8,
+ "routing_exact_match": {
+  "questions": {
+   "fine_tuned": "33/40",
+   "keyword_router": "38/40"
+  },
+  "questions_set2": {
+   "fine_tuned": "23/30",
+   "keyword_router": "22/30"
+  },
+  "text2sql_dev": {
+   "fine_tuned": "23/25",
+   "keyword_router": "25/25"
+  },
+  "text2sql_heldout": {
+   "fine_tuned": "14/15",
+   "keyword_router": "15/15"
+  }
+ }
+}
