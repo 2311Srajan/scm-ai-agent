@@ -1,0 +1,84 @@
+/Users/srajanmishra/Claude/scm-ai-agent/.venv/lib/python3.13/site-packages/langchain_google_genai/chat_models.py:5671: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+[text2sql 1/15] ok   What's the count of late POs for Pune?
+[text2sql 2/15] ok   Show the number of purchase orders for each status
+[text2sql 3/15] MISS Which supplier has the longest average delay?
+[text2sql 4/15] ok   Sum of on-hand units by category
+[text2sql 5/15] ok   How many SKUs are under reorder point overall?
+[text2sql 6/15] ok   mean lead time for Pune warehouse
+[text2sql 7/15] ok   top 5 delay reasons
+[text2sql 8/15] ok   Bharat Hydraulics total ordered quantity
+[text2sql 9/15] MISS Which warehouse has the highest number of below-reorder items?
+[text2sql 10/15] ok   How many orders are delayed by over a week?
+[text2sql 11/15] ok   Open orders per supplier
+[text2sql 12/15] MISS What share of Chennai orders are delayed?
+[text2sql 13/15] MISS How many electrical items are short in Indore?
+[text2sql 14/15] ok   average order quantity per supplier
+[text2sql 15/15] ok   How many delayed orders are for Packaging products?
+/Users/srajanmishra/Claude/scm-ai-agent/.venv/lib/python3.13/site-packages/langchain_google_genai/chat_models.py:5671: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+[set2 1/30] ok   Are we about to run out of anything at the Pune site?
+/Users/srajanmishra/Claude/scm-ai-agent/.venv/lib/python3.13/site-packages/langchain_google_genai/chat_models.py:5671: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+[set2 2/30] MISS chennai godown mein kya kya khatam hone wala hai
+[set2 3/30] ok   Electrical items needing replenishment
+[set2 4/30] ok   Fasteners short in Indore?
+[set2 5/30] ok   which items need a purchase requisition right now
+[set2 6/30] ok   How many units of SKU-113 are on hand?
+/Users/srajanmishra/Claude/scm-ai-agent/.venv/lib/python3.13/site-packages/langchain_google_genai/chat_models.py:5671: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+[set2 7/30] MISS welding rod quantity at Chennai
+/Users/srajanmishra/Claude/scm-ai-agent/.venv/lib/python3.13/site-packages/langchain_google_genai/chat_models.py:5671: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+[set2 8/30] MISS drive chain - are we ok in Pune?
+/Users/srajanmishra/Claude/scm-ai-agent/.venv/lib/python3.13/site-packages/langchain_google_genai/chat_models.py:5671: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+[set2 9/30] ok   conveyor roller on hand Indore
+/Users/srajanmishra/Claude/scm-ai-agent/.venv/lib/python3.13/site-packages/langchain_google_genai/chat_models.py:5671: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+[set2 10/30] ok   proximity sensor stock position
+/Users/srajanmishra/Claude/scm-ai-agent/.venv/lib/python3.13/site-packages/langchain_google_genai/chat_models.py:5671: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+[set2 11/30] ok   Chennai needs lubricant, can another site transfer some?
+[set2 12/30] ok   transfer SKU-108 into Chennai
+[set2 13/30] ok   Where is PO-5077?
+/Users/srajanmishra/Claude/scm-ai-agent/.venv/lib/python3.13/site-packages/langchain_google_genai/chat_models.py:5671: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+[set2 14/30] ok   PO-5001 ka status batao
+[set2 15/30] ok   has PO 5110 been delivered
+[set2 16/30] ok   Nova Fasteners late deliveries
+[set2 17/30] ok   Deccan Electricals - anything stuck?
+[set2 18/30] ok   Indore ke liye kaunse orders der se aa rahe hain
+[set2 19/30] ok   list every PO that missed its promised date
+[set2 20/30] MISS incoming orders for gear pumps
+[set2 21/30] ok   SKU-111 pending POs for Chennai
+[set2 22/30] ok   A supplier is 5 days late. Who do I escalate to?
+[set2 23/30] ok   How often are A-class items counted?
+[set2 24/30] ok   Who pays for air freight when the supplier caused the delay?
+[set2 25/30] ok   How many days does a road transfer between warehouses take?
+[set2 26/30] ok   how often is safety stock reviewed
+[set2 27/30] ok   what goes on a supplier scorecard
+[set2 28/30] ok   SKU-107 in Chennai: stock and incoming orders
+/Users/srajanmishra/Claude/scm-ai-agent/.venv/lib/python3.13/site-packages/langchain_google_genai/chat_models.py:5671: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+[set2 29/30] ok   Bharat Hydraulics is delaying again, what does the SLA say about penalties?
+[set2 30/30] ok   Pune low stock list, and when should we transfer stock instead of buying?
+
+=== RESULT ===
+{
+ "mode": "llm",
+ "model": "gemini-3.5-flash-lite",
+ "questions": 15,
+ "correct": "11/15",
+ "offline_mode": "14/15",
+ "seconds_p50_including_rate_limit_waits": 5.25
+}
+{
+ "mode": "llm",
+ "model": "gemini-3.5-flash-lite",
+ "questions": 30,
+ "correct": "26/30",
+ "offline_mode": "23/30",
+ "seconds_p50_including_rate_limit_waits": 25.84,
+ "routing_exact_match": "22/30"
+}

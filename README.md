@@ -60,6 +60,23 @@ python -m scm_agent "Which suppliers are delaying Pune?" --llm
 
 The LLM path is covered by a test that uses a scripted fake chat model (`tests/test_agents.py`). **The evaluation below is for offline mode only**; LLM mode has not been benchmarked yet.
 
+## LLM mode vs offline mode (Gemini, held-out sets)
+
+`bash run_llm_eval.sh` (or `python scripts/eval_llm.py`) runs the same held-out questions through **LLM mode**: Gemini routes with structured output, each agent calls its own tools in a tool-calling loop, and Text2SQL is written by the model. Scoring uses the same independent ground truth as offline mode. Prompts were not tuned on these questions, each question was asked once, and wrong answers were not retried.
+
+| Held-out set | Offline (rule-based) | **Gemini 3.5 Flash Lite** | Gemini 3.6 Flash |
+|---|---|---|---|
+| Agent questions, fully correct (30) | 23/30 | **26/30** | not run (free-tier daily limit) |
+| Agent routing exact match (30) | 22/30 | 22/30 | - |
+| Text2SQL execution accuracy (15) | **14/15** | 11/15 | 11/15 |
+
+Reports: `reports/eval_llm_set2.json`, `reports/eval_llm_text2sql.json`, `reports/eval_llm_text2sql_gemini-3.6-flash.json` (also logged in MLflow). Run on 2026-12-15 on the Gemini free tier; the 3.x Flash models ignore the temperature setting (fixed sampling), so a re-run can differ slightly.
+
+**How to read this.**
+- LLM mode answers more of the newly worded agent questions (26 vs 23). Its 4 misses are mostly *product names*: "welding rod", "drive chain", "gear pumps" need a SKU, and the tools only accept SKU codes. A product-lookup tool is the obvious next fix, and it is a tool-design gap rather than a model problem.
+- For Text2SQL on this narrow schema the rule-based generator is still more accurate and runs in under 1 ms. Gemini's misses: a lowercase category value (`'electrical'` vs `'Electrical'`), a forgotten warehouse filter with a fraction instead of a percentage, and two queries that returned only the name without the value column (the strict row comparison counts those as wrong).
+- Practical design: keep the deterministic path for questions it covers and use the LLM where wording is new.
+
 ## Text2SQL (analytics agent)
 
 `scm_agent/text2sql.py` loads both tables into an in-memory SQLite database and turns aggregate questions into SQL:

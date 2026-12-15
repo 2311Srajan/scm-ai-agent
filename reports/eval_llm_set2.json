@@ -1,0 +1,581 @@
+{
+ "summary": {
+  "mode": "llm",
+  "model": "gemini-3.5-flash-lite",
+  "questions": 30,
+  "correct": "26/30",
+  "offline_mode": "23/30",
+  "seconds_p50_including_rate_limit_waits": 25.84,
+  "routing_exact_match": "22/30"
+ },
+ "results": [
+  {
+   "question": "Are we about to run out of anything at the Pune site?",
+   "ok": true,
+   "route_ok": false,
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory",
+    "analytics"
+   ],
+   "trace": [
+    "supervisor -> inventory, analytics",
+    "inventory: list_low_stock({\"warehouse\": \"Pune\"})",
+    "analytics: text2sql -> SELECT sku, product, on_hand, reorder_point FROM inventory WHERE warehouse = 'Pune' AND on_hand < reorder_point"
+   ],
+   "answer": "Yes, the Pune site is currently below the reorder point for the following items:\n\n* **SKU-111** (Lubricant ISO 68): On hand is 181, reorder point is 422, days of cover is 3.0, shortfall is 241.\n* **SKU-103** (Hydraulic Hose 1/2in): On hand is 227, reorder point is 437, days of cover is 3.8, shortfall is 210.\n* **SKU-110** (Pallet Wooden 1200): On hand is 264, reorder point is 508, days of cover is 4.4, shortfall is 244.\n* **SKU-101** (Bearing 6204): On hand is 272, reorder point is 363, days of cover is 6.0, shortfall is 91.\n* **SKU-120** (Drive Chain 08B): On hand is 257, reorder point is 339, days of cover is 7.8, shortfall is 82.\n* **SKU-108** (Corrugated Box L): On hand is 277, reorder point is 445, days of cover is 11.1, shortfall is 168.\n* **SKU-106** (MCB 32A): On hand is 511, reorder point is 561, days of cover is 15.0, shortfall is 50.",
+   "seconds": 22.83
+  },
+  {
+   "question": "chennai godown mein kya kya khatam hone wala hai",
+   "ok": false,
+   "route_ok": true,
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: list_low_stock({\"warehouse\": \"Chennai Godown\"})"
+   ],
+   "answer": "Chennai Godown mein koi bhi item khatam hone ki sthiti mein nahi hai (low stock list empty hai).",
+   "seconds": 20.7
+  },
+  {
+   "question": "Electrical items needing replenishment",
+   "ok": true,
+   "route_ok": false,
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory",
+    "analytics"
+   ],
+   "trace": [
+    "supervisor -> inventory, analytics",
+    "inventory: list_low_stock({\"category\": \"Electrical\"})",
+    "analytics: text2sql -> SELECT i.sku, i.product, i.warehouse, i.on_hand, i.reorder_point \nFROM inventory i \nWHERE i.category = 'Electrical' AND i.on_hand < i.reorder_point"
+   ],
+   "answer": "Based on the supply-chain data, the electrical items needing replenishment are:\n\n* **SKU-107** (LED Panel 40W) in Chennai: on hand 95, reorder point 361 (shortfall 266)\n* **SKU-106** (MCB 32A) in Chennai: on hand 72, reorder point 104 (shortfall 32)\n* **SKU-115** (Proximity Sensor M18) in Chennai: on hand 695, reorder point 696 (shortfall 1)\n* **SKU-105** (Copper Wire 2.5mm) in Chennai: on hand 827, reorder point 861 (shortfall 34)\n* **SKU-106** (MCB 32A) in Pune: on hand 511, reorder point 561 (shortfall 50)\n* **SKU-107** (LED Panel 40W) in Indore: on hand 942, reorder point 1110 (shortfall 168)",
+   "seconds": 24.78
+  },
+  {
+   "question": "Fasteners short in Indore?",
+   "ok": true,
+   "route_ok": false,
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory",
+    "orders"
+   ],
+   "trace": [
+    "supervisor -> inventory, orders",
+    "inventory: list_low_stock({\"warehouse\": \"Indore\", \"category\": \"Fasteners\"})",
+    "orders: list_delayed_orders({\"warehouse\": \"Indore\"})"
+   ],
+   "answer": "Yes, Fasteners are low on stock in the Indore warehouse:\n\n* **SKU-118** (Nylon Washer M10): On hand is 410, reorder point is 1040, days of cover is 7.3, and shortfall is 630.\n* **SKU-117** (Hex Bolt M12): On hand is 617, reorder point is 913, days of cover is 10.3, and shortfall is 296.",
+   "seconds": 32.77
+  },
+  {
+   "question": "which items need a purchase requisition right now",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: list_low_stock({})",
+    "inventory: find_transfer_options({\"to_warehouse\": \"Chennai\", \"sku\": \"SKU-107\"})",
+    "inventory: find_transfer_options({\"sku\": \"SKU-101\", \"to_warehouse\": \"Chennai\"})",
+    "inventory: find_transfer_options({\"to_warehouse\": \"Pune\", \"sku\": \"SKU-111\"})",
+    "inventory: find_transfer_options({\"to_warehouse\": \"Pune\", \"sku\": \"SKU-103\"})"
+   ],
+   "answer": "Based on the current low stock inventory data, the following items are below their reorder point and need a purchase requisition right now:\n\n* **SKU-107** (LED Panel 40W) in Chennai (Shortfall: 266) and Indore (Shortfall: 168)\n* **SKU-101** (Bearing 6204) in Chennai (Shortfall: 252) and Pune (Shortfall: 91)\n* **SKU-111** (Lubricant ISO 68) in Pune (Shortfall: 241), Chennai (Shortfall: 337), and Indore (Shortfall: 71)\n* **SKU-103** (Hydraulic Hose 1/2in) in Pune (Shortfall: 210), Indore (Shortfall: 187), and Chennai (Shortfall: 33)\n* **SKU-110** (Pallet Wooden 1200) in Pune (Shortfall: 244) and Indore (Shortfall: 29)\n* **SKU-119** (Cable Tie 300mm) in Chennai (Shortfall: 220) and Indore (Shortfall: 10)\n* **SKU-118** (Nylon Washer M10) in Indore (Shortfall: 630)\n* **SKU-120** (Drive Chain 08B) in Pune (Shortfall: 82)\n* **SKU-106** (MCB 32A) in Chennai (Shortfall: 32) and Pune (Shortfall: 50)\n* **SKU-112** (Safety Gloves L) in Indore (Shortfall: 80) and Chennai (Shortfall: 508)\n* **SKU-108** (Corrugated Box L) in Chennai (Shortfall: 466) and Pune (Shortfall: 168)\n* **SKU-117** (Hex Bolt M12) in Chennai (Shortfall: 519) and Indore (Shortfall: 296)\n* **SKU-102** (V-Belt A42) in Chennai (Shortfall: 101)\n* **SKU-114** (Gear Pump GP-5) in Chennai (Shortfall: 700)\n* **SKU-116** (Conveyor Roller 50mm) in Indore (Shortfall: 19) and Chennai (Shortfall: 343)\n* **SKU-115** (Proximity Sensor M18) in Chennai (Shortfall: 1)\n* **SKU-105** (Copper Wire 2.5mm) in Chennai (Shortfall: 34)\n* **SKU-109** (Stretch Film 500mm) in Indore (Shortfall: 280)",
+   "seconds": 26.01
+  },
+  {
+   "question": "How many units of SKU-113 are on hand?",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: check_stock({\"sku\": \"SKU-113\"})"
+   ],
+   "answer": "Based on the inventory tool results, SKU-113 has the following units on hand across different warehouses:\n\n* **Pune:** 1082 units\n* **Indore:** 304 units\n* **Chennai:** 417 units\n\nTotal on hand across all listed warehouses is 1803 units.",
+   "seconds": 27.24
+  },
+  {
+   "question": "welding rod quantity at Chennai",
+   "ok": false,
+   "route_ok": true,
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: check_stock({\"warehouse\": \"Chennai\", \"sku\": \"welding rod\"})",
+    "inventory: list_low_stock({\"warehouse\": \"Chennai\"})",
+    "inventory: check_stock({\"sku\": \"SKU-118\", \"warehouse\": \"Chennai\"})",
+    "inventory: check_stock({\"sku\": \"welding rod\"})"
+   ],
+   "answer": "Data is missing.",
+   "seconds": 29.86
+  },
+  {
+   "question": "drive chain - are we ok in Pune?",
+   "ok": false,
+   "route_ok": false,
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory",
+    "orders"
+   ],
+   "trace": [
+    "supervisor -> inventory, orders",
+    "inventory: check_stock({\"sku\": \"drive chain\", \"warehouse\": \"Pune\"})",
+    "inventory: list_low_stock({\"warehouse\": \"Pune\", \"category\": \"drive chain\"})",
+    "inventory: check_stock({\"sku\": \"drive chain\"})",
+    "inventory: list_low_stock({\"warehouse\": \"Pune\"})",
+    "orders: list_delayed_orders({\"warehouse\": \"Pune\"})",
+    "orders: open_orders_for_sku({\"warehouse\": \"Pune\", \"sku\": \"SKU-101\"})"
+   ],
+   "answer": "No, we are not fully ok in Pune regarding the drive chain (Drive Chain 08B, SKU-120). \n\nIt is currently low on stock in Pune:\n* **SKU:** SKU-120\n* **Product:** Drive Chain 08B\n* **On Hand:** 257\n* **Reorder Point:** 339\n* **Days of Cover:** 7.8\n* **Shortfall:** 82\n* **Status:** Below reorder point (`true`)",
+   "seconds": 45.8
+  },
+  {
+   "question": "conveyor roller on hand Indore",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: check_stock({\"warehouse\": \"Indore\", \"sku\": \"conveyor roller\"})",
+    "inventory: list_low_stock({\"warehouse\": \"Indore\"})",
+    "inventory: check_stock({\"sku\": \"SKU-116\", \"warehouse\": \"Indore\"})"
+   ],
+   "answer": "For SKU-116 (Conveyor Roller 50mm) at the Indore warehouse, the on hand quantity is 133.",
+   "seconds": 29.39
+  },
+  {
+   "question": "proximity sensor stock position",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: check_stock({\"sku\": \"proximity sensor\"})",
+    "inventory: list_low_stock({})",
+    "inventory: check_stock({\"sku\": \"SKU-115\"})"
+   ],
+   "answer": "The stock position for Proximity Sensor M18 (SKU-115) across all warehouses is as follows:\n\n* **Chennai Warehouse:**\n  * On hand: 695\n  * Reorder point: 696\n  * Days of cover: 13.1\n  * Below reorder point: True\n  * Shortfall: 1\n\n* **Pune Warehouse:**\n  * On hand: 988\n  * Reorder point: 787\n  * Days of cover: 28.2\n  * Below reorder point: False\n  * Shortfall: 0\n\n* **Indore Warehouse:**\n  * On hand: 1848\n  * Reorder point: 898\n  * Days of cover: 43.0\n  * Below reorder point: False\n  * Shortfall: 0",
+   "seconds": 31.54
+  },
+  {
+   "question": "Chennai needs lubricant, can another site transfer some?",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: list_low_stock({\"category\": \"lubricant\", \"warehouse\": \"Chennai\"})",
+    "inventory: check_stock({\"sku\": \"lubricant\", \"warehouse\": \"Chennai\"})",
+    "inventory: list_low_stock({\"warehouse\": \"Chennai\"})",
+    "inventory: find_transfer_options({\"to_warehouse\": \"Chennai\", \"sku\": \"SKU-111\"})"
+   ],
+   "answer": "Chennai needs lubricant (SKU-111, \"Lubricant ISO 68\"), which is below its reorder point with an on-hand quantity of 88 and a shortfall of 337. \n\nData is missing to allow another site to transfer some, as the transfer options tool returned no results (`[]`) for SKU-111.",
+   "seconds": 29.82
+  },
+  {
+   "question": "transfer SKU-108 into Chennai",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "inventory"
+   ],
+   "routes": [
+    "inventory"
+   ],
+   "trace": [
+    "supervisor -> inventory",
+    "inventory: check_stock({\"sku\": \"SKU-108\", \"warehouse\": \"Chennai\"})",
+    "inventory: find_transfer_options({\"sku\": \"SKU-108\", \"to_warehouse\": \"Chennai\"})"
+   ],
+   "answer": "To transfer SKU-108 into Chennai, you can transfer 127 transferable units from Indore.",
+   "seconds": 24.93
+  },
+  {
+   "question": "Where is PO-5077?",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: get_po_status({\"po_id\": \"PO-5077\"})"
+   ],
+   "answer": "PO-5077 (SKU-111) is currently \"In transit\" to the Indore warehouse.",
+   "seconds": 20.14
+  },
+  {
+   "question": "PO-5001 ka status batao",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: get_po_status({\"po_id\": \"PO-5001\"})"
+   ],
+   "answer": "PO-5001 ka status:\n\n- **PO ID:** PO-5001\n- **SKU:** SKU-118\n- **Warehouse:** Chennai\n- **Supplier:** Nova Fasteners\n- **Quantity:** 500\n- **Status:** Delayed\n- **Promised Date:** 2026-12-22\n- **ETA:** 2026-12-27\n- **Delay Days:** 5\n- **Delay Reason:** Supplier capacity shortfall",
+   "seconds": 21.17
+  },
+  {
+   "question": "has PO 5110 been delivered",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: get_po_status({\"po_id\": \"PO-5110\"})"
+   ],
+   "answer": "Yes, PO 5110 (SKU-115) has been delivered. Its status is listed as \"Delivered\".",
+   "seconds": 19.34
+  },
+  {
+   "question": "Nova Fasteners late deliveries",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: list_delayed_orders({\"supplier\": \"Nova Fasteners\"})"
+   ],
+   "answer": "Based on the tool results, Nova Fasteners has the following late deliveries:\n\n* **PO-5070**: SKU-118, quantity 500, warehouse Pune, promised date 2026-11-28, ETA 2026-12-22, delay of 24 days due to Raw material shortage.\n* **PO-5026**: SKU-117, quantity 200, warehouse Chennai, promised date 2026-12-07, ETA 2026-12-24, delay of 17 days due to Supplier capacity shortfall.\n* **PO-5001**: SKU-118, quantity 500, warehouse Chennai, promised date 2026-12-22, ETA 2026-12-27, delay of 5 days due to Supplier capacity shortfall.",
+   "seconds": 20.61
+  },
+  {
+   "question": "Deccan Electricals - anything stuck?",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: list_delayed_orders({\"supplier\": \"Deccan Electricals\"})"
+   ],
+   "answer": "Yes, Deccan Electricals has the following delayed orders:\n\n* **PO-5013** (SKU: SKU-107, Quantity: 1000, Warehouse: Pune): Delayed by 21 days due to a \"Raw material shortage\". Promised date was 2026-11-30 with a new ETA of 2026-12-21.\n* **PO-5023** (SKU: SKU-115, Quantity: 200, Warehouse: Pune): Delayed by 12 days due to a \"Raw material shortage\". Promised date was 2026-12-11 with a new ETA of 2026-12-23.",
+   "seconds": 20.04
+  },
+  {
+   "question": "Indore ke liye kaunse orders der se aa rahe hain",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders"
+   ],
+   "trace": [
+    "supervisor -> orders",
+    "orders: list_delayed_orders({\"warehouse\": \"Indore\"})"
+   ],
+   "answer": "Indore ke warehouse ke liye ye orders der se aa rahe hain:\n\n1. **PO-5059** (SKU-116) - Quantity: 100, Supplier: Shakti Industrial, Delay: 32 days, Reason: Raw material shortage\n2. **PO-5117** (SKU-103) - Quantity: 250, Supplier: Bharat Hydraulics, Delay: 26 days, Reason: Raw material shortage\n3. **PO-5120** (SKU-119) - Quantity: 1000, Supplier: Om Components, Delay: 23 days, Reason: Quality hold at supplier\n4. **PO-5056** (SKU-108) - Quantity: 1000, Supplier: Sagar Packaging, Delay: 21 days, Reason: Raw material shortage\n5. **PO-5089** (SKU-114) - Quantity: 500, Supplier: Bharat Hydraulics, Delay: 14 days, Reason: Quality hold at supplier\n6. **PO-5101** (SKU-112) - Quantity: 100, Supplier: Om Components, Delay: 9 days, Reason: Transporter strike\n7. **PO-5091** (SKU-106) - Quantity: 100, Supplier: Om Components, Delay: 8 days, Reason: Port congestion\n8. **PO-5002** (SKU-111) - Quantity: 500, Supplier: Sagar Packaging, Delay: 6 days, Reason: Supplier capacity shortfall",
+   "seconds": 24.27
+  },
+  {
+   "question": "list every PO that missed its promised date",
+   "ok": true,
+   "route_ok": false,
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "orders",
+    "analytics"
+   ],
+   "trace": [
+    "supervisor -> orders, analytics",
+    "orders: list_delayed_orders({})",
+    "analytics: text2sql -> SELECT po_id, sku, warehouse, supplier, quantity, order_date, promised_date, status, eta, delay_reason, delay_days FROM purchase_orders WHERE status = 'Delayed'"
+   ],
+   "answer": "Here is the list of every PO that missed its promised date (delayed purchase orders):\n\n* **PO-5001** (SKU-118, Quantity: 500, Promised Date: 2026-12-22, ETA: 2026-12-27, Delay: 5 days)\n* **PO-5002** (SKU-111, Quantity: 500, Promised Date: 2026-12-11, ETA: 2026-12-17, Delay: 6 days)\n* **PO-5003** (SKU-101, Quantity: 500, Promised Date: 2026-12-03, ETA: 2026-12-24, Delay: 21 days)\n* **PO-5006** (SKU-111, Quantity: 100, Promised Date: 2026-12-13, ETA: 2026-12-18, Delay: 5 days)\n* **PO-5011** (SKU-101, Quantity: 200, Promised Date: 2026-11-13, ETA: 2026-12-18, Delay: 35 days)\n* **PO-5012** (SKU-111, Quantity: 250, Promised Date: 2026-12-21, ETA: 2026-12-24, Delay: 3 days)\n* **PO-5013** (SKU-107, Quantity: 1000, Promised Date: 2026-11-30, ETA: 2026-12-21, Delay: 21 days)\n* **PO-5014** (SKU-101, Quantity: 100, Promised Date: 2026-12-13, ETA: 2026-12-19, Delay: 6 days)\n* **PO-5017** (SKU-111, Quantity: 500, Promised Date: 2026-12-13, ETA: 2026-12-17, Delay: 4 days)\n* **PO-5023** (SKU-115, Quantity: 200, Promised Date: 2026-12-11, ETA: 2026-12-23, Delay: 12 days)\n* **PO-5024** (SKU-120, Quantity: 100, Promised Date: 2026-12-09, ETA: 2026-12-19, Delay: 10 days)\n* **PO-5025** (SKU-104, Quantity: 200, Promised Date: 2026-11-22, ETA: 2026-12-20, Delay: 28 days)\n* **PO-5026** (SKU-117, Quantity: 200, Promised Date: 2026-12-07, ETA: 2026-12-24, Delay: 17 days)\n* **PO-5041** (SKU-107, Quantity: 250, Promised Date: 2026-12-23, ETA: 2026-12-28, Delay: 5 days)\n* **PO-5045** (SKU-114, Quantity: 1000, Promised Date: 2026-12-27, ETA: 2027-01-01, Delay: 5 days)\n* **PO-5056** (SKU-108, Quantity: 1000, Promised Date: 2026-12-02, ETA: 2026-12-23, Delay: 21 days)\n* **PO-5059** (SKU-116, Quantity: 100, Promised Date: 2026-11-24, ETA: 2026-12-26, Delay: 32 days)\n* **PO-5063** (SKU-106, Quantity: 1000, Promised Date: 2026-12-05, ETA: 2026-12-24, Delay: 19 days)\n* **PO-5067** (SKU-113, Quantity: 100, Promised Date: 2026-12-17, ETA: 2026-12-20, Delay: 3 days)\n* **PO-5070** (SKU-118, Quantity: 500, Promised Date: 2026-11-28, ETA: 2026-12-22, Delay: 24 days)\n* **PO-5074** (SKU-114, Quantity: 1000, Promised Date: 2026-11-29, ETA: 2026-12-24, Delay: 25 days)\n* **PO-5075** (SKU-106, Quantity: 500, Promised Date: 2026-12-06, ETA: 2026-12-18, Delay: 12 days)\n* **PO-5080** (SKU-114, Quantity: 200, Promised Date: 2026-12-05, ETA: 2026-12-18, Delay: 13 days)\n* **PO-5082** (SKU-112, Quantity: 250, Promised Date: 2026-12-05, ETA: 2026-12-25, Delay: 20 days)\n* **PO-5086** (SKU-106, Quantity: 250, Promised Date: 2026-12-15, ETA: 2026-12-21, Delay: 6 days)\n* **PO-5089** (SKU-114, Quantity: 500, Promised Date: 2026-12-12, ETA: 2026-12-26, Delay: 14 days)\n* **PO-5091** (SKU-106, Quantity: 100, Promised Date: 2026-12-17, ETA: 2026-12-25, Delay: 8 days)\n* **PO-5101** (SKU-112, Quantity: 100, Promised Date: 2026-12-10, ETA: 2026-12-19, Delay: 9 days)\n* **PO-5103** (SKU-110, Quantity: 500, Promised Date: 2026-12-05, ETA: 2026-12-25, Delay: 20 days)\n* **PO-5113** (SKU-108, Quantity: 1000, Promised Date: 2026-12-02, ETA: 2026-12-20, Delay: 18 days)\n* **PO-5114** (SKU-103, Quantity: 100, Promised Date: 2026-11-28, ETA: 2026-12-24, Delay: 26 days)\n* **PO-5117** (SKU-103, Quantity: 250, Promised Date: 2026-11-25, ETA: 2026-12-21, Delay: 26 days)\n* **PO-5119** (SKU-104, Quantity: 200, Promised Date: 2026-12-15, ETA: 2026-12-25, Delay: 10 days)\n* **PO-5120** (SKU-119, Quantity: 1000, Promised Date: 2026-11-30, ETA: 2026-12-23, Delay: 23 days)",
+   "seconds": 28.87
+  },
+  {
+   "question": "incoming orders for gear pumps",
+   "ok": false,
+   "route_ok": false,
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "inventory",
+    "orders"
+   ],
+   "trace": [
+    "supervisor -> inventory, orders",
+    "inventory: list_low_stock({})",
+    "inventory: check_stock({\"sku\": \"SKU-114\"})",
+    "inventory: find_transfer_options({\"to_warehouse\": \"Chennai\", \"sku\": \"SKU-114\"})",
+    "orders: list_delayed_orders({})"
+   ],
+   "answer": "Regarding incoming orders (purchase orders) for gear pumps (**SKU-114**, \"Gear Pump GP-5\"), the following delayed orders are in the system:\n\n* **PO-5074**: \n  * Warehouse: Chennai\n  * Supplier: Bharat Hydraulics\n  * Quantity: 1000\n  * Promised Date: 2026-11-29\n  * ETA: 2026-12-24 (Delayed by 25 days)\n  * Reason: Port congestion\n\n* **PO-5089**: \n  * Warehouse: Indore\n  * Supplier: Bharat Hydraulics\n  * Quantity: 500\n  * Promised Date: 2026-12-12\n  * ETA: 2026-12-26 (Delayed by 14 days)\n  * Reason: Quality hold at supplier\n\n* **PO-5080**: \n  * Warehouse: Chennai\n  * Supplier: Bharat Hydraulics\n  * Quantity: 200\n  * Promised Date: 2026-12-05\n  * ETA: 2026-12-18 (Delayed by 13 days)\n  * Reason: Quality hold at supplier",
+   "seconds": 37.13
+  },
+  {
+   "question": "SKU-111 pending POs for Chennai",
+   "ok": true,
+   "route_ok": false,
+   "expected_routes": [
+    "orders"
+   ],
+   "routes": [
+    "inventory",
+    "orders"
+   ],
+   "trace": [
+    "supervisor -> inventory, orders",
+    "inventory: check_stock({\"sku\": \"SKU-111\", \"warehouse\": \"Chennai\"})",
+    "inventory: find_transfer_options({\"to_warehouse\": \"Chennai\", \"sku\": \"SKU-111\"})",
+    "orders: open_orders_for_sku({\"sku\": \"SKU-111\", \"warehouse\": \"Chennai\"})"
+   ],
+   "answer": "The pending POs for SKU-111 in Chennai are:\n\n* PO-5012: Quantity 250, Status: Delayed, Supplier: Sagar Packaging, Promised Date: 2026-12-21, ETA: 2026-12-24, Delay Days: 3, Delay Reason: Supplier capacity shortfall\n* PO-5017: Quantity 500, Status: Delayed, Supplier: Sagar Packaging, Promised Date: 2026-12-13, ETA: 2026-12-17, Delay Days: 4, Delay Reason: Transporter strike",
+   "seconds": 36.28
+  },
+  {
+   "question": "A supplier is 5 days late. Who do I escalate to?",
+   "ok": true,
+   "route_ok": false,
+   "expected_routes": [
+    "policy"
+   ],
+   "routes": [
+    "orders",
+    "policy"
+   ],
+   "trace": [
+    "supervisor -> orders, policy",
+    "orders: list_delayed_orders({})",
+    "policy: search_sop({\"query\": \"5 days late\"})"
+   ],
+   "answer": "Based on the escalation policy for a delay of 4 to 7 days, you should **escalate to the category manager** and check alternate suppliers. \n\nThe suppliers that are currently 5 days late correspond to the following Purchase Orders and SKUs:\n* **PO-5001** for **SKU-118**\n* **PO-5006** for **SKU-111**\n* **PO-5041** for **SKU-107**\n* **PO-5045** for **SKU-114**",
+   "seconds": 30.66
+  },
+  {
+   "question": "How often are A-class items counted?",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "policy"
+   ],
+   "routes": [
+    "policy"
+   ],
+   "trace": [
+    "supervisor -> policy",
+    "policy: search_sop({\"query\": \"A-class items counted frequency cycle count\"})"
+   ],
+   "answer": "Based on the policy document (`cycle-count.md`), A-class items (high value) are counted **monthly**.",
+   "seconds": 21.25
+  },
+  {
+   "question": "Who pays for air freight when the supplier caused the delay?",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "policy"
+   ],
+   "routes": [
+    "policy"
+   ],
+   "trace": [
+    "supervisor -> policy",
+    "policy: search_sop({\"query\": \"air freight supplier caused delay\"})"
+   ],
+   "answer": "Based on the provided policy documents, expedited freight is charged to the supplier when the delay is the supplier's fault, as per the SLA.",
+   "seconds": 19.15
+  },
+  {
+   "question": "How many days does a road transfer between warehouses take?",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "policy"
+   ],
+   "routes": [
+    "policy"
+   ],
+   "trace": [
+    "supervisor -> policy",
+    "policy: search_sop({\"query\": \"road transfer warehouse days\"})"
+   ],
+   "answer": "Based on the provided document, road transfers between Pune, Indore, and Chennai take 2 to 4 days.",
+   "seconds": 20.07
+  },
+  {
+   "question": "how often is safety stock reviewed",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "policy"
+   ],
+   "routes": [
+    "policy"
+   ],
+   "trace": [
+    "supervisor -> policy",
+    "policy: search_sop({\"query\": \"safety stock reviewed frequency\"})"
+   ],
+   "answer": "Based on the safety stock guidelines, safety stock levels are reviewed \"every quarter, or immediately after two stockouts of the same SKU in one month.\"",
+   "seconds": 25.66
+  },
+  {
+   "question": "what goes on a supplier scorecard",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "policy"
+   ],
+   "routes": [
+    "policy"
+   ],
+   "trace": [
+    "supervisor -> policy",
+    "policy: search_sop({\"query\": \"supplier scorecard\"})"
+   ],
+   "answer": "Based on the provided tool results, supplier scorecards track:\n\n* On-time delivery\n* Quality rejections\n* Documentation errors (such as e-way bill mismatches)",
+   "seconds": 19.73
+  },
+  {
+   "question": "SKU-107 in Chennai: stock and incoming orders",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "inventory",
+    "orders"
+   ],
+   "routes": [
+    "inventory",
+    "orders"
+   ],
+   "trace": [
+    "supervisor -> inventory, orders",
+    "inventory: check_stock({\"warehouse\": \"Chennai\", \"sku\": \"SKU-107\"})",
+    "orders: open_orders_for_sku({\"warehouse\": \"Chennai\", \"sku\": \"SKU-107\"})",
+    "orders: list_delayed_orders({\"warehouse\": \"Chennai\"})"
+   ],
+   "answer": "For SKU-107 (LED Panel 40W) in Chennai:\n\n* **Stock on hand:** 95 units\n* **Reorder point:** 361 units\n* **Days of cover:** 1.8\n* **Shortfall:** 266 units\n* **Below reorder point:** Yes\n* **Incoming orders:** There are no open or incoming orders for SKU-107 in Chennai.",
+   "seconds": 40.38
+  },
+  {
+   "question": "Bharat Hydraulics is delaying again, what does the SLA say about penalties?",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "orders",
+    "policy"
+   ],
+   "routes": [
+    "orders",
+    "policy"
+   ],
+   "trace": [
+    "supervisor -> orders, policy",
+    "orders: list_delayed_orders({\"supplier\": \"Bharat Hydraulics\"})",
+    "policy: search_sop({\"query\": \"Bharat Hydraulics penalties SLA delay\"})",
+    "policy: search_sop({\"query\": \"Bharat Hydraulics SLA\"})"
+   ],
+   "answer": "According to the supplier SLA and SOP data, the penalties regarding delays are as follows:\n\n* Expedited freight is charged to the supplier when the delay is the supplier's fault.\n* Below 90 percent on-time delivery for two consecutive months triggers a supplier performance review and a 2 percent penalty on the next invoice.",
+   "seconds": 33.23
+  },
+  {
+   "question": "Pune low stock list, and when should we transfer stock instead of buying?",
+   "ok": true,
+   "route_ok": true,
+   "expected_routes": [
+    "inventory",
+    "policy"
+   ],
+   "routes": [
+    "inventory",
+    "policy"
+   ],
+   "trace": [
+    "supervisor -> inventory, policy",
+    "inventory: list_low_stock({\"warehouse\": \"Pune\"})",
+    "inventory: find_transfer_options({\"sku\": \"SKU-111\", \"to_warehouse\": \"Pune\"})",
+    "inventory: find_transfer_options({\"to_warehouse\": \"Pune\", \"sku\": \"SKU-103\"})",
+    "inventory: find_transfer_options({\"to_warehouse\": \"Pune\", \"sku\": \"SKU-110\"})",
+    "inventory: find_transfer_options({\"to_warehouse\": \"Pune\", \"sku\": \"SKU-101\"})",
+    "inventory: find_transfer_options({\"to_warehouse\": \"Pune\", \"sku\": \"SKU-120\"})",
+    "inventory: find_transfer_options({\"to_warehouse\": \"Pune\", \"sku\": \"SKU-108\"})",
+    "inventory: find_transfer_options({\"sku\": \"SKU-106\", \"to_warehouse\": \"Pune\"})",
+    "policy: search_sop({\"query\": \"Pune low stock list transfer instead of buying\"})",
+    "policy: search_sop({\"query\": \"Pune inventory low stock list\"})",
+    "policy: search_sop({\"query\": \"Pune stock list reorder point\"})"
+   ],
+   "answer": "**Pune Low Stock List:**\n* **SKU-111** (Lubricant ISO 68): On hand 181, Reorder point 422, Days of cover 3.0, Shortfall 241\n* **SKU-103** (Hydraulic Hose 1/2in): On hand 227, Reorder point 437, Days of cover 3.8, Shortfall 210\n* **SKU-110** (Pallet Wooden 1200): On hand 264, Reorder point 508, Days of cover 4.4, Shortfall 244\n* **SKU-101** (Bearing 6204): On hand 272, Reorder point 363, Days of cover 6.0, Shortfall 91\n* **SKU-120** (Drive Chain 08B): On hand 257, Reorder point 339, Days of cover 7.8, Shortfall 82\n* **SKU-108** (Corrugated Box L): On hand 277, Reorder point 445, Days of cover 11.1, Shortfall 168\n* **SKU-106** (MCB 32A): On hand 511, Reorder point 561, Days of cover 15.0, Shortfall 50\n\n**When should we transfer stock instead of buying?**\nAccording to company policy, transfer stock when one warehouse is below its reorder point and another warehouse holds more than its reorder point for the same SKU, provided the sending warehouse keeps at least its own reorder point after the transfer.",
+   "seconds": 50.2
+  }
+ ]
+}

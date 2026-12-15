@@ -212,7 +212,7 @@ def build_graph(llm=None):
         reply = llm.invoke([SystemMessage("Answer the supply-chain question using ONLY these tool results. "
                                           "Quote SKUs, PO numbers and numbers exactly. Say if data is missing."),
                             HumanMessage(f"Question: {state['question']}\n\nTool results: {facts}")])
-        return {"answer": reply.content}
+        return {"answer": text2sql.message_text(reply.content)}
 
     g = StateGraph(State)
     g.add_node("supervisor", supervisor)

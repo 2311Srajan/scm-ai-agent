@@ -1,0 +1,132 @@
+{
+ "summary": {
+  "mode": "llm",
+  "model": "gemini-3.5-flash-lite",
+  "questions": 15,
+  "correct": "11/15",
+  "offline_mode": "14/15",
+  "seconds_p50_including_rate_limit_waits": 5.25
+ },
+ "results": [
+  {
+   "question": "What's the count of late POs for Pune?",
+   "ok": true,
+   "pred_sql": "SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed' AND warehouse='Pune'",
+   "gold_sql": "SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed' AND warehouse='Pune'",
+   "error": null,
+   "seconds": 8.69
+  },
+  {
+   "question": "Show the number of purchase orders for each status",
+   "ok": true,
+   "pred_sql": "SELECT status, COUNT(*) FROM purchase_orders GROUP BY status",
+   "gold_sql": "SELECT status, COUNT(*) FROM purchase_orders GROUP BY status",
+   "error": null,
+   "seconds": 2.01
+  },
+  {
+   "question": "Which supplier has the longest average delay?",
+   "ok": false,
+   "pred_sql": "SELECT supplier FROM purchase_orders GROUP BY supplier ORDER BY AVG(delay_days) DESC LIMIT 1",
+   "gold_sql": "SELECT supplier, AVG(delay_days) FROM purchase_orders WHERE status='Delayed' GROUP BY supplier ORDER BY AVG(delay_days) DESC LIMIT 1",
+   "error": null,
+   "seconds": 7.48
+  },
+  {
+   "question": "Sum of on-hand units by category",
+   "ok": true,
+   "pred_sql": "SELECT i.category, SUM(i.on_hand) FROM inventory i GROUP BY i.category",
+   "gold_sql": "SELECT category, SUM(on_hand) FROM inventory GROUP BY category",
+   "error": null,
+   "seconds": 2.92
+  },
+  {
+   "question": "How many SKUs are under reorder point overall?",
+   "ok": true,
+   "pred_sql": "SELECT COUNT(DISTINCT sku) FROM inventory WHERE on_hand < reorder_point",
+   "gold_sql": "SELECT COUNT(DISTINCT sku) FROM inventory WHERE on_hand < reorder_point",
+   "error": null,
+   "seconds": 4.96
+  },
+  {
+   "question": "mean lead time for Pune warehouse",
+   "ok": true,
+   "pred_sql": "SELECT AVG(lead_time_days) FROM inventory WHERE warehouse = 'Pune'",
+   "gold_sql": "SELECT AVG(lead_time_days) FROM inventory WHERE warehouse='Pune'",
+   "error": null,
+   "seconds": 7.78
+  },
+  {
+   "question": "top 5 delay reasons",
+   "ok": true,
+   "pred_sql": "SELECT delay_reason, COUNT(*) FROM purchase_orders WHERE delay_reason IS NOT NULL AND delay_reason != '' GROUP BY delay_reason ORDER BY COUNT(*) DESC LIMIT 5",
+   "gold_sql": "SELECT delay_reason, COUNT(*) FROM purchase_orders WHERE status='Delayed' GROUP BY delay_reason ORDER BY COUNT(*) DESC LIMIT 5",
+   "error": null,
+   "seconds": 2.43
+  },
+  {
+   "question": "Bharat Hydraulics total ordered quantity",
+   "ok": true,
+   "pred_sql": "SELECT SUM(quantity) FROM purchase_orders WHERE supplier = 'Bharat Hydraulics'",
+   "gold_sql": "SELECT SUM(quantity) FROM purchase_orders WHERE supplier='Bharat Hydraulics'",
+   "error": null,
+   "seconds": 5.25
+  },
+  {
+   "question": "Which warehouse has the highest number of below-reorder items?",
+   "ok": false,
+   "pred_sql": "SELECT warehouse FROM inventory WHERE on_hand < reorder_point GROUP BY warehouse ORDER BY COUNT(*) DESC LIMIT 1",
+   "gold_sql": "SELECT warehouse, COUNT(*) FROM inventory WHERE on_hand < reorder_point GROUP BY warehouse ORDER BY COUNT(*) DESC LIMIT 1",
+   "error": null,
+   "seconds": 7.16
+  },
+  {
+   "question": "How many orders are delayed by over a week?",
+   "ok": true,
+   "pred_sql": "SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed' AND delay_days > 7",
+   "gold_sql": "SELECT COUNT(*) FROM purchase_orders WHERE status='Delayed' AND delay_days > 7",
+   "error": null,
+   "seconds": 2.66
+  },
+  {
+   "question": "Open orders per supplier",
+   "ok": true,
+   "pred_sql": "SELECT supplier, COUNT(*) FROM purchase_orders WHERE status != 'Delivered' GROUP BY supplier",
+   "gold_sql": "SELECT supplier, COUNT(*) FROM purchase_orders WHERE status != 'Delivered' GROUP BY supplier",
+   "error": null,
+   "seconds": 4.81
+  },
+  {
+   "question": "What share of Chennai orders are delayed?",
+   "ok": false,
+   "pred_sql": "SELECT \n    CAST(SUM(CASE WHEN status = 'Delayed' THEN 1 ELSE 0 END) AS REAL) / COUNT(*) \nFROM purchase_orders \nWHERE warehouse = 'Chennai'",
+   "gold_sql": "SELECT 100.0 * SUM(status='Delayed') / COUNT(*) FROM purchase_orders WHERE warehouse='Chennai'",
+   "error": null,
+   "seconds": 5.47
+  },
+  {
+   "question": "How many electrical items are short in Indore?",
+   "ok": false,
+   "pred_sql": "SELECT COUNT(*) FROM inventory WHERE category = 'electrical' AND warehouse = 'Indore' AND on_hand < reorder_point",
+   "gold_sql": "SELECT COUNT(*) FROM inventory WHERE category='Electrical' AND warehouse='Indore' AND on_hand < reorder_point",
+   "error": null,
+   "seconds": 8.76
+  },
+  {
+   "question": "average order quantity per supplier",
+   "ok": true,
+   "pred_sql": "SELECT supplier, AVG(quantity) FROM purchase_orders GROUP BY supplier",
+   "gold_sql": "SELECT supplier, AVG(quantity) FROM purchase_orders GROUP BY supplier",
+   "error": null,
+   "seconds": 4.2
+  },
+  {
+   "question": "How many delayed orders are for Packaging products?",
+   "ok": true,
+   "pred_sql": "SELECT COUNT(*) FROM purchase_orders po JOIN (SELECT DISTINCT sku, category FROM inventory) inv ON po.sku = inv.sku WHERE po.status = 'Delayed' AND inv.category = 'Packaging'",
+   "gold_sql": "SELECT COUNT(*) FROM purchase_orders p JOIN (SELECT DISTINCT sku, category FROM inventory) i ON p.sku = i.sku WHERE p.status='Delayed' AND i.category='Packaging'",
+   "error": null,
+   "seconds": 6.03
+  }
+ ]
+}
