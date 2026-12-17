@@ -1,0 +1,24 @@
+{"question": "How many times a year do we count C-class items?", "doc": "cycle-count.md", "section": "Frequency"}
+{"question": "Physical stock does not match the system, what should I do first?", "doc": "cycle-count.md", "section": "Variance"}
+{"question": "When do we call a purchase order delayed?", "doc": "delayed-po-escalation.md", "section": "Definition of delay"}
+{"question": "Shipment is ten days behind, which manager needs to know?", "doc": "delayed-po-escalation.md", "section": "Escalation levels"}
+{"question": "Where should the reason for a late delivery be written down?", "doc": "delayed-po-escalation.md", "section": "Record keeping"}
+{"question": "Production line will stop before the parts come, can we get them faster?", "doc": "expedite-shipment.md", "section": "When to expedite"}
+{"question": "Who signs off the additional courier charges?", "doc": "expedite-shipment.md", "section": "How"}
+{"question": "Can we bill the vendor for urgent shipping?", "doc": "expedite-shipment.md", "section": "Cost control"}
+{"question": "At what stock level should I create a requisition?", "doc": "reorder-policy.md", "section": "When to raise a purchase requisition"}
+{"question": "How many units should we buy at a time?", "doc": "reorder-policy.md", "section": "Order quantity"}
+{"question": "Can the warehouse manager approve a 3 lakh request?", "doc": "reorder-policy.md", "section": "Approval"}
+{"question": "Damaged parts arrived, how long do we have to send them back?", "doc": "returns-to-supplier.md", "section": "Quality rejection"}
+{"question": "Who asks for a new delivery date after a rejected lot?", "doc": "returns-to-supplier.md", "section": "Replacement"}
+{"question": "Why do we keep buffer inventory?", "doc": "safety-stock.md", "section": "Purpose"}
+{"question": "How many days of demand should the buffer cover for sensors?", "doc": "safety-stock.md", "section": "How it is set"}
+{"question": "Same item ran out twice this month, do we change the buffer level?", "doc": "safety-stock.md", "section": "Review cycle"}
+{"question": "Another warehouse has extra units, can we move them here?", "doc": "stock-transfer.md", "section": "When to transfer"}
+{"question": "How much must the sending site keep for itself?", "doc": "stock-transfer.md", "section": "Limits"}
+{"question": "ek godown se dusre godown maal bhejne ke liye kaunse documents chahiye", "doc": "stock-transfer.md", "section": "Paperwork"}
+{"question": "What percentage of orders must vendors deliver on time?", "doc": "supplier-sla.md", "section": "On-time delivery target"}
+{"question": "What fine applies after two bad months?", "doc": "supplier-sla.md", "section": "Penalties"}
+{"question": "Do document mistakes count in vendor rating?", "doc": "supplier-sla.md", "section": "Scorecard"}
+{"question": "supplier ne kharab maal bheja, wapas kaise kare", "doc": "returns-to-supplier.md", "section": "Quality rejection"}
+{"question": "safety stock kitne din mein review hota hai", "doc": "safety-stock.md", "section": "Review cycle"}
