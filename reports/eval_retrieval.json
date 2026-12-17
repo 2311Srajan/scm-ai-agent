@@ -1,0 +1,216 @@
+{
+ "summary": {
+  "langchain_faiss/set1": {
+   "doc_hit_at_1": "11/12",
+   "doc_hit_at_3": "12/12",
+   "latency_ms_p50": 0.39
+  },
+  "langchain_faiss/set2": {
+   "doc_hit_at_1": "7/8",
+   "doc_hit_at_3": "8/8",
+   "latency_ms_p50": 0.38
+  },
+  "langchain_faiss/set3_new": {
+   "doc_hit_at_1": "17/24",
+   "doc_hit_at_3": "20/24",
+   "section_hit_at_1": "17/24",
+   "section_hit_at_3": "20/24",
+   "latency_ms_p50": 0.37
+  },
+  "llamaindex_vector/set1": {
+   "doc_hit_at_1": "11/12",
+   "doc_hit_at_3": "12/12",
+   "latency_ms_p50": 0.76
+  },
+  "llamaindex_vector/set2": {
+   "doc_hit_at_1": "7/8",
+   "doc_hit_at_3": "8/8",
+   "latency_ms_p50": 0.7
+  },
+  "llamaindex_vector/set3_new": {
+   "doc_hit_at_1": "17/24",
+   "doc_hit_at_3": "20/24",
+   "section_hit_at_1": "17/24",
+   "section_hit_at_3": "20/24",
+   "latency_ms_p50": 0.7
+  },
+  "llamaindex_bm25/set1": {
+   "doc_hit_at_1": "11/12",
+   "doc_hit_at_3": "12/12",
+   "latency_ms_p50": 0.25
+  },
+  "llamaindex_bm25/set2": {
+   "doc_hit_at_1": "7/8",
+   "doc_hit_at_3": "8/8",
+   "latency_ms_p50": 0.23
+  },
+  "llamaindex_bm25/set3_new": {
+   "doc_hit_at_1": "16/24",
+   "doc_hit_at_3": "21/24",
+   "section_hit_at_1": "15/24",
+   "section_hit_at_3": "21/24",
+   "latency_ms_p50": 0.23
+  },
+  "llamaindex_hybrid/set1": {
+   "doc_hit_at_1": "12/12",
+   "doc_hit_at_3": "12/12",
+   "latency_ms_p50": 1.44
+  },
+  "llamaindex_hybrid/set2": {
+   "doc_hit_at_1": "7/8",
+   "doc_hit_at_3": "8/8",
+   "latency_ms_p50": 1.42
+  },
+  "llamaindex_hybrid/set3_new": {
+   "doc_hit_at_1": "17/24",
+   "doc_hit_at_3": "21/24",
+   "section_hit_at_1": "17/24",
+   "section_hit_at_3": "21/24",
+   "latency_ms_p50": 1.42
+  }
+ },
+ "misses": {
+  "langchain_faiss/set1": [],
+  "langchain_faiss/set2": [],
+  "langchain_faiss/set3_new": [
+   {
+    "question": "How many units should we buy at a time?",
+    "expected": "reorder-policy.md",
+    "got": [
+     "supplier-sla.md",
+     "stock-transfer.md",
+     "expedite-shipment.md"
+    ]
+   },
+   {
+    "question": "Damaged parts arrived, how long do we have to send them back?",
+    "expected": "returns-to-supplier.md",
+    "got": [
+     "expedite-shipment.md",
+     "safety-stock.md",
+     "delayed-po-escalation.md"
+    ]
+   },
+   {
+    "question": "Do document mistakes count in vendor rating?",
+    "expected": "supplier-sla.md",
+    "got": [
+     "cycle-count.md",
+     "returns-to-supplier.md",
+     "delayed-po-escalation.md"
+    ]
+   },
+   {
+    "question": "supplier ne kharab maal bheja, wapas kaise kare",
+    "expected": "returns-to-supplier.md",
+    "got": [
+     "safety-stock.md",
+     "reorder-policy.md",
+     "stock-transfer.md"
+    ]
+   }
+  ],
+  "llamaindex_vector/set1": [],
+  "llamaindex_vector/set2": [],
+  "llamaindex_vector/set3_new": [
+   {
+    "question": "How many units should we buy at a time?",
+    "expected": "reorder-policy.md",
+    "got": [
+     "supplier-sla.md",
+     "stock-transfer.md",
+     "expedite-shipment.md"
+    ]
+   },
+   {
+    "question": "Damaged parts arrived, how long do we have to send them back?",
+    "expected": "returns-to-supplier.md",
+    "got": [
+     "expedite-shipment.md",
+     "safety-stock.md",
+     "delayed-po-escalation.md"
+    ]
+   },
+   {
+    "question": "Do document mistakes count in vendor rating?",
+    "expected": "supplier-sla.md",
+    "got": [
+     "cycle-count.md",
+     "returns-to-supplier.md",
+     "delayed-po-escalation.md"
+    ]
+   },
+   {
+    "question": "supplier ne kharab maal bheja, wapas kaise kare",
+    "expected": "returns-to-supplier.md",
+    "got": [
+     "safety-stock.md",
+     "reorder-policy.md",
+     "stock-transfer.md"
+    ]
+   }
+  ],
+  "llamaindex_bm25/set1": [],
+  "llamaindex_bm25/set2": [],
+  "llamaindex_bm25/set3_new": [
+   {
+    "question": "How many units should we buy at a time?",
+    "expected": "reorder-policy.md",
+    "got": [
+     "expedite-shipment.md",
+     "safety-stock.md",
+     "supplier-sla.md"
+    ]
+   },
+   {
+    "question": "Damaged parts arrived, how long do we have to send them back?",
+    "expected": "returns-to-supplier.md",
+    "got": [
+     "expedite-shipment.md",
+     "stock-transfer.md",
+     "safety-stock.md"
+    ]
+   },
+   {
+    "question": "supplier ne kharab maal bheja, wapas kaise kare",
+    "expected": "returns-to-supplier.md",
+    "got": [
+     "safety-stock.md",
+     "reorder-policy.md",
+     "stock-transfer.md"
+    ]
+   }
+  ],
+  "llamaindex_hybrid/set1": [],
+  "llamaindex_hybrid/set2": [],
+  "llamaindex_hybrid/set3_new": [
+   {
+    "question": "How many units should we buy at a time?",
+    "expected": "reorder-policy.md",
+    "got": [
+     "expedite-shipment.md",
+     "supplier-sla.md",
+     "safety-stock.md"
+    ]
+   },
+   {
+    "question": "Damaged parts arrived, how long do we have to send them back?",
+    "expected": "returns-to-supplier.md",
+    "got": [
+     "expedite-shipment.md",
+     "safety-stock.md",
+     "stock-transfer.md"
+    ]
+   },
+   {
+    "question": "supplier ne kharab maal bheja, wapas kaise kare",
+    "expected": "returns-to-supplier.md",
+    "got": [
+     "safety-stock.md",
+     "reorder-policy.md",
+     "stock-transfer.md"
+    ]
+   }
+  ]
+ }
+}

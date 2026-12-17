@@ -3,6 +3,7 @@
 LSA (TF-IDF reduced with truncated SVD) runs fully offline and gives the same vectors on every run.
 Any LangChain Embeddings class can be swapped in through build_store(embeddings=...).
 """
+import os
 import re
 import threading
 from functools import lru_cache
@@ -68,6 +69,9 @@ def _build_store(embeddings=None):
 
 
 def search(query, k=3):
+    if os.getenv("SCM_RETRIEVER") == "llamaindex":  # opt-in, see llamaindex_retriever.py
+        from .llamaindex_retriever import search as li_search
+        return li_search(query, k)
     store = build_store()
     with _LOCK:  # the LSA query embedding uses BLAS; keep it single-threaded across requests
         hits = store.similarity_search_with_score(query, k=k)

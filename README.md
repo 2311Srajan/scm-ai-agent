@@ -180,6 +180,26 @@ python scripts/dspy_text2sql.py
 
 SOPs are split into one chunk per `##` section, each prefixed with its document title. Chunks are embedded with **LSA** (TF-IDF, then truncated SVD to 21 dimensions (22 SOP sections), L2-normalised) and stored in a **FAISS** index through LangChain's `FAISS` vector store. LSA runs fully offline and gives the same vectors every run; any LangChain `Embeddings` class (for example a sentence-transformer) can be passed to `build_store()` instead.
 
+### LangChain vs LlamaIndex
+
+`scm_agent/llamaindex_retriever.py` builds the same SOP search with **LlamaIndex**, on the same chunks and embeddings, and adds BM25 and a hybrid (FAISS + BM25, reciprocal rank fusion). `python scripts/eval_retrieval.py` tests retrieval alone, without the router:
+
+| Retriever | Set 1 (12): hit@1 / hit@3 | Set 2 (8): hit@1 / hit@3 | Set 3, new (24): hit@1 / hit@3 | p50 |
+|---|---|---|---|---|
+| LangChain + FAISS (default) | 11 / 12 | 7 / 8 | 17 / 20 | ~0.4 ms |
+| LlamaIndex, vector | 11 / 12 | 7 / 8 | 17 / 20 | ~0.7 ms |
+| LlamaIndex, BM25 | 11 / 12 | 7 / 8 | 16 / 21 | ~0.2 ms |
+| LlamaIndex, hybrid | **12 / 12** | 7 / 8 | 17 / **21** | ~1.4 ms |
+
+**How to read this.** With the same embeddings the two frameworks return the same results, as they should. Hybrid search finds one more document in the top 3 on set 3 (21/24 vs 20/24), which is too small a gap to call a real improvement. The questions all systems miss share no words with the SOP ("damaged parts" vs "goods that fail quality inspection"), so semantic embeddings are the next step, not another framework. LangChain stays the default. `SCM_RETRIEVER=llamaindex` switches the agent to hybrid search.
+
+**A bug the test found.** The first hybrid run scored 5/24 at hit@1 on set 3, below both of its parts. FAISS L2 returns a distance (lower is better), while the fusion step sorts scores high to low, so the worst vector matches came first. Using inner product on the normalised vectors fixed it, and a test now guards it. Set 3 was committed before the retriever was written; this fix is the only change made after the first run.
+
+```bash
+pip install -r requirements-llamaindex.txt
+python scripts/eval_retrieval.py
+```
+
 ## Results
 
 `python scripts/eval.py` and `python scripts/eval.py --set 2`. Ground truth is recomputed with pandas in the eval script, separately from the agents' tools, and compared with what the tools returned. Full output: [reports/](reports/).
@@ -206,7 +226,7 @@ Other known limits:
 ```bash
 pip install -r requirements.txt
 python scripts/make_data.py          # already committed; regenerates the same files
-pytest -q                            # 22 tests (Spark/DSPy tests skipped if not installed)
+pytest -q                            # Spark, DSPy and LlamaIndex tests are skipped if not installed
 python scripts/eval.py && python scripts/eval.py --set 2
 python scripts/eval_text2sql.py && python scripts/eval_text2sql.py --heldout
 python scripts/quality_gate.py
@@ -230,6 +250,7 @@ CI (GitHub Actions) runs the tests and all four evaluations on every push, plus 
 | `scm_agent/tools.py` | Read-only inventory and purchase-order tools (LangChain `@tool`) |
 | `scm_agent/text2sql.py` | SQLite load, SQL generator, LLM SQL with retry, read-only guard |
 | `scm_agent/retriever.py` | SOP chunking, LSA embeddings, FAISS vector store, `search_sop` tool |
+| `scm_agent/llamaindex_retriever.py`, `scripts/eval_retrieval.py` | LlamaIndex vector, BM25 and hybrid retrieval, and the comparison with LangChain |
 | `spark/` | PySpark supplier scorecard (Parquet, window functions) |
 | `finetune/` | DistilBERT router: training-data generator and fine-tuning script |
 | `scm_agent/dspy_text2sql.py`, `scripts/dspy_text2sql.py` | DSPy Text2SQL program and BootstrapFewShot optimisation |
