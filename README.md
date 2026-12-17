@@ -174,6 +174,7 @@ python scripts/dspy_text2sql.py
 **Live on Render** (Docker, free instance, Singapore): https://scm-ai-agent.onrender.com, Swagger UI at `/docs`. Load test against the live URL from a browser in India (`reports/load_test_render.json`): 300 requests at concurrency 10, **0% errors**, p50 301 ms, p95 473 ms, p99 501 ms, 31 req/s, network round trip included, on a 0.1-CPU instance.
 
 - `deploy/aws_ec2.sh`: launches an arm64 EC2 instance (t4g.small, ap-south-1 by default) whose user-data builds and runs the Docker image, waits for `/health`, then load-tests the live API with `scripts/load_test.py` and saves `reports/load_test_aws.json`. `deploy/aws_teardown.sh` terminates it. Manual steps: `docs/deploy-aws.md`.
+- `infra/terraform/`: Terraform configuration (Linode provider) for one server and a firewall. CI runs `fmt`, `validate` and 4 tests against a mocked provider. It has not been applied to a real account.
 - **Concurrency fix found by load testing:** the first parallel requests raced to build the SQLite database and the FAISS index and deadlocked after 7 requests. Both are now built once under a lock at API startup, and the shared SQLite connection is serialised. Local load test after the fix: 600 requests at concurrency 20, **0% errors**, p95 99.6 ms (`tests/test_agents.py::test_concurrent_cold_start_does_not_deadlock` guards it).
 
 ## Retrieval (vector store)
