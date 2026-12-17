@@ -8,3 +8,9 @@ models/
 mlruns/
 mlflow.db
 deploy/instance.txt
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars

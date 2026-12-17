@@ -28,3 +28,15 @@ jobs:
       - run: pip install -r requirements.txt -r requirements-spark.txt
       - run: pytest -q tests/test_spark.py
       - run: python spark/supplier_scorecard.py --rows 1000000
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive -diff
+      - run: terraform init -backend=false
+      - run: terraform validate
+      - run: terraform test

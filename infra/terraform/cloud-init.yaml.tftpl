@@ -1,0 +1,9 @@
+#cloud-config
+package_update: true
+packages:
+  - docker.io
+  - git
+runcmd:
+  - git clone --depth 1 ${repo_url} /opt/app
+  - docker build -t scm-ai-agent /opt/app
+  - docker run -d --restart unless-stopped -p ${app_port}:8000 --name scm scm-ai-agent
