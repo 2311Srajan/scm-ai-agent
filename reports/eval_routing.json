@@ -1,0 +1,140 @@
+{
+  "offline_set1": {
+    "questions": 40,
+    "micro": {
+      "precision": 0.957,
+      "recall": 1.0,
+      "f1": 0.978,
+      "tp": 45,
+      "fp": 2,
+      "fn": 0
+    },
+    "macro_f1": 0.989,
+    "per_agent": {
+      "inventory": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 18,
+        "fp": 0,
+        "fn": 0
+      },
+      "orders": {
+        "precision": 0.938,
+        "recall": 1.0,
+        "f1": 0.968,
+        "tp": 15,
+        "fp": 1,
+        "fn": 0
+      },
+      "analytics": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "policy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  },
+  "offline_set2_heldout": {
+    "questions": 30,
+    "micro": {
+      "precision": 0.765,
+      "recall": 0.788,
+      "f1": 0.776,
+      "tp": 26,
+      "fp": 8,
+      "fn": 7
+    },
+    "macro_f1": 0.767,
+    "per_agent": {
+      "inventory": {
+        "precision": 1.0,
+        "recall": 0.714,
+        "f1": 0.833,
+        "tp": 10,
+        "fp": 0,
+        "fn": 4
+      },
+      "orders": {
+        "precision": 0.786,
+        "recall": 1.0,
+        "f1": 0.88,
+        "tp": 11,
+        "fp": 3,
+        "fn": 0
+      },
+      "analytics": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "policy": {
+        "precision": 0.556,
+        "recall": 0.625,
+        "f1": 0.588,
+        "tp": 5,
+        "fp": 4,
+        "fn": 3
+      }
+    }
+  },
+  "gemini_set2_heldout": {
+    "questions": 30,
+    "micro": {
+      "precision": 0.805,
+      "recall": 1.0,
+      "f1": 0.892,
+      "tp": 33,
+      "fp": 8,
+      "fn": 0
+    },
+    "macro_f1": 0.938,
+    "per_agent": {
+      "inventory": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.933,
+        "tp": 14,
+        "fp": 2,
+        "fn": 0
+      },
+      "orders": {
+        "precision": 0.786,
+        "recall": 1.0,
+        "f1": 0.88,
+        "tp": 11,
+        "fp": 3,
+        "fn": 0
+      },
+      "analytics": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0
+      },
+      "policy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  }
+}

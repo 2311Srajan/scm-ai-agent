@@ -27,6 +27,9 @@ button{font:inherit;cursor:pointer;border-radius:8px}
 details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;margin:8px 0 0}
 a{color:var(--accent)}
+h2{font-size:1.2rem;margin:32px 0 8px}
+select{font:inherit;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#risk{list-style:none;margin:16px 0 32px;padding:0}#risk li{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -43,6 +46,10 @@ a{color:var(--accent)}
 <div id="answer"></div>
 <details id="how" hidden><summary>How the agents got this</summary><pre id="trace"></pre></details>
 </section>
+<h2>What if a supplier stops?</h2>
+<p class="mute">A knowledge graph links suppliers, items, orders and warehouses. Pick a supplier to see which items are exposed.</p>
+<select id="sup" aria-label="Supplier"><option value="">Choose a supplier</option></select>
+<ul id="risk" aria-live="polite"></ul>
 <p class="mute">All data is synthetic and made for this project. <span id="mode"></span></p>
 <p class="mute">Built by Srajan Mishra. <a href="https://github.com/2311Srajan/scm-ai-agent">Code and test results</a> · <a href="/docs">API docs</a></p>
 </main>
@@ -65,6 +72,19 @@ async function ask(question){
   busy=false;$("go").disabled=false;
 }
 $("f").onsubmit=e=>{e.preventDefault();const t=$("q").value.trim();if(t.length>2)ask(t)};
+fetch("/graph").then(r=>r.json()).then(g=>g.suppliers.forEach(n=>$("sup").append(new Option(n)))).catch(()=>{});
+$("sup").onchange=async e=>{
+  const ul=$("risk"),n=e.target.value;ul.replaceChildren();if(!n)return;
+  const line=t=>{const li=document.createElement("li");li.textContent=t;ul.append(li);return li};
+  try{
+    const r=await fetch("/graph/suppliers/"+encodeURIComponent(n)+"/impact");if(!r.ok)throw 0;
+    const d=await r.json();if($("sup").value!==n)return;
+    line(d.high_risk+" of "+d.skus+" items are at high risk: no other supplier, and already low in at least one warehouse.");
+    d.items.forEach(i=>{
+      const li=line("");const b=document.createElement("strong");b.textContent=i.sku+" "+i.product+": "+i.risk+" risk";
+      li.append(b,document.createElement("br"),"Other suppliers: "+(i.other_suppliers.join(", ")||"none")+". Low stock in: "+(i.low_stock_in.join(", ")||"none")+". Open orders with this supplier: "+(i.open_orders.join(", ")||"none")+".")});
+  }catch{line("The server did not answer. Wait a few seconds and choose again.")}
+};
 </script>
 </body>
 </html>

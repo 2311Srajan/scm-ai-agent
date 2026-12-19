@@ -12,6 +12,7 @@ jobs:
       - run: pytest -q
       - run: python scripts/eval_retrieval.py
       - run: python scripts/eval.py && python scripts/eval.py --set 2
+      - run: python scripts/eval_routing.py
       - run: python scripts/eval_text2sql.py && python scripts/eval_text2sql.py --heldout
       - run: python scripts/quality_gate.py
   spark:

@@ -201,6 +201,26 @@ pip install -r requirements-llamaindex.txt
 python scripts/eval_retrieval.py
 ```
 
+## Knowledge graph
+
+`scm_agent/knowledge_graph.py` builds a **NetworkX** graph from the same two CSV files: 155 nodes (suppliers, SKUs, purchase orders, warehouses, categories) and 473 edges.
+
+```
+(supplier) -SUPPLIES-> (sku) -STOCKED_IN-> (warehouse)
+                         |---IN_CATEGORY-> (category)
+(po) -PLACED_WITH-> (supplier),  (po) -FOR_ITEM-> (sku),  (po) -SHIPS_TO-> (warehouse)
+```
+
+It answers a question that needs several hops: **if this supplier stops, what is exposed?** From the supplier it walks to each SKU, back to any other supplier of that SKU, on to the warehouses where it is low, and to the open orders. Risk is *high* when the SKU has no other supplier and is below its reorder point in at least one warehouse, *medium* when one of the two is true, and *low* otherwise.
+
+- `GET /graph`: size, relations, and the 7 of 20 SKUs that have only one supplier.
+- `GET /graph/suppliers/{name}/impact`: for example, Sagar Packaging has 7 SKUs, 3 of them at high risk.
+- The demo page has the same check under "What if a supplier stops?".
+
+`tests/test_knowledge_graph.py` recomputes every supplier's result with pandas and compares them.
+
+**Limits.** "Supplies" means the supplier appears on at least one purchase order, because the data has no list of approved suppliers. The graph is a separate endpoint: the agents do not query it yet. At this size pandas could answer the same question; the graph makes the hops explicit and would let new relations be added without new joins.
+
 ## Results
 
 `python scripts/eval.py` and `python scripts/eval.py --set 2`. Ground truth is recomputed with pandas in the eval script, separately from the agents' tools, and compared with what the tools returned. Full output: [reports/](reports/).
@@ -217,7 +237,20 @@ python scripts/eval_retrieval.py
 
 **How to read this.** Set 1 was written together with the keyword router, so it flatters it. Set 2 was written afterwards in different words and run once, with no changes after. The drop from 40/40 to 23/30 is the real finding: the keyword router fails when people describe a problem in new words ("are we about to run out", "replenishment", "who pays for air freight"). In those cases it either sends the question to the wrong agent or treats a policy question as a data question. That is the gap the LLM supervisor is meant to close, and the next step is to measure it on set 2.
 
-Other known limits:
+### Routing precision, recall and F1
+
+`python scripts/eval_routing.py` scores the supervisor as a multi-label classifier (a question can need several agents), from the saved reports.
+
+| Set | Precision | Recall | Micro F1 | Macro F1 |
+|---|---|---|---|---|
+| Offline, set 1 (40) | 0.957 | 1.000 | 0.978 | 0.989 |
+| Offline, set 2, held out (30) | 0.765 | 0.788 | 0.776 | 0.767 |
+| **Gemini, set 2, held out (30)** | 0.805 | **1.000** | **0.892** | 0.938 |
+
+Exact match hid this: both modes score 22/30 on set 2, but they fail differently. The keyword router **misses** agents that are needed (7 times). Gemini never misses one, but calls 8 extra, which costs time and not correctness. No question in these sets needs the analytics agent, so it has no F1 here and is left out of the macro average; its Text2SQL sets are scored separately above.
+
+### Other known limits
+
 - The same author, working with an AI assistant, wrote the data, both question sets and the code.
 - Over-routing: "Indore is low on stock..." also triggers the orders agent, and "cycle count" triggers analytics. The answer is still correct, but it does extra work.
 - Retrieval sometimes ranks a document's "definition" section above the section that holds the steps.
@@ -229,6 +262,7 @@ pip install -r requirements.txt
 python scripts/make_data.py          # already committed; regenerates the same files
 pytest -q                            # Spark, DSPy and LlamaIndex tests are skipped if not installed
 python scripts/eval.py && python scripts/eval.py --set 2
+python scripts/eval_routing.py
 python scripts/eval_text2sql.py && python scripts/eval_text2sql.py --heldout
 python scripts/quality_gate.py
 uvicorn api.main:app                 # REST API, docs at http://localhost:8000/docs
@@ -249,6 +283,8 @@ CI (GitHub Actions) runs the tests and all four evaluations on every push, plus 
 |---|---|
 | `scm_agent/graph.py` | LangGraph supervisor, three agents, composer; offline planner and LLM tool-calling loop |
 | `scm_agent/tools.py` | Read-only inventory and purchase-order tools (LangChain `@tool`) |
+| `scm_agent/knowledge_graph.py` | NetworkX supplier, SKU, order and warehouse graph; supplier impact check |
+| `scripts/eval_routing.py` | Routing precision, recall and F1 from the saved reports |
 | `scm_agent/text2sql.py` | SQLite load, SQL generator, LLM SQL with retry, read-only guard |
 | `scm_agent/retriever.py` | SOP chunking, LSA embeddings, FAISS vector store, `search_sop` tool |
 | `scm_agent/llamaindex_retriever.py`, `scripts/eval_retrieval.py` | LlamaIndex vector, BM25 and hybrid retrieval, and the comparison with LangChain |
@@ -257,6 +293,6 @@ CI (GitHub Actions) runs the tests and all four evaluations on every push, plus 
 | `scm_agent/dspy_text2sql.py`, `scripts/dspy_text2sql.py` | DSPy Text2SQL program and BootstrapFewShot optimisation |
 | `scm_agent/tracking.py`, `scripts/quality_gate.py` | MLflow tracking, CI quality gate |
 | `scm_agent/text.py` | Hinglish and typo normalisation |
-| `api/main.py` | FastAPI service: `POST /ask`, `GET /health` |
+| `api/main.py` | FastAPI service: `POST /ask`, `GET /graph`, `GET /graph/suppliers/{name}/impact`, `GET /health` |
 | `data/`, `docs/sop/` | Synthetic inventory (20 SKUs x 3 warehouses), 120 POs, 8 SOPs |
 | `eval/`, `scripts/eval.py`, `reports/` | Question sets, evaluation, results |
